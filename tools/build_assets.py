@@ -17,8 +17,14 @@ if os.path.isdir(col):
         if f.lower().endswith(".jpg") and not os.path.exists(os.path.join(bg, f)):
             shutil.copy(os.path.join(col, f), os.path.join(bg, f)); n_bg += 1
 
-# --- icon aliases
-for a, b in {"gc": "gamecube"}.items():
+# --- icon aliases (theme name differs from the file name: hacks, regional names, minis, collections; only when the alias has no icon of its own)
+ALIASES = {"gc": "gamecube", "famicom": "nes", "nesh": "nes", "sfc": "snes", "snesh": "snes", "snescd": "snes", "snesmini": "snes", "snesmsu1": "snes-msu1",
+           "snes-msu": "snes-msu1", "genesis": "megadrive", "megadrive-japan": "megadrive", "megadrive-msu": "msu-md", "genh": "megadrive", "megacd": "segacd",
+           "tg16": "pcengine", "supergrafx": "pcengine", "tg16cd": "pce-cd", "n64dd": "n64", "64dd": "n64", "sgb": "gb", "gbh": "gb", "gbah": "gba", "gbch": "gbc",
+           "ggh": "gamegear", "psxmini": "psx", "pspminis": "psp", "amiga500": "amiga", "amiga4000": "amiga", "atari8bit": "atari800", "3dsen": "3ds",
+           "neogeomini": "neogeo", "neogeox": "neogeo", "neogeo64": "neogeo", "fba": "fbneo", "fbn": "fbneo", "fba_libretro": "fbneo", "mess": "mame",
+           "hbmame": "mame", "favorites": "auto-favorites", "lightgun": "auto-lightgun", "collections": "auto-collections", "custom-collections": "auto-collections"}
+for a, b in ALIASES.items():
     s, d = os.path.join(icons, b + ".svg"), os.path.join(icons, a + ".svg")
     if os.path.isfile(s) and not os.path.exists(d): shutil.copy(s, d)
 

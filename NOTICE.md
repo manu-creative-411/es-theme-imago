@@ -58,6 +58,7 @@ All rights remain with them; the files are included only so the icons can be sel
 | Xbox / PlayStation help icons | CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) | credit author + licence link + source link; say if changed; adaptations under BY-SA | per-file credits in `_inc/help/CREDITS-wikimedia.txt`; shipped unmodified |
 | Iconic menu icons / text-input images | treated as CC BY-NC-SA (authorship undocumented) | credit + non-commercial | credited in section 3 |
 | DM Mono | SIL OFL 1.1 | same as Poppins (name "DM Mono" is not reserved, files unmodified) | `assets/fonts/FONT-LICENSE.txt` |
+| Generated system icons (`_inc/system_icons`, marker `data-glyph`) | derived from the Carbon logos (CC BY-NC-SA 4.0) + Poppins outlines (OFL) | same as the Carbon row: the logo marks are adaptations (recoloured white, scaled) and stay CC BY-NC-SA 4.0; own pictograms are the theme author's | `tools/make_glyph_icons.py` |
 | Poppins | SIL OFL 1.1 | keep copyright + licence with the fonts; do not sell the fonts alone; no modified version named "Poppins" | `assets/fonts/FONT-LICENSE.txt`; files unmodified |
 
 Because of the NonCommercial parts, the package as a whole must not be sold or monetised. The author's own files (section 1) are CC0 and impose nothing on anyone.
