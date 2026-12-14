@@ -274,46 +274,17 @@ def extras():
     return out
 
 
-HEADS_SVG = os.path.join(ROOT, "tools", "glyph_sources", "sonic-the-hedgehog-icons-seeklogo.svg")
-# the 51 paths of that sheet, in file order, split per character (index ranges) with the bounding box of each head
-HEAD_RANGES = {"rouge": (0, 6), "blaze": (6, 12), "vector": (12, 16), "shadow": (16, 20), "metal": (20, 24), "amy": (24, 28), "sonic": (28, 31),
-               "tails": (31, 34), "knuckles": (34, 37), "silver": (37, 42), "eggman": (42, 51)}
+SONIC_TEAM_SVG = os.path.join(ROOT, "tools", "glyph_sources", "sonic-team-head.svg")        # Sonic Team isotype, eye = real hole
+SNK_SVG = os.path.join(ROOT, "tools", "glyph_sources", "sonic-and-knuckles-mono.svg")      # Sonic & Knuckles logo traced to one colour
 
 
-def sonic_heads():
-    """character -> (markup, (x0, y0, x1, y1)); every head white, its white details (eyes...) a translucent dark detail."""
-    text = inline_css(open(HEADS_SVG, encoding="utf-8").read())
-    body = re.sub(r"<!--.*?-->", "", text[re.search(r"<svg\b[^>]*>", text).end():text.rindex("</svg>")], flags=re.S)
-    paths = re.findall(r"<path\b[^>]*/>|<path\b[^>]*>.*?</path>", body, flags=re.S)
-    heads = {}
-    for name, (first, last) in HEAD_RANGES.items():
-        parts = []
-        for path in paths[first:last]:
-            fill = re.search(r"fill:\s*(#[0-9a-fA-F]{6})", path)
-            white = bool(fill) and fill.group(1).lower() == "#ffffff"
-            path = re.sub(r'\sstyle="[^"]*"', "", path)
-            parts.append(path.replace("<path", '<path fill="#000000" fill-opacity="0.38"' if white else '<path fill="#ffffff"', 1))
-        markup = "".join(parts)
-        got = inner_and_box('<svg viewBox="0 0 2000 2000">%s</svg>' % markup)
-        heads[name] = (markup, got["box"])
-    return heads
+def source_glyph(path):
+    """Glyph entry from a one-path source SVG (even-odd, so inner shapes stay transparent)."""
+    text = open(path, encoding="utf-8").read()
+    return {"svg": text.replace("<path", '<path fill="#ffffff"', 1)}
 
 
-def place(head, cx, cy, height, rotate=0.0, flip=False, halo=0):
-    """Head markup centred at (cx, cy) in the 100 x 100 frame with the given height; halo = dark outline width that separates it from what is behind."""
-    markup, (x0, y0, x1, y1) = head
-    k = height / (y1 - y0)
-    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
-    sx = -k if flip else k
-    group = '<g transform="translate(%.2f %.2f) rotate(%.1f) scale(%.5f %.5f) translate(%.2f %.2f)">%s</g>' % (cx, cy, rotate, sx, k, -mx, -my, "%s")
-    out = ""
-    if halo:
-        shape = re.sub(r'<path fill="#[0-9a-f]{6}"( fill-opacity="0.38")?', '<path fill="none" stroke="#000000" stroke-opacity="0.38" stroke-width="%.1f" stroke-linejoin="round"' % (halo / k), markup)
-        out += group % shape
-    return out + group % markup
-
-
-def triforce():
+def triforce_entry():
     """Three triangles of the Triforce with the usual central gap."""
     def tri(a, b, c, shrink=0.93):
         cx, cy = (a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3
@@ -325,17 +296,10 @@ def triforce():
 
 
 def sonic_specials():
-    """name -> (combo, glyph entry) for the Sonic family, drawn from the character sheet."""
-    heads = sonic_heads()
-    wrap = lambda body: {"svg": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="400" height="400">%s</svg>' % body}
-    out = {}
-    out["sonic3-air"] = ("vivid-red", wrap(place(heads["knuckles"], 69, 50, 56) + place(heads["sonic"], 33, 50, 54, flip=True, halo=3)))
-    out["sonic-mania"] = ("vivid-orange", wrap(place(heads["sonic"], 50, 50, 78)))
-    out["sonic"] = ("royal-blue", wrap(
-        place(heads["silver"], 58, 40, 62, rotate=14) + place(heads["shadow"], 40, 60, 50, rotate=-16, flip=True, halo=3)
-        + place(heads["metal"], 66, 62, 44, rotate=10, halo=3) + place(heads["sonic"], 34, 34, 42, rotate=-8, halo=3) + place(heads["eggman"], 78, 82, 24, halo=2.5)))
-    out["zelda"] = ("sun-yellow", triforce())
-    return out
+    """name -> (combo, glyph entry) for the Sonic family."""
+    head, snk = source_glyph(SONIC_TEAM_SVG), source_glyph(SNK_SVG)
+    return {"sonic": ("royal-blue", head), "sonicretro": ("azure-blue", head), "sonic-mania": ("vivid-orange", head),
+            "sonic3-air": ("vivid-red", snk), "zelda": ("sun-yellow", triforce_entry())}
 
 
 def logo_file(name):
@@ -566,7 +530,7 @@ def main():
     for name, (combo, entry) in collections().items():
         jobs[name] = ("coll", (combo, entry))
     fallback = extras()
-    if os.path.isfile(HEADS_SVG):
+    if os.path.isfile(SONIC_TEAM_SVG):
         for name, value in sonic_specials().items():   # hand-made compositions beat logos and labels
             jobs[name] = ("coll", value)
     for name, value in fallback.items():
