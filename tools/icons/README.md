@@ -59,16 +59,16 @@ Typeset labels (Poppins Bold converted to paths) and pictograms are plain glyph 
 | Name | Top | Bottom | Default glyph tone | Icons using it |
 |------|-----|--------|--------------------|-------------------|
 | `vivid-red` | `#f23030` | `#b01c24` | `blush` | 61 icons, e.g. `abuse`, `amiga`, `amiga1200`, `amigacd32`, `amigacdtv` |
-| `vivid-orange` | `#ff7a0d` | `#cc5200` | `peach` | 44 icons, e.g. `3do`, `actionmax`, `amstradcpc`, `atarijaguar`, `atarijaguarcd` |
+| `vivid-orange` | `#ff7a0d` | `#cc5200` | `peach` | 45 icons, e.g. `3do`, `actionmax`, `amstradcpc`, `atarijaguar`, `atarijaguarcd` |
 | `sun-yellow` | `#fcc60a` | `#e69000` | `toasted` | 17 icons, e.g. `atarilynx`, `auto-action`, `auto-casual`, `auto-reflection`, `auto-retroachievements` |
 | `spring-green` | `#10d455` | `#0c9a3c` | `mint` | 29 icons, e.g. `android`, `atarist`, `atomiswave`, `auto-adventure`, `auto-neverplayed` |
-| `azure-blue` | `#1cc2f8` | `#0e90cf` | `sky` | 32 icons, e.g. `3ds`, `3dsen`, `atari5200`, `auto-educational`, `auto-huntingandfishing` |
+| `azure-blue` | `#1cc2f8` | `#0e90cf` | `sky` | 31 icons, e.g. `3ds`, `3dsen`, `atari5200`, `auto-educational`, `auto-huntingandfishing` |
 | `royal-blue` | `#2058cc` | `#153f96` | `periwinkle` | 42 icons, e.g. `64dd`, `adam`, `arcadia`, `arduboy`, `auto-lastplayed` |
 | `electric-violet` | `#7a3cf5` | `#5628bd` | `lavender` | 22 icons, e.g. `auto-at2players`, `auto-at4players`, `auto-pinball`, `auto-roleplayings`, `fpinball` |
 | `neon-magenta` | `#d018f5` | `#9a10b5` | `orchid` | 12 icons, e.g. `auto-demo-pt`, `auto-demo`, `auto-musicanddance`, `auto-verticalarcade`, `casloopy` |
-| `slate-gray` | `#565e68` | `#383e46` | `fog` | 66 icons, e.g. `advision`, `apfm1000`, `auto-playingcards`, `auto-simulation`, `auto-spinner` |
-| `dusk-blue` | `#2a6486` | `#1b4560` | `mist` | 17 icons, e.g. `auto-asiaticboard`, `auto-compilation`, `fm7`, `fmtowns`, `gemrb` |
-| `silver` | `#bdc6cf` | `#8b9198` | `steel` | 6 icons, e.g. `apple2`, `apple2gs`, `atari7800`, `gamate`, `nds` |
+| `slate-gray` | `#565e68` | `#383e46` | `fog` | 64 icons, e.g. `advision`, `apfm1000`, `auto-playingcards`, `auto-simulation`, `auto-spinner` |
+| `dusk-blue` | `#2a6486` | `#1b4560` | `mist` | 18 icons, e.g. `auto-asiaticboard`, `auto-compilation`, `dos`, `fm7`, `fmtowns` |
+| `silver` | `#bdc6cf` | `#8b9198` | `steel` | 7 icons, e.g. `apple2`, `apple2gs`, `atari7800`, `gamate`, `nds` |
 | `white` | `#ffffff` | `#d3dae2` | `ink` | 9 icons, e.g. `auto-allgames`, `auto-collections`, `auto-favorites`, `collections`, `custom-collections` |
 
 ### Glyph tones
