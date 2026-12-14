@@ -49,11 +49,11 @@
     </linearGradient>
     <linearGradient id="k" gradientUnits="userSpaceOnUse" x1="49.386002" y1="477.94699" x2="45.741001" y2="518.44202" gradientTransform="matrix(0.60061411,0,0,0.60061411,49.408348,-248.27681)">
       <stop offset="0" style="stop-color:#aaacd2" id="stop168747" />
-      <stop offset=".626" style="stop-color:#fcfafb" id="stop168749" />
+      <stop offset=".626" style="stop-color:#fdebdd" id="stop168749" />
     </linearGradient>
     <linearGradient id="l" gradientUnits="userSpaceOnUse" x1="71.779999" y1="473.26501" x2="68.135002" y2="513.76099" gradientTransform="matrix(0.60061411,0,0,0.60061411,49.408348,-248.27681)">
       <stop offset=".674" style="stop-color:#aaacd2" id="stop168754" />
-      <stop offset="1" style="stop-color:#fcfafb" id="stop168756" />
+      <stop offset="1" style="stop-color:#fdebdd" id="stop168756" />
     </linearGradient>
     <linearGradient id="a-9" gradientUnits="userSpaceOnUse" x1="558.12799" y1="955.59802" x2="11.77" y2="955.59802" gradientTransform="matrix(0.1946688,0,0,0.1946688,12.348139,-111.95342)">
       <stop offset="0" style="stop-color:#013a67" id="stop2" />
@@ -81,7 +81,7 @@
       <path id="path46" style="display:inline;fill:url(#linearGradient16_tint);stroke-width:11.9431;paint-order:stroke fill markers" d="M 23.283333,6.3499999 C 13.931311,6.3499993 6.3499993,13.931311 6.3499999,23.283333 v 88.899997 c -4.4e-6,9.35202 7.5813081,16.93334 16.9333331,16.93334 h 88.899997 c 9.35203,0 16.93334,-7.58131 16.93334,-16.93334 V 35.454166 c 0,-9.352025 -7.58132,-16.933337 -16.93334,-16.933333 H 81.206412 c -4.481648,-0.007 -8.777898,-1.79035 -11.947074,-4.959387 h -5.17e-4 L 67.006245,11.309904 C 64.232581,8.5501252 60.588767,6.836045 56.694213,6.4590372 56.143566,6.3864125 55.588748,6.3499885 55.033333,6.3499999 h -0.0088 z" />
       <path id="path50" style="display:inline;fill:url(#linearGradient18_tint);stroke-width:11.9431;paint-order:stroke fill markers" d="m 23.283333,18.520833 c -9.352022,-1e-6 -16.9333337,7.581311 -16.9333331,16.933333 v 76.729104 c -4.4e-6,9.35202 7.5813081,16.93334 16.9333331,16.93334 h 88.899997 c 9.35203,0 16.93334,-7.58131 16.93334,-16.93334 V 35.454166 c 0,-9.352025 -7.58132,-16.933337 -16.93334,-16.933333 z" />
     </g>
-    <g data-glyph="1" fill="#fdebdd" transform="matrix(0.99064,0,0,0.99064,2.6436,3.0262)">
+    <g data-glyph="1" fill="#fdebdd" transform="matrix(1.08070,0,0,1.08070,-3.2733,-3.6533)">
       <g id="glyph">
         <path d="m 37.29023,90.629609 0.233577,0.397392 -0.23306,-0.397392 z" style="fill:#6b7a88;stroke-width:4.23333;paint-order:markers fill stroke" id="path13" />
         <path d="m 32.130338,58.239338 -0.519348,1.278475 0.0021,-0.0021 z" style="fill:#6b7a88;stroke-width:4.23333;paint-order:markers fill stroke" id="path12" />

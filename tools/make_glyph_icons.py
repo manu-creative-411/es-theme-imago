@@ -342,8 +342,8 @@ def best_mono(raw):
 
 # glyph size: every glyph is scaled so that its bounding box has the same "area" (sqrt(w * h) = AREA), capped by a maximum width and height;
 # logos and typeset labels use the smaller set, drawn pictograms and icon-set glyphs the bigger one
-SIZE_LOGO = {"area": 66.0, "w": 94.0, "h": 64.0}
-SIZE_PICTO = {"area": 76.0, "w": 94.0, "h": 76.0}
+SIZE_LOGO = {"area": 72.0, "w": 100.0, "h": 70.0}
+SIZE_PICTO = {"area": 82.0, "w": 100.0, "h": 82.0}
 
 
 def glyph_group(entry):
@@ -362,13 +362,21 @@ def _fit(got, size):
     return '<g %s="1" fill="#ffffff" transform="matrix(%.5f,0,0,%.5f,%.4f,%.4f)">%s</g>' % (MARK, k, k, tx, ty, got["inner"])
 
 
+def _is_white(hexcolour):
+    """True for white and the off-whites drawn in some logos (every channel from 0xe8 up)."""
+    digits = hexcolour[1:]
+    if len(digits) == 3:
+        digits = "".join(c * 2 for c in digits)
+    return all(int(digits[i:i + 2], 16) >= 0xE8 for i in (0, 2, 4))
+
+
 def tinted(glyph, colour):
     """Recolour a white glyph (fills, strokes and inline styles); for a dark colour the translucent dark holes become light ones."""
     if colour is None:
         return glyph
     if luminance("#" + colour) < 0.3:
         glyph = re.sub(r"#000000\b", "#HOLE", glyph)
-    glyph = re.sub(r"#(?:ffffff|fff)\b", "#" + colour, glyph, flags=re.I)
+    glyph = re.sub(r"#(?:[0-9a-f]{6}|[0-9a-f]{3})\b", lambda m: "#" + colour if _is_white(m.group(0)) else m.group(0), glyph, flags=re.I)
     return glyph.replace("#HOLE", "#ffffff")
 
 
