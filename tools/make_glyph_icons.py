@@ -30,7 +30,7 @@ COMBOS = {
     "slate-gray": ("565e68", "383e46"), "dusk-blue": ("2a6486", "1b4560"), "silver": ("bdc6cf", "8b9198"), "white": ("ffffff", "d3dae2"),
 }
 # glyph colour per folder colour (default white) and per icon name; a dark one turns the translucent "holes" light.
-COMBO_TINT = {"sun-yellow": "1f1b0d", "white": "2b3340"}
+COMBO_TINT = {"sun-yellow": "3b2a05", "white": "2b3340"}
 NAME_TINT = {"zelda": "fcc60a", "auto-favorites": "fcc60a", "favorites": "fcc60a"}
 # glyph box inside the 135.47 frame (centre x, centre y, width, height)
 GX, GY, GW, GH = 67.73, 76.5, 92.0, 60.0
