@@ -5,6 +5,7 @@ The glyph is an outer ring, a transparent gap of the same width and a smaller so
 """
 import math
 import os
+import sys
 
 from shapely.geometry import Polygon
 
@@ -56,6 +57,9 @@ def build(shape_in, name):
     out = os.path.join(GLYPHS, name + ".svg")
     with open(out, "w", encoding="utf-8") as handle:
         handle.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="%s"/></svg>\n' % path_of(shape))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import normalize_glyphs   # pylint: disable=import-outside-toplevel
+    normalize_glyphs.main_files([out], force=True)
     print("wrote", out)
 
 

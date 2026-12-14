@@ -19,14 +19,11 @@ An existing icon is only overwritten with `--force`; to edit one by hand, change
 ```yaml
 folder: royal-blue     # folder colour name (table below), or [top, bottom] hex pair  (default: white)
 glyph: sun-yellow      # glyph tone: tone name | folder colour name | hex  (default: the folder's default tone)
-kind: logo             # logo | shape                         (default: shape)
 size: logo             # logo | picto                                    (default: logo)
 source: pce-cd         # glyph file name to use when it is not <name>    (optional)
 region: [jp, us]       # preferred region/variant tokens, first match wins (optional)
 ```
 
-* `kind: logo`: the glyph is a multi-colour console logo. It is traced into **one single colour**: several whitening modes are tried, rasterised, scored by legibility (edge recall, extent, thin-detail loss) and the best one is traced with potrace. Falls back to simple recolouring if potracer/OpenCV are missing.
-* `kind: shape`: the glyph is already one colour (a pictogram, an icon from an icon set, a typeset label); it is only fitted into the folder. Its fills should be `#ffffff` (a `#000000` fill means a translucent dark detail).
 * `size: logo` fits the glyph in a smaller box (area 72, max 100 x 70), `size: picto` in a bigger one (area 82, max 100 x 82) for compact pictograms and icon-set glyphs.
 * **Defaults**: without `glyph:` the glyph takes the default tone of its folder colour (table below: a light tint of the folder hue on the dark and saturated folders, a dark shade on yellow, white and silver). Without `folder:` the icon is a `white` folder with the dark `ink` glyph. So an icon yml is normally just `folder: <name>`, and a `glyph:` line is an exception (Zelda's yellow triforce on a grey folder, the orange star on the white favourites folder).
 * `glyph:` examples: `mist` (tone), `toasted` (tone), `sun-yellow` (folder colour: a yellow glyph on another folder, e.g. the Zelda triforce on `slate-gray`), `ffcc00` (raw hex). For dark tones the translucent holes of the glyph turn white so details remain readable.
@@ -45,8 +42,25 @@ One folder for all of them. The file name is `<source>[.token[.token]].svg`; **r
 Examples: `atari2600.svg`, `wonderswan.dark.svg`, `wonderswan.light.svg`, `snes.us.svg`, `snes.dark.jp.svg` (token order is free).
 When a name has several files the first existing one of this list is used: `dark.eu`, `dark`, `dark.us`, `dark.jp`, `eu`, `us`, `jp`, `light.eu`, `light`, `light.us`, `light.jp`, then the file without tokens. A yml `region:` list goes first (`region: [jp]` picks `snes.jp.svg`).
 
-Typeset labels (Poppins Bold converted to paths) and pictograms are plain glyph files too, so everything that appears on an icon is a file in this folder.
+### The 256 x 256 canvas
+
+Every glyph file has the same form: `viewBox="0 0 256 256"`, the glyph in **white**, **one colour**, and **centred on the canvas** (marker attribute `data-canvas="256"`). Inside the canvas it can be as big as it likes (the tool leaves a 8 unit margin: at most 240 wide or tall).
+The generator scales a glyph to the size class of its icon (`size:`) from the size of its ink, and then puts the **centre of the canvas** on the centre of the glyph box of the folder. So glyphs never drift when the icons are rebuilt, and if you move a glyph inside its canvas (an optical correction for a play triangle, say) the offset is kept.
+
+Typeset labels, pictograms, icon-set glyphs and traced logos are all plain glyph files in this form.
 `tools/make_star_inset.py` regenerates `star-inset.svg` and `burst-inset.svg` (the shape with an inset outline).
+
+### `tools/normalize_glyphs.py`: bring any SVG into that form
+
+```sh
+python3 tools/normalize_glyphs.py myglyph.svg ...        # a single-colour SVG (any size / viewBox): wrapped and centred on the canvas
+python3 tools/normalize_glyphs.py --trace  somelogo      # a multi-colour logo: whitened, traced into ONE simplified white path, centred
+python3 tools/normalize_glyphs.py --recolour somelogo    # same, but keeping the logo's own shapes (when tracing loses details)
+python3 tools/normalize_glyphs.py --simplify 0..3 ...    # tracing detail: 0 faithful ... 3 very simple (default 2)
+python3 tools/normalize_glyphs.py                        # every glyph that is not canonical yet
+```
+
+Names are `tools/icons/glyphs/<name>.svg` (all region variants of it) or file paths. The tracing tries several recolouring modes and keeps the one that keeps the logo most legible (edges kept, size kept, thin details not lost); embedded bitmaps are dropped. Files already canonical are skipped unless `--force`.
 
 ## Colours
 
@@ -107,14 +121,14 @@ New colours: add a line under `folders:` or `tones:` of `tools/colors.yml` (hex 
 
 ## How to...
 
-**Add an icon**: put the glyph in `tools/icons/glyphs/<name>.svg` (a logo of any colours, or a white shape), write `tools/icons/<name>.yml` (usually just `folder: <colour>`) and run the commands below with `--only <name>`.
+**Add an icon**: put the glyph in `tools/icons/glyphs/<name>.svg`, run `python3 tools/normalize_glyphs.py [--trace] <name>` on it (`--trace` for a multi-colour logo), write `tools/icons/<name>.yml` (usually just `folder: <colour>`) and run the commands below with `--only <name>`.
 
 **Change a colour of one icon**: edit `folder:` / `glyph:` in its yml. **Change a colour everywhere**: edit `tools/colors.yml`.
 
 **Rebuild everything**:
 
 ```sh
-pip install pyyaml pillow numpy opencv-python potracer   # shapely only for make_star_inset.py; rsvg-convert is required
+pip install pyyaml pillow numpy opencv-python potracer   # potracer / opencv only to trace logos (normalize_glyphs.py --trace); shapely only for make_star_inset.py; rsvg-convert is required
 python3 tools/make_glyph_icons.py --force [--only a,b] [--sheet sheet.png]
 python3 tools/make_folder_icons.py     # pastel / saturation of the folder gradients
 python3 tools/make_folder_shadow.py    # folder drop shadows

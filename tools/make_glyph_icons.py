@@ -10,8 +10,9 @@ Everything is data (see tools/icons/README.md for the full documentation, colour
 An existing icon is only overwritten with `--force`.
 After running it: python3 tools/make_folder_icons.py ; python3 tools/make_folder_shadow.py ; python3 tools/build_assets.py
 
+Glyph files must be in the 256 x 256 canvas form of tools/normalize_glyphs.py.
 Usage: python3 tools/make_glyph_icons.py [--force] [--only name,name] [--sheet contact.png] [--palette palette.png]
-Needs: pip install pyyaml pillow numpy opencv-python potracer ; rsvg-convert
+Needs: pip install pyyaml pillow ; rsvg-convert
 """
 import argparse
 import io
@@ -26,6 +27,7 @@ ICONS = os.path.join(ROOT, "_inc", "system_icons")
 SRC = os.path.join(ROOT, "tools", "icons")
 GLYPHS = os.path.join(SRC, "glyphs")
 COLORS = os.path.join(ROOT, "tools", "colors.yml")
+CANVAS_MARK = 'data-canvas="256"'   # glyph files are normalized to a 256 x 256 canvas (tools/normalize_glyphs.py)
 MARK = "data-glyph"   # attribute written on the fitted glyph group
 # glyph box inside the 135.47 frame (centre x, centre y, width, height)
 GX, GY, GW, GH = 67.73, 76.5, 92.0, 60.0
@@ -88,82 +90,15 @@ def luminance(colour):
     return (0.299 * red + 0.587 * green + 0.114 * blue) / 255
 
 
-def inline_css(text):
-    """NanoSVG ignores <style>: copy the class rules into style attributes of the elements that use them."""
-    rules = {}
-    for block in re.findall(r"<style[^>]*>(.*?)</style>", text, flags=re.S):
-        for names, body in re.findall(r"([^{}]+)\{([^}]*)\}", re.sub(r"/\*.*?\*/", "", block, flags=re.S)):
-            for name in re.findall(r"\.([\w-]+)", names):
-                rules[name] = rules.get(name, "") + body.strip().rstrip(";") + ";"
-    if not rules:
-        return text
-    text = re.sub(r"<style[^>]*>.*?</style>", "", text, flags=re.S)
-
-    def swap(match):
-        tag = match.group(0)
-        classes = re.search(r'\sclass="([^"]*)"', tag)
-        if not classes:
-            return tag
-        css = "".join(rules.get(c, "") for c in classes.group(1).split())
-        tag = tag.replace(classes.group(0), "")
-        style = re.search(r'\sstyle="([^"]*)"', tag)
-        if style:
-            return tag.replace(style.group(0), ' style="%s;%s"' % (css, style.group(1)))
-        return tag[:-2] + ' style="%s"/>' % css if tag.endswith("/>") else tag[:-1] + ' style="%s">' % css
-    return re.sub(r"<[a-zA-Z][^>]*>", swap, text)
-
-
-def whiten(text, mode="A"):
-    """Recolour a logo SVG for a white glyph: light fills become white, dark fills become a translucent dark "hole" (so details survive);
-    when the logo has no light fill at all, everything becomes white. Gradients and metadata are dropped."""
-    text = re.sub(r"<\?xml[^>]*\?>", "", text)
-    text = re.sub(r"<sodipodi:namedview.*?(?:/>|</sodipodi:namedview>)", "", text, flags=re.S)
-    text = re.sub(r"<metadata.*?</metadata>", "", text, flags=re.S)
-    # gradient fills -> the first stop colour (so that dark / light parts can still be told apart)
-    first = {}
-    for gid, body in re.findall(r'<(?:linear|radial)Gradient\b[^>]*?\bid="([^"]+)"[^>]*>(.*?)</(?:linear|radial)Gradient>', text, flags=re.S):
-        stop = re.search(r"stop-color\s*[:=]\s*\"?(#[0-9a-fA-F]{3,6})", body)
-        if stop:
-            first[gid] = stop.group(1)
-    text = re.sub(r"url\(#([^)]+)\)", lambda m: first.get(m.group(1), "#ffffff"), text)
-    text = re.sub(r"<(?:linearGradient|radialGradient|filter|mask|pattern)\b[^>]*/>", "", text)
-    text = re.sub(r"<(linearGradient|radialGradient|filter|mask|pattern)\b.*?</\1>", "", text, flags=re.S)
-    text = inline_css(text)
-    values = [m.group(2) for m in re.finditer(r'(fill|stroke)\s*(?:=\s*"|:\s*)([^";}]+)', text)]
-    lums = [luminance(v) for v in values if v.strip() != "none" and not v.strip().startswith("url")]
-    lums = [v for v in lums if v is not None]
-    # the fills used by most elements are the "ink" (white); the other kind becomes the translucent dark detail
-    light = sum(1 for v in lums if v >= 0.5)
-    has_light = light > 0 and mode != "C"
-    invert = mode == "B"
-    cut = 0.3 if mode == "D" else 0.5
-
-    def recolour(attr, value, as_attr):
-        value = value.strip()
-        if value == "none":
-            return None
-        lum = luminance(value)
-        dark = has_light and lum is not None and ((lum < cut) != invert)
-        colour = "#000000" if dark else "#ffffff"
-        extra = (attr + "-opacity", "0.38") if dark else None
-        if as_attr:
-            return '%s="%s"%s' % (attr, colour, (' %s="%s"' % extra) if extra else "")
-        return "%s:%s%s" % (attr, colour, (";%s:%s" % extra) if extra else "")
-    text = re.sub(r'\b(fill|stroke)\s*=\s*"([^"]*)"', lambda m: recolour(m.group(1), m.group(2), True) or m.group(0), text)
-    text = re.sub(r"\b(fill|stroke)\s*:\s*([^;\"}]+)", lambda m: recolour(m.group(1), m.group(2), False) or m.group(0), text)
-    text = re.sub(r"(stop-color|flood-color)\s*:\s*[^;\"}]+;?", "", text)
-    return text
-
-
 def inner_and_box(svg_text):
-    """Returns (inner markup, bbox of the visible ink in viewBox units) of a whitened logo, or None."""
+    """Returns {"inner" markup, "box" bbox of the visible ink in viewBox units, "centre" of the canvas for canonical files} of a glyph, or None."""
     m = re.search(r"<svg\b[^>]*>", svg_text)
     root = m.group(0)
     vb = re.search(r'viewBox="\s*([-\d.eE+]+)[ ,]+([-\d.eE+]+)[ ,]+([-\d.eE+]+)[ ,]+([-\d.eE+]+)\s*"', root)
     if not vb:
         return None
     vx, vy, vw, vh = (float(v) for v in vb.groups())
-    inner = svg_text[m.end():svg_text.rindex("</svg>")]
+    inner = re.sub(r"<metadata\b.*?</metadata>", "", svg_text[m.end():svg_text.rindex("</svg>")], flags=re.S)
     if "<image" in inner or "<use" in inner:   # NanoSVG draws neither
         return None
     width = 800
@@ -185,159 +120,8 @@ def inner_and_box(svg_text):
         return None
     sx, sy = vw / width, vh / height
     box = (vx + bbox[0] * sx, vy + bbox[1] * sy, vx + bbox[2] * sx, vy + bbox[3] * sy)
-    return {"inner": inner, "box": box}
-
-
-def white_fraction(svg_text):
-    """Share of the ink bounding box that is solid white (a readable glyph is mostly neither empty nor a plate)."""
-    got = inner_and_box(svg_text)
-    if got is None:
-        return None
-    x0, y0, x1, y1 = got["box"]
-    probe = svg_text
-    m = re.search(r"<svg\b[^>]*>", probe)
-    vb = re.search(r'viewBox="\s*([-\d.eE+]+)[ ,]+([-\d.eE+]+)[ ,]+([-\d.eE+]+)[ ,]+([-\d.eE+]+)\s*"', m.group(0))
-    vx, vy, vw, vh = (float(v) for v in vb.groups())
-    width = 400
-    height = max(1, round(width * vh / vw))
-    doc = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sodipodi="x" xmlns:inkscape="y" viewBox="%s %s %s %s" '
-           'width="%d" height="%d" preserveAspectRatio="none"><rect x="%s" y="%s" width="%s" height="%s" fill="#000000"/><g fill="#ffffff">%s</g></svg>'
-           % (vx, vy, vw, vh, width, height, vx, vy, vw, vh, got["inner"]))
-    png = subprocess.run(["rsvg-convert", "-f", "png"], input=doc.encode(), capture_output=True, check=False).stdout
-    from PIL import Image
-    img = Image.open(io.BytesIO(png)).convert("L")
-    sx, sy = width / vw, height / vh
-    crop = img.crop((int((x0 - vx) * sx), int((y0 - vy) * sy), max(int((x1 - vx) * sx) + 1, int((x0 - vx) * sx) + 2), max(int((y1 - vy) * sy) + 1, int((y0 - vy) * sy) + 2)))
-    hist = crop.histogram()
-    return sum(hist[200:]) / max(1, crop.width * crop.height)
-
-
-def best_whiten(raw):
-    """Tries the recolouring modes and keeps the one whose white ink covers about a third of the glyph box."""
-    best, best_score = None, 9.0
-    for mode in "ABCD":
-        text = whiten(raw, mode)
-        frac = white_fraction(text)
-        if frac is None:
-            continue
-        score = abs(frac - 0.34) + (0.0 if mode == "A" else 0.02)
-        if score < best_score:
-            best, best_score = text, score
-    return best
-
-
-TRACE_WIDTH = 1100   # px of the raster that is vectorised
-SCORE_WIDTH = 500    # px of the rasters that are compared when choosing the recolouring mode
-
-
-def _view(svg_text):
-    """(viewBox tuple, inner markup) of an SVG, or None when it has no viewBox or draws images / <use>."""
-    root = re.search(r"<svg\b[^>]*>", svg_text)
-    vb = re.search(r'viewBox="\s*([-\d.eE+]+)[ ,]+([-\d.eE+]+)[ ,]+([-\d.eE+]+)[ ,]+([-\d.eE+]+)\s*"', root.group(0)) if root else None
-    if not vb or "<image" in svg_text or "<use" in svg_text:
-        return None
-    return tuple(float(v) for v in vb.groups()), svg_text[root.end():svg_text.rindex("</svg>")]
-
-
-def _raster(view, width, background, ink=None):
-    """Gray (ink given: white ink on black) or RGB (no ink: the logo as it is) numpy array of a logo drawn at the given width."""
-    import numpy as np
-    from PIL import Image
-    (vx, vy, vw, vh), inner = view
-    width = width if vw >= vh else max(200, round(width * vw / vh))
-    height = max(1, round(width * vh / vw))
-    probe = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sodipodi="x" xmlns:inkscape="y" '
-             'viewBox="%s %s %s %s" width="%d" height="%d" preserveAspectRatio="none"><rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>'
-             '<g %s>%s</g></svg>' % (vx, vy, vw, vh, width, height, vx - vw, vy - vh, 3 * vw, 3 * vh, background, 'fill="#ffffff"' if ink else "", inner))
-    png = subprocess.run(["rsvg-convert", "-f", "png"], input=probe.encode(), capture_output=True, check=False).stdout
-    if not png:
-        return None
-    return np.array(Image.open(io.BytesIO(png)).convert("L" if ink else "RGB"))
-
-
-def edge_recall(original, mask):
-    """Share of the colour edges of the original logo that survive as an edge of the one-colour mask: a mode that fuses letters or drops outlines scores low."""
-    import cv2
-    import numpy as np
-    edges = np.zeros(mask.shape, bool)
-    for picture in original:   # the logo on white and on black, so that white-only logos have edges too
-        for channel in range(3):
-            edges |= cv2.Canny(picture[:, :, channel], 60, 160) > 0
-    if edges.sum() < 20:
-        return 0.0
-    m8 = mask.astype(np.uint8) * 255
-    boundary = cv2.morphologyEx(m8, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
-    near = cv2.dilate(boundary.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
-    return float((edges & near).sum()) / float(edges.sum())
-
-
-def extent_ratio(original, mask):
-    """Size of the mask's bounding box against the box of everything the original draws (a mode that drops part of the logo scores low)."""
-    import numpy as np
-    drawn = (original[0].astype(int) < 235).any(axis=2) | (original[1].astype(int) > 20).any(axis=2)
-    if not drawn.any() or not mask.any():
-        return 0.0
-    def area(m):
-        ys, xs = np.nonzero(m)
-        return float((xs.max() - xs.min() + 1) * (ys.max() - ys.min() + 1))
-    return min(1.0, area(mask) / area(drawn))
-
-
-def thin_loss(mask):
-    """Share of the ink that is thinner than about 1.4 % of the logo width (it would vanish at icon size)."""
-    import cv2
-    import numpy as np
-    k = max(3, int(mask.shape[1] * 0.014) | 1)
-    opened = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
-    return 1.0 - float(opened.sum()) / max(1.0, float(mask.sum()))
-
-
-def best_mono(raw):
-    """One-colour glyph of a logo: of the recolouring modes, the one whose white-on-black mask keeps most of the logo's edges while covering a sensible
-    share of its box; its mask is traced into a single even-odd path, so the dark parts are real transparent holes. {"inner", "box"} or None."""
-    try:
-        import numpy as np
-        import potrace
-    except ImportError:
-        return None
-    original_view = _view(raw)
-    if original_view is None:
-        return None
-    original = [_raster(original_view, SCORE_WIDTH, "#ffffff"), _raster(original_view, SCORE_WIDTH, "#000000")]
-    best, best_score = None, -9.0
-    for mode in "ABCD":
-        text = whiten(raw, mode)
-        view = _view(text)
-        small = None if view is None or white_fraction(text) is None else _raster(view, SCORE_WIDTH, "#000000", ink=True)
-        if small is None or original[0] is None or original[1] is None or small.shape[:2] != original[0].shape[:2]:
-            continue
-        mask = small > 128
-        ys, xs = np.nonzero(mask)
-        if len(xs) < 30:
-            continue
-        cover = mask.sum() / float((xs.max() - xs.min() + 1) * (ys.max() - ys.min() + 1))
-        score = edge_recall(original, mask) + 0.6 * extent_ratio(original, mask) - 0.8 * abs(cover - 0.4) - 1.2 * thin_loss(mask)
-        if score > best_score:
-            best, best_score = (text, view), score
-    if best is None:
-        return None
-    text, view = best
-    mask = _raster(view, TRACE_WIDTH, "#000000", ink=True) > 128
-    ys, xs = np.nonzero(mask)
-    if len(xs) < 50:
-        return None
-    parts = []
-    for curve in potrace.Bitmap(~mask).trace(turdsize=6, turnpolicy=potrace.POTRACE_TURNPOLICY_MINORITY, alphamax=1.0, opticurve=True, opttolerance=0.5):
-        start = curve.start_point
-        seg = ["M%.1f %.1f" % (start.x, start.y)]
-        for piece in curve.segments:
-            if piece.is_corner:
-                seg.append("L%.1f %.1f L%.1f %.1f" % (piece.c.x, piece.c.y, piece.end_point.x, piece.end_point.y))
-            else:
-                seg.append("C%.1f %.1f %.1f %.1f %.1f %.1f" % (piece.c1.x, piece.c1.y, piece.c2.x, piece.c2.y, piece.end_point.x, piece.end_point.y))
-        parts.append(" ".join(seg) + " Z")
-    box = (float(xs.min()), float(ys.min()), float(xs.max() + 1), float(ys.max() + 1))
-    return {"inner": '<path fill-rule="evenodd" d="%s"/>' % " ".join(parts), "box": box}
+    centre = (vx + vw / 2, vy + vh / 2) if CANVAS_MARK in root else None
+    return {"inner": inner, "box": box, "centre": centre}
 
 
 # glyph size: every glyph is scaled so that its bounding box has the same "area" (sqrt(w * h) = AREA), capped by a maximum width and height;
@@ -358,7 +142,8 @@ def _fit(got, size):
     x0, y0, x1, y1 = got["box"]
     w, h = x1 - x0, y1 - y0
     k = min(size["w"] / w, size["h"] / h, size["area"] / (w * h) ** 0.5)
-    tx, ty = GX - k * (x0 + x1) / 2, GY - k * (y0 + y1) / 2
+    cx, cy = got.get("centre") or ((x0 + x1) / 2, (y0 + y1) / 2)   # the canvas centre is the glyph's anchor, so a glyph never drifts
+    tx, ty = GX - k * cx, GY - k * cy
     return '<g %s="1" fill="#ffffff" transform="matrix(%.5f,0,0,%.5f,%.4f,%.4f)">%s</g>' % (MARK, k, k, tx, ty, got["inner"])
 
 
@@ -434,13 +219,6 @@ def glyph_of(spec, name):
         return None
     raw = open(path, encoding="utf-8").read()
     picto = spec.get("size", "logo") == "picto"
-    if spec.get("kind", "shape") == "logo":
-        mono = best_mono(raw)
-        glyph = mono and glyph_group(mono)
-        if glyph is None:   # no potracer / OpenCV, or a logo that cannot be traced: keep the recoloured logo as it is
-            text = best_whiten(raw)
-            glyph = None if text is None else glyph_group({"svg": text, "picto": picto})
-        return glyph
     return glyph_group({"svg": raw, "picto": picto})
 
 
