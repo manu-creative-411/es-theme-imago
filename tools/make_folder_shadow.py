@@ -86,7 +86,7 @@ def main():
     """Patch every icon."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--radius", type=float, default=7, help="blur radius in folder units")
-    parser.add_argument("--strength", type=float, default=0.032, help="opacity of each layer (0 = remove)")
+    parser.add_argument("--strength", type=float, default=0.025, help="opacity of each layer (0 = remove)")
     parser.add_argument("--pad", type=float, default=8, help="viewBox margin added to the icons, in viewBox units")
     args = parser.parse_args()
     for path in sorted(glob.glob(os.path.join(ICONS, "*.svg"))):
