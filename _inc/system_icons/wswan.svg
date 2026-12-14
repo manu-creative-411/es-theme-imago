@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-8 -8 151.46666 151.46666" version="1.1">
   <defs>
-    <linearGradient data-orig="606e7a,46505a" x1="55.033333" y1="6.3499999" x2="55.033333" y2="18.520824" gradientUnits="userSpaceOnUse" id="linearGradient16_tint">
-      <stop style="stop-color:#647684;stop-opacity:1;" offset="0" />
-      <stop style="stop-color:#4c5965;stop-opacity:1;" offset="1" />
+    <linearGradient data-orig="565e68,383e46" x1="55.033333" y1="6.3499999" x2="55.033333" y2="18.520824" gradientUnits="userSpaceOnUse" id="linearGradient16_tint">
+      <stop style="stop-color:#5c6672;stop-opacity:1;" offset="0" />
+      <stop style="stop-color:#404751;stop-opacity:1;" offset="1" />
     </linearGradient>
-    <linearGradient data-orig="606e7a,46505a" x1="67.73333" y1="18.520832" x2="67.73333" y2="129.11667" gradientUnits="userSpaceOnUse" id="linearGradient18_tint">
-      <stop style="stop-color:#647684;stop-opacity:1;" offset="0" />
-      <stop style="stop-color:#4c5965;stop-opacity:1;" offset="1" />
+    <linearGradient data-orig="565e68,383e46" x1="67.73333" y1="18.520832" x2="67.73333" y2="129.11667" gradientUnits="userSpaceOnUse" id="linearGradient18_tint">
+      <stop style="stop-color:#5c6672;stop-opacity:1;" offset="0" />
+      <stop style="stop-color:#404751;stop-opacity:1;" offset="1" />
     </linearGradient>
   </defs>
   <g id="layer1">
