@@ -323,7 +323,7 @@ def icon_set_glyph(folder, name):
 # name -> (folder colour, source folder, icon). Common entries and generic platforms: Remix Icon (Apache-2.0); store / Linux logos: Simple Icons (CC0).
 # These replace whatever is there (hand-drawn pictograms, typeset labels, old logos), except the Windows icon, which is left as it is.
 ICON_SETS = {
-    "auto-favorites": ("azure-blue", "remixicon", "star-fill"),
+    "auto-favorites": ("azure-blue", "custom", "star-inset"),
     "auto-allgames": ("white", "custom", "controller-fill"),
     "auto-lastplayed": ("royal-blue", "remixicon", "history-fill"),
     "auto-neverplayed": ("spring-green", "remixicon", "sparkling-fill"),
