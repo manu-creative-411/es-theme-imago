@@ -21,14 +21,12 @@ folder: royal-blue     # folder colour name (table below), or [top, bottom] hex 
 glyph: sun-yellow      # glyph tone: tone name | folder colour name | hex  (default: the folder's default tone)
 kind: logo             # logo | shape                         (default: shape)
 size: logo             # logo | picto                                    (default: logo)
-fit: false             # glyph already placed and sized in the 135.47 frame: use as drawn  (default: true)
 source: pce-cd         # glyph file name to use when it is not <name>    (optional)
 region: [jp, us]       # preferred region/variant tokens, first match wins (optional)
 ```
 
 * `kind: logo`: the glyph is a multi-colour console logo. It is traced into **one single colour**: several whitening modes are tried, rasterised, scored by legibility (edge recall, extent, thin-detail loss) and the best one is traced with potrace. Falls back to simple recolouring if potracer/OpenCV are missing.
 * `kind: shape`: the glyph is already one colour (a pictogram, an icon from an icon set, a typeset label); it is only fitted into the folder. Its fills should be `#ffffff` (a `#000000` fill means a translucent dark detail).
-* `fit: false`: the glyph file is drawn directly in the icon frame (viewBox `0 0 135.47 135.47`, folder at the back) and is neither fitted nor resized, only recoloured. Used by the icons whose glyph is drawn in Inkscape (n64, gc, windows...). Their ymls say `glyph: white` so that their own details keep their colours.
 * `size: logo` fits the glyph in a smaller box (area 66, max 94 x 64), `size: picto` in a bigger one (area 76, max 94 x 76) for compact pictograms and icon-set glyphs.
 * **Defaults**: without `glyph:` the glyph takes the default tone of its folder colour (table below: a light tint of the folder hue on the dark and saturated folders, a dark shade on yellow, white and silver). Without `folder:` the icon is a `white` folder with the dark `ink` glyph. So an icon yml is normally just `folder: <name>`, and a `glyph:` line is an exception (Zelda's yellow triforce on a grey folder, the orange star on the white favourites folder).
 * `glyph:` examples: `mist` (tone), `toasted` (tone), `sun-yellow` (folder colour: a yellow glyph on another folder, e.g. the Zelda triforce on `slate-gray`), `ffcc00` (raw hex). For dark tones the translucent holes of the glyph turn white so details remain readable.

@@ -425,8 +425,6 @@ def glyph_of(spec, name):
     if path is None:
         return None
     raw = open(path, encoding="utf-8").read()
-    if spec.get("fit") is False:   # glyph already placed and sized inside the 135.47 frame: used as drawn
-        return re.search(r"<svg[^>]*>(.*)</svg>", raw, re.S).group(1)
     picto = spec.get("size", "logo") == "picto"
     if spec.get("kind", "shape") == "logo":
         mono = best_mono(raw)
