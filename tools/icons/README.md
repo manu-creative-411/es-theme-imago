@@ -46,7 +46,7 @@ Examples: `atari2600.svg`, `wonderswan.dark.svg`, `wonderswan.light.svg`, `snes.
 When a name has several files the first existing one of this list is used: `dark.eu`, `dark`, `dark.us`, `dark.jp`, `eu`, `us`, `jp`, `light.eu`, `light`, `light.us`, `light.jp`, then the file without tokens. A yml `region:` list goes first (`region: [jp]` picks `snes.jp.svg`).
 
 Typeset labels (Poppins Bold converted to paths) and pictograms are plain glyph files too, so everything that appears on an icon is a file in this folder.
-`tools/make_star_inset.py` regenerates `star-inset.svg`.
+`tools/make_star_inset.py` regenerates `star-inset.svg` and `burst-inset.svg` (the shape with an inset outline).
 
 ## Colours
 

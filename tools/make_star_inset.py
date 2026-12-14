@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Builds tools/icons/glyphs/star-inset.svg: a five-point star whose inside is an inset outline star.
+"""Builds tools/icons/glyphs/star-inset.svg and burst-inset.svg: a shape (five-point star, comic impact burst) with an inset outline inside.
 
-The glyph is an outer star ring, a transparent gap of the same width and a smaller solid star inside it (even-odd path). Needs shapely.
+The glyph is an outer ring, a transparent gap of the same width and a smaller solid copy of the shape inside it (even-odd path). Needs shapely.
 """
 import math
 import os
 
 from shapely.geometry import Polygon
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", "glyphs", "star-inset.svg")
+GLYPHS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", "glyphs")
+# impact burst of the beat'em up icon, as points in a 100 x 100 box
+BURST = "50,2 58,26 80,12 74,38 98,40 78,56 96,74 70,72 70,98 54,78 40,98 36,72 10,80 26,58 4,42 30,38 20,14 42,28"
 RADIUS = 11.6      # circumradius of the outer star, in a 24 x 24 box
 RATIO = 0.5        # inner / outer radius of the star polygon
 STEP = 1.2         # width of the ring and of the gap
@@ -36,14 +38,30 @@ def path_of(geom):
     return " ".join(parts)
 
 
-def main():
-    outer = star().buffer(-ROUND).buffer(ROUND, quad_segs=12)
+def burst():
+    """The impact burst scaled into the 24 x 24 box, centred on its bounding box."""
+    pairs = [tuple(float(v) for v in item.split(",")) for item in BURST.split()]
+    poly = Polygon(pairs)
+    x0, y0, x1, y1 = poly.bounds
+    scale = 23.2 / max(x1 - x0, y1 - y0)
+    return Polygon([(12 + (x - (x0 + x1) / 2) * scale, 12 + (y - (y0 + y1) / 2) * scale) for x, y in pairs])
+
+
+def build(shape_in, name):
+    """Write GLYPHS/<name>.svg for a polygon."""
+    outer = shape_in.buffer(-ROUND).buffer(ROUND, quad_segs=12)
     gap_in = outer.buffer(-STEP, join_style=2)
     inner = gap_in.buffer(-STEP, join_style=2).buffer(-0.3).buffer(0.3, quad_segs=12)
     shape = outer.difference(gap_in.difference(inner))
-    with open(OUT, "w", encoding="utf-8") as handle:
+    out = os.path.join(GLYPHS, name + ".svg")
+    with open(out, "w", encoding="utf-8") as handle:
         handle.write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill-rule="evenodd" d="%s"/></svg>\n' % path_of(shape))
-    print("wrote", OUT)
+    print("wrote", out)
+
+
+def main():
+    build(star(), "star-inset")
+    build(burst(), "burst-inset")
 
 
 if __name__ == "__main__":
