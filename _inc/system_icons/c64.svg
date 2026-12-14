@@ -1,13 +1,13 @@
 <?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="-8 -8 151.46666 151.46666" version="1.1">
   <defs>
-    <linearGradient data-orig="1766f5,0f46bd" x1="55.033333" y1="6.3499999" x2="55.033333" y2="18.520824" gradientUnits="userSpaceOnUse" id="linearGradient16_tint">
-      <stop style="stop-color:#196bff;stop-opacity:1;" offset="0" />
-      <stop style="stop-color:#0d4acf;stop-opacity:1;" offset="1" />
+    <linearGradient data-orig="2058cc,153f96" x1="55.033333" y1="6.3499999" x2="55.033333" y2="18.520824" gradientUnits="userSpaceOnUse" id="linearGradient16_tint">
+      <stop style="stop-color:#1358e7;stop-opacity:1;" offset="0" />
+      <stop style="stop-color:#0e42ae;stop-opacity:1;" offset="1" />
     </linearGradient>
-    <linearGradient data-orig="1766f5,0f46bd" x1="67.73333" y1="18.520832" x2="67.73333" y2="129.11667" gradientUnits="userSpaceOnUse" id="linearGradient18_tint">
-      <stop style="stop-color:#196bff;stop-opacity:1;" offset="0" />
-      <stop style="stop-color:#0d4acf;stop-opacity:1;" offset="1" />
+    <linearGradient data-orig="2058cc,153f96" x1="67.73333" y1="18.520832" x2="67.73333" y2="129.11667" gradientUnits="userSpaceOnUse" id="linearGradient18_tint">
+      <stop style="stop-color:#1358e7;stop-opacity:1;" offset="0" />
+      <stop style="stop-color:#0e42ae;stop-opacity:1;" offset="1" />
     </linearGradient>
   </defs>
   <g id="layer1">
@@ -31,7 +31,7 @@
       <path id="path46" style="display:inline;fill:url(#linearGradient16_tint);stroke-width:11.9431;paint-order:stroke fill markers" d="M 23.283333,6.3499999 C 13.931311,6.3499993 6.3499993,13.931311 6.3499999,23.283333 v 88.899997 c -4.4e-6,9.35202 7.5813081,16.93334 16.9333331,16.93334 h 88.899997 c 9.35203,0 16.93334,-7.58131 16.93334,-16.93334 V 35.454166 c 0,-9.352025 -7.58132,-16.933337 -16.93334,-16.933333 H 81.206412 c -4.481648,-0.007 -8.777898,-1.79035 -11.947074,-4.959387 h -5.17e-4 L 67.006245,11.309904 C 64.232581,8.5501252 60.588767,6.836045 56.694213,6.4590372 56.143566,6.3864125 55.588748,6.3499885 55.033333,6.3499999 h -0.0088 z" />
       <path id="path50" style="display:inline;fill:url(#linearGradient18_tint);stroke-width:11.9431;paint-order:stroke fill markers" d="m 23.283333,18.520833 c -9.352022,-1e-6 -16.9333337,7.581311 -16.9333331,16.933333 v 76.729104 c -4.4e-6,9.35202 7.5813081,16.93334 16.9333331,16.93334 h 88.899997 c 9.35203,0 16.93334,-7.58131 16.93334,-16.93334 V 35.454166 c 0,-9.352025 -7.58132,-16.933337 -16.93334,-16.933333 z" />
     </g>
-    <g data-glyph="1" fill="#ffffff" transform="matrix(0.29064,0,0,0.29064,21.7300,71.0910)">
+    <g data-glyph="1" fill="#ffffff" transform="matrix(0.29696,0,0,0.29696,20.7300,70.9735)">
       <defs id="defs11" />
       <g id="rect1" style="opacity:1">
         <path style="baseline-shift:baseline;display:inline;overflow:visible;vector-effect:none;fill:#ffffff;stroke-linecap:round;stroke-linejoin:round;paint-order:markers stroke fill;enable-background:accumulate;stop-opacity:1" d="M 18.609375,0 C 8.3513161,0 -0.00195313,8.3513161 -0.00195313,18.609375 v 0.002 c 0,10.258059 8.35326923,18.609375 18.61132813,18.609375 H 297.93359 c 10.25806,0 18.61133,-8.351316 18.61133,-18.609375 v -0.002 C 316.54492,8.3513161 308.19165,0 297.93359,0 Z m 0,6 H 297.93359 c 7.03782,0 12.61133,5.571554 12.61133,12.609375 v 0.002 c 0,7.037821 -5.57351,12.609375 -12.61133,12.609375 H 18.609375 C 11.571554,31.220703 6,25.649149 6,18.611328 v -0.002 C 6,11.571554 11.571554,6 18.609375,6 Z" id="path12" />

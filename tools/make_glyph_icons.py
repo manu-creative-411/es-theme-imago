@@ -25,10 +25,13 @@ MARK = "data-glyph"
 # folder colour combos: name -> (top, bottom). The first twelve are the ones of _template.svg; sun-yellow is the brighter yellow used by new icons.
 COMBOS = {
     "vivid-red": ("f23030", "b01c24"), "vivid-orange": ("ff7a0d", "cc5200"), "sun-yellow": ("fcc60a", "e69000"),
-    "spring-green": ("10d455", "0c9a3c"), "azure-blue": ("0e96f5", "0e66bd"), "royal-blue": ("1766f5", "0f46bd"),
-    "navy-blue": ("2b4f94", "1e386b"), "electric-violet": ("7a3cf5", "5628bd"), "neon-magenta": ("d018f5", "9a10b5"),
-    "slate-gray": ("5f7080", "43505c"), "dusk-blue": ("3d5878", "2b4058"), "silver": ("bdc6cf", "8b9198"),
+    "spring-green": ("10d455", "0c9a3c"), "azure-blue": ("0e96f5", "0e66bd"), "royal-blue": ("2058cc", "153f96"),
+    "electric-violet": ("7a3cf5", "5628bd"), "neon-magenta": ("d018f5", "9a10b5"),
+    "slate-gray": ("565e68", "383e46"), "dusk-blue": ("2a6486", "1b4560"), "silver": ("bdc6cf", "8b9198"),
 }
+# glyph colour per folder colour (default white) and per icon name; a dark one turns the translucent "holes" light.
+COMBO_TINT = {"sun-yellow": "1f1b0d"}
+NAME_TINT = {"zelda": "fcc60a"}
 # glyph box inside the 135.47 frame (centre x, centre y, width, height)
 GX, GY, GW, GH = 67.73, 76.5, 92.0, 60.0
 
@@ -43,15 +46,15 @@ COLOR = {
     "archimedes": "vivid-red", "fm7": "dusk-blue", "fmtowns": "dusk-blue", "pc": "azure-blue", "pc60": "dusk-blue", "pc88": "dusk-blue",
     "pc98": "dusk-blue", "cplus": "royal-blue", "laser310": "slate-gray", "tutor": "slate-gray", "socrates": "slate-gray", "pdp1": "slate-gray",
     "enterprise": "vivid-orange", "hcl": "slate-gray", "lowresnx": "azure-blue", "pyxel": "azure-blue", "pygame": "spring-green",
-    "uzebox": "slate-gray", "vircon32": "royal-blue", "arduboy": "navy-blue",
+    "uzebox": "slate-gray", "vircon32": "royal-blue", "arduboy": "royal-blue",
     # older consoles
-    "3do": "vivid-orange", "adam": "royal-blue", "advision": "slate-gray", "arcadia": "navy-blue", "astrocade": "vivid-red",
+    "3do": "vivid-orange", "adam": "royal-blue", "advision": "slate-gray", "arcadia": "royal-blue", "astrocade": "vivid-red",
     "casloopy": "neon-magenta", "channelf": "vivid-orange", "colecovision": "royal-blue", "creativision": "slate-gray",
     "gamate": "silver", "gamecom": "slate-gray", "gamepock": "slate-gray", "gmaster": "slate-gray", "gp32": "slate-gray",
-    "intellivision": "sun-yellow", "megaduck": "spring-green", "pcfx": "navy-blue", "pce-cd": "vivid-red", "pcenginecd": "vivid-red",
+    "intellivision": "sun-yellow", "megaduck": "spring-green", "pcfx": "royal-blue", "pce-cd": "vivid-red", "pcenginecd": "vivid-red",
     "supergrafx": "vivid-red", "satellaview": "spring-green", "gb2players": "slate-gray", "gbc2players": "vivid-orange",
-    "vc4000": "slate-gray", "videopacplus": "navy-blue", "wonderswan": "slate-gray", "wonderswancolor": "neon-magenta", "neogeocd": "dusk-blue",
-    "ps4": "navy-blue", "psvita": "azure-blue", "msu-md": "dusk-blue", "sgb-msu1": "slate-gray", "snes-msu1": "spring-green",
+    "vc4000": "slate-gray", "videopacplus": "royal-blue", "wonderswan": "slate-gray", "wonderswancolor": "neon-magenta", "neogeocd": "dusk-blue",
+    "ps4": "royal-blue", "psvita": "azure-blue", "msu-md": "dusk-blue", "sgb-msu1": "slate-gray", "snes-msu1": "spring-green",
     "lcdgames": "slate-gray",
     # arcade boards
     "chihiro": "royal-blue", "naomi": "vivid-orange", "naomi2": "vivid-orange", "model2": "royal-blue", "model3": "royal-blue",
@@ -247,9 +250,9 @@ TEXT = {
     "spectravideo": ("SPECTRA\nVIDEO", "slate-gray"), "apfm1000": ("M-1000", "slate-gray"), "vg5k": ("VG 5000", "slate-gray"), "p2000t": ("P2000T", "slate-gray"),
     "camplynx": ("CAMPLYNX", "slate-gray"), "sg-1000": ("SG-1000", "royal-blue"), "sc-3000": ("SC-3000", "royal-blue"), "scv": ("SCV", "vivid-red"),
     "pv1000": ("PV-1000", "slate-gray"), "supervision": ("SUPER\nVISION", "slate-gray"), "supracan": ("SUPRA\nCAN", "vivid-orange"), "vsmile": ("V.SMILE", "spring-green"),
-    "vis": ("VIS", "dusk-blue"), "plugnplay": ("PLUG\n& PLAY", "slate-gray"), "odyssey2": ("ODYSSEY\n2", "slate-gray"), "videopac": ("VIDEOPAC", "navy-blue"),
+    "vis": ("VIS", "dusk-blue"), "plugnplay": ("PLUG\n& PLAY", "slate-gray"), "odyssey2": ("ODYSSEY\n2", "slate-gray"), "videopac": ("VIDEOPAC", "royal-blue"),
     "multivision": ("MULTI\nVISION", "slate-gray"), "ngage": ("N-GAGE", "spring-green"), "pico": ("PICO", "vivid-orange"), "pico8": ("PICO-8", "neon-magenta"),
-    "tic80": ("TIC-80", "navy-blue"), "wasm4": ("WASM-4", "electric-violet"), "cps1": ("CPS-1", "vivid-red"), "cps2": ("CPS-2", "vivid-red"),
+    "tic80": ("TIC-80", "royal-blue"), "wasm4": ("WASM-4", "electric-violet"), "cps1": ("CPS-1", "vivid-red"), "cps2": ("CPS-2", "vivid-red"),
     "cps3": ("CPS-3", "vivid-red"), "hikaru": ("HIKARU", "vivid-orange"), "segastv": ("ST-V", "royal-blue"), "namco2x6": ("SYSTEM\n246 / 256", "vivid-red"),
     "zinc": ("ZiNc", "slate-gray"), "gaelco": ("GAELCO", "vivid-red"), "igs": ("IGS", "slate-gray"), "irem": ("IREM", "royal-blue"),
     "capcom": ("CAPCOM", "vivid-red"), "cave": ("CAVE", "vivid-red"), "jp": ("JP", "vivid-red"), "us": ("US", "royal-blue"), "br": ("BR", "spring-green"),
@@ -310,7 +313,7 @@ def icon_set_glyph(folder, name):
 # These replace whatever is there (hand-drawn pictograms, typeset labels, old logos), except the Windows icon, which is left as it is.
 ICON_SETS = {
     "auto-favorites": ("sun-yellow", "remixicon", "star-fill"),
-    "auto-allgames": ("azure-blue", "remixicon", "gamepad-fill"),
+    "auto-allgames": ("azure-blue", "custom", "controller-fill"),
     "auto-lastplayed": ("royal-blue", "remixicon", "history-fill"),
     "auto-neverplayed": ("spring-green", "remixicon", "sparkling-fill"),
     "auto-at2players": ("electric-violet", "remixicon", "group-fill"),
@@ -357,7 +360,7 @@ def sonic_specials():
     """name -> (combo, glyph entry) for the Sonic family."""
     head, snk = source_glyph(SONIC_TEAM_SVG), source_glyph(SNK_SVG)
     return {"sonic": ("royal-blue", head), "sonicretro": ("azure-blue", head), "sonic-mania": ("vivid-orange", head),
-            "sonic3-air": ("vivid-red", snk), "zelda": ("sun-yellow", triforce_entry())}
+            "sonic3-air": ("vivid-red", snk), "zelda": ("slate-gray", triforce_entry())}
 
 
 def logo_file(name):
@@ -531,20 +534,36 @@ def best_whiten(raw):
     return best
 
 
+# glyph size: every glyph is scaled so that its bounding box has the same "area" (sqrt(w * h) = AREA), capped by a maximum width and height;
+# logos and typeset labels use the smaller set, drawn pictograms and icon-set glyphs the bigger one
+SIZE_LOGO = {"area": 66.0, "w": 94.0, "h": 64.0}
+SIZE_PICTO = {"area": 76.0, "w": 94.0, "h": 76.0}
+
+
 def glyph_group(entry):
     """Group of white glyph markup fitted to the glyph box."""
     if "svg" in entry:
         got = inner_and_box(entry["svg"])
-        return None if got is None else _fit(got)
-    return _fit(entry)
+        return None if got is None else _fit(got, SIZE_PICTO if entry.get("picto", True) else SIZE_LOGO)
+    return _fit(entry, SIZE_LOGO)
 
 
-def _fit(got):
+def _fit(got, size):
     x0, y0, x1, y1 = got["box"]
     w, h = x1 - x0, y1 - y0
-    k = min(GW / w, GH / h)
+    k = min(size["w"] / w, size["h"] / h, size["area"] / (w * h) ** 0.5)
     tx, ty = GX - k * (x0 + x1) / 2, GY - k * (y0 + y1) / 2
     return '<g %s="1" fill="#ffffff" transform="matrix(%.5f,0,0,%.5f,%.4f,%.4f)">%s</g>' % (MARK, k, k, tx, ty, got["inner"])
+
+
+def tinted(glyph, colour):
+    """Recolour a white glyph (fills, strokes and inline styles); for a dark colour the translucent dark holes become light ones."""
+    if colour is None:
+        return glyph
+    if luminance("#" + colour) < 0.3:
+        glyph = re.sub(r"#000000\b", "#HOLE", glyph)
+    glyph = re.sub(r"#(?:ffffff|fff)\b", "#" + colour, glyph, flags=re.I)
+    return glyph.replace("#HOLE", "#ffffff")
 
 
 def folder_markup(combo):
@@ -609,13 +628,15 @@ def main():
         if kind == "logo":
             combo = COLOR.get(name, DEFAULT)
             text = best_whiten(open(data, encoding="utf-8").read())
-            glyph = None if text is None else glyph_group({"svg": text})
+            glyph = None if text is None else glyph_group({"svg": text, "picto": False})
         else:
             combo, entry = data
             glyph = glyph_group(entry)
         if glyph is None and kind == "logo" and name in fallback:   # unusable logo: typeset label instead
             combo, entry = fallback[name]
             glyph = glyph_group(entry)
+        if glyph is not None:
+            glyph = tinted(glyph, NAME_TINT.get(name) or COMBO_TINT.get(combo))
         if glyph is None:
             failed.append(name)
             if os.path.exists(out) and MARK in open(out, encoding="utf-8").read():
