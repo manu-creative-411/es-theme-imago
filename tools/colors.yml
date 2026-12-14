@@ -1,0 +1,37 @@
+# Colours of the generated system icons (tools/make_glyph_icons.py reads this file; the human version is tools/icons/README.md).
+#
+# folders: the coloured folder of an icon, as a vertical gradient (top -> bottom, hex without #).
+#   glyph: the glyph tone used on that folder unless the icon's own yml says otherwise (a name of `tones`).
+# tones:   colours a glyph can have. In an icon yml `glyph:` takes
+#   - a tone name from this list,
+#   - the name of a folder colour (its `top` colour is used, e.g. a yellow triforce is `glyph: sun-yellow`),
+#   - or a raw hex colour such as `ffcc00`.
+#   The dark tones are the "equivalent" of each folder colour: same hue (mean of top and bottom), lightness 0.125, saturation capped at 0.84
+#   (neutral folders keep a low saturation). `toasted` is the original of them all (dark brown for the yellow folder).
+folders:
+  vivid-red:       {top: f23030, bottom: b01c24, glyph: white}
+  vivid-orange:    {top: ff7a0d, bottom: cc5200, glyph: white}
+  sun-yellow:      {top: fcc60a, bottom: e69000, glyph: toasted}
+  spring-green:    {top: 10d455, bottom: 0c9a3c, glyph: white}
+  azure-blue:      {top: 0e96f5, bottom: 0e66bd, glyph: white}
+  royal-blue:      {top: 2058cc, bottom: 153f96, glyph: white}
+  electric-violet: {top: 7a3cf5, bottom: 5628bd, glyph: white}
+  neon-magenta:    {top: d018f5, bottom: 9a10b5, glyph: white}
+  slate-gray:      {top: 565e68, bottom: 383e46, glyph: white}
+  dusk-blue:       {top: 2a6486, bottom: 1b4560, glyph: white}
+  silver:          {top: bdc6cf, bottom: 8b9198, glyph: white}
+  white:           {top: ffffff, bottom: d3dae2, glyph: ink}
+tones:
+  white:      ffffff   # default glyph colour
+  toasted:    3b2a05   # dark tone of sun-yellow
+  ink:        2b3340   # dark tone of white (and the usual dark glyph of light folders)
+  oxblood:    360a0b   # dark tone of vivid-red
+  rust:       3b1c05   # dark tone of vivid-orange
+  forest:     083719   # dark tone of spring-green
+  deep-azure: 072238   # dark tone of azure-blue
+  midnight:   0c1934   # dark tone of royal-blue
+  aubergine:  180b35   # dark tone of electric-violet
+  plum:       300838   # dark tone of neon-magenta
+  graphite:   1d2023   # dark tone of slate-gray
+  deep-teal:  11232f   # dark tone of dusk-blue
+  steel:      34404c   # dark tone of silver

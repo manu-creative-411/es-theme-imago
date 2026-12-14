@@ -1,0 +1,5 @@
+# retrobat: folder and glyph colour of the generated icon (see tools/icons/README.md)
+folder: azure-blue
+glyph: white
+kind: shape
+size: logo

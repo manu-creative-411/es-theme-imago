@@ -1,0 +1,6 @@
+# snes-msu1: folder and glyph colour of the generated icon (see tools/icons/README.md)
+folder: spring-green
+glyph: white
+kind: shape
+size: logo
+source: snes-msu

@@ -1,0 +1,5 @@
+# zinc: folder and glyph colour of the generated icon (see tools/icons/README.md)
+folder: slate-gray
+glyph: white
+kind: shape
+size: logo

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds tools/glyph_sources/custom/star-inset.svg: a five-point star whose inside is an inset outline star.
+"""Builds tools/icons/glyphs/star-inset.svg: a five-point star whose inside is an inset outline star.
 
 The glyph is an outer star ring, a transparent gap of the same width and a smaller solid star inside it (even-odd path). Needs shapely.
 """
@@ -8,7 +8,7 @@ import os
 
 from shapely.geometry import Polygon
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "glyph_sources", "custom", "star-inset.svg")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", "glyphs", "star-inset.svg")
 RADIUS = 11.6      # circumradius of the outer star, in a 24 x 24 box
 RATIO = 0.5        # inner / outer radius of the star polygon
 STEP = 1.2         # width of the ring and of the gap

@@ -1,0 +1,109 @@
+# Generated system icons
+
+The folder icons of `_inc/system_icons` that have a one-colour glyph on a coloured folder are **generated from data**:
+
+| What | Where |
+|------|-------|
+| Folder colours and glyph tones (names, hex) | [`tools/colors.yml`](../colors.yml) (human version: the tables below) |
+| Every glyph, one SVG each | `tools/icons/glyphs/` |
+| One definition per icon | `tools/icons/<name>.yml` (as many ymls as icons) |
+| The script | `tools/make_glyph_icons.py` |
+
+Icons without a yml (`snes`, `n64`, `gc`, `psx`, `windows`... the hand-made ones) are never touched. A generated icon carries the `data-glyph` marker in its SVG; the script only overwrites marked icons, and only with `--force`.
+
+## Icon definition (`tools/icons/<name>.yml`)
+
+`<name>` is the icon name (`_inc/system_icons/<name>.svg`, i.e. the system name in ES).
+
+```yaml
+folder: royal-blue     # folder colour name (table below)               REQUIRED
+glyph: white           # glyph tone: tone name | folder colour name | hex   (default: the folder's default tone)
+kind: logo             # logo | shape                                    (default: shape)
+size: logo             # logo | picto                                    (default: logo)
+source: pce-cd         # glyph file name to use when it is not <name>    (optional)
+region: [jp, us]       # preferred region/variant tokens, first match wins (optional)
+```
+
+* `kind: logo`: the glyph is a multi-colour console logo. It is traced into **one single colour**: several whitening modes are tried, rasterised, scored by legibility (edge recall, extent, thin-detail loss) and the best one is traced with potrace. Falls back to simple recolouring if potracer/OpenCV are missing.
+* `kind: shape`: the glyph is already one colour (a pictogram, an icon from an icon set, a typeset label); it is only fitted into the folder. Its fills should be `#ffffff` (a `#000000` fill means a translucent dark detail).
+* `size: logo` fits the glyph in a smaller box (area 66, max 94 x 64), `size: picto` in a bigger one (area 76, max 94 x 76) for compact pictograms and icon-set glyphs.
+* `glyph:` examples: `white` (tone), `toasted` (tone), `sun-yellow` (folder colour: a yellow glyph on another folder, e.g. the Zelda triforce on `slate-gray`), `ffcc00` (raw hex). For dark tones the translucent holes of the glyph turn white so details remain readable.
+* Several icons can share a glyph with `source:` (`linuxapps` uses `linux`, `sonic`/`sonicretro`/`sonic-mania` use the Sonic Team head, `favorites` uses `star-inset`...).
+
+## Glyph files (`tools/icons/glyphs/`)
+
+One folder for all of them. The file name is `<source>[.token[.token]].svg`; **region / variant tokens** are dot separated and go after the name:
+
+| Token | Meaning |
+|-------|---------|
+| `dark` | logo drawn for dark backgrounds |
+| `light` | logo drawn for light backgrounds |
+| `eu`, `us`, `jp` | regional logo |
+
+Examples: `atari2600.svg`, `wonderswan.dark.svg`, `wonderswan.light.svg`, `snes.us.svg`, `snes.dark.jp.svg` (token order is free).
+When a name has several files the first existing one of this list is used: `dark.eu`, `dark`, `dark.us`, `dark.jp`, `eu`, `us`, `jp`, `light.eu`, `light`, `light.us`, `light.jp`, then the file without tokens. A yml `region:` list goes first (`region: [jp]` picks `snes.jp.svg`).
+
+Typeset labels (Poppins Bold converted to paths) and pictograms are plain glyph files too, so everything that appears on an icon is a file in this folder.
+`tools/make_star_inset.py` regenerates `star-inset.svg`.
+
+## Colours
+
+![palette](palette.png)
+
+`python3 tools/make_glyph_icons.py --palette tools/icons/palette.png` redraws that image from `colors.yml`.
+
+### Folder colours (gradient top to bottom)
+
+| Name | Top | Bottom | Default glyph tone | Icons using it |
+|------|-----|--------|--------------------|-------------------|
+| `vivid-red` | `#f23030` | `#b01c24` | `white` | 52 icons, e.g. `abuse`, `amiga`, `amiga1200`, `amigacd32`, `amigacdtv` |
+| `vivid-orange` | `#ff7a0d` | `#cc5200` | `white` | 34 icons, e.g. `3do`, `actionmax`, `amstradcpc`, `atarijaguarcd`, `auto-racedriving` |
+| `sun-yellow` | `#fcc60a` | `#e69000` | `toasted` | 13 icons, e.g. `auto-action`, `auto-casual`, `auto-reflection`, `auto-retroachievements`, `intellivision` |
+| `spring-green` | `#10d455` | `#0c9a3c` | `white` | 19 icons, e.g. `atarist`, `auto-adventure`, `auto-neverplayed`, `auto-platform`, `br` |
+| `azure-blue` | `#0e96f5` | `#0e66bd` | `white` | 25 icons, e.g. `auto-educational`, `auto-favorites`, `auto-huntingandfishing`, `auto-shootemup`, `bennugd` |
+| `royal-blue` | `#2058cc` | `#153f96` | `white` | 36 icons, e.g. `adam`, `arcadia`, `arduboy`, `auto-lastplayed`, `auto-puzzle` |
+| `electric-violet` | `#7a3cf5` | `#5628bd` | `white` | 14 icons, e.g. `auto-at2players`, `auto-at4players`, `auto-pinball`, `auto-roleplayings`, `fpinball` |
+| `neon-magenta` | `#d018f5` | `#9a10b5` | `white` | 10 icons, e.g. `auto-demo-pt`, `auto-demo`, `auto-musicanddance`, `auto-verticalarcade`, `casloopy` |
+| `slate-gray` | `#565e68` | `#383e46` | `white` | 48 icons, e.g. `advision`, `apfm1000`, `auto-playingcards`, `auto-simulation`, `auto-spinner` |
+| `dusk-blue` | `#2a6486` | `#1b4560` | `white` | 17 icons, e.g. `auto-asiaticboard`, `auto-compilation`, `fm7`, `fmtowns`, `gemrb` |
+| `silver` | `#bdc6cf` | `#8b9198` | `white` | 3 icons, e.g. `apple2`, `apple2gs`, `gamate` |
+| `white` | `#ffffff` | `#d3dae2` | `ink` | 7 icons, e.g. `auto-allgames`, `auto-collections`, `collections`, `custom-collections`, `emuconfig` |
+
+### Glyph tones
+
+`white` is the normal glyph. The dark tones are the equivalent of each folder colour: same hue (circular mean of the top and bottom hue), lightness 0.125, saturation capped at 0.84 (neutral folders keep a low saturation), so a dark glyph on a folder looks like "the same colour, in shadow".
+
+| Tone | Hex | Equivalent of folder | Notes |
+|------|-----|----------------------|-------|
+| `white` | `#ffffff` | none | default |
+| `toasted` | `#3b2a05` | `sun-yellow` | default of the yellow folder (black was too harsh) |
+| `ink` | `#2b3340` | `white` | default of the white folder |
+| `oxblood` | `#360a0b` | `vivid-red` | |
+| `rust` | `#3b1c05` | `vivid-orange` | |
+| `forest` | `#083719` | `spring-green` | |
+| `deep-azure` | `#072238` | `azure-blue` | |
+| `midnight` | `#0c1934` | `royal-blue` | |
+| `aubergine` | `#180b35` | `electric-violet` | |
+| `plum` | `#300838` | `neon-magenta` | |
+| `graphite` | `#1d2023` | `slate-gray` | |
+| `deep-teal` | `#11232f` | `dusk-blue` | |
+| `steel` | `#34404c` | `silver` | |
+
+A glyph can also use any folder colour as its tone (`glyph: sun-yellow` gives `#fcc60a`) or a raw hex colour.
+New colours: add a line under `folders:` or `tones:` of `tools/colors.yml` (hex without `#`); nothing else needs changing.
+
+## How to...
+
+**Add an icon**: put the glyph in `tools/icons/glyphs/<name>.svg` (a logo of any colours, or a white shape), write `tools/icons/<name>.yml` (`folder` at least) and run the commands below with `--only <name>`.
+
+**Change a colour of one icon**: edit `folder:` / `glyph:` in its yml. **Change a colour everywhere**: edit `tools/colors.yml`.
+
+**Rebuild everything**:
+
+```sh
+pip install pyyaml pillow numpy opencv-python potracer   # shapely only for make_star_inset.py; rsvg-convert is required
+python3 tools/make_glyph_icons.py --force [--only a,b] [--sheet sheet.png]
+python3 tools/make_folder_icons.py     # pastel / saturation of the folder gradients
+python3 tools/make_folder_shadow.py    # folder drop shadows
+python3 tools/build_assets.py          # alias copies, wallpapers
+```
