@@ -295,6 +295,64 @@ def triforce_entry():
     return simple(tri(top, ml, mr) + tri(ml, left, mb) + tri(mr, mb, right))
 
 
+SRC = os.path.join(ROOT, "tools", "glyph_sources")
+
+
+def icon_set_glyph(folder, name):
+    """Glyph entry from a single-colour 24 x 24 icon (Remix Icon / Simple Icons): its paths, white; the transparent 24 x 24 backdrop path is dropped."""
+    text = open(os.path.join(SRC, folder, name + ".svg"), encoding="utf-8").read()
+    paths = [p for p in re.findall(r"<path\b[^>]*/>", text) if 'fill="none"' not in p]
+    body = "".join(re.sub(r'\s(?:fill|class|style)="[^"]*"', "", p) for p in paths)
+    return {"svg": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="240" height="240"><g fill="#ffffff">%s</g></svg>' % body}
+
+
+# name -> (folder colour, source folder, icon). Common entries and generic platforms: Remix Icon (Apache-2.0); store / Linux logos: Simple Icons (CC0).
+# These replace whatever is there (hand-drawn pictograms, typeset labels, old logos), except the Windows icon, which is left as it is.
+ICON_SETS = {
+    "auto-favorites": ("sun-yellow", "remixicon", "star-fill"),
+    "auto-allgames": ("azure-blue", "remixicon", "gamepad-fill"),
+    "auto-lastplayed": ("royal-blue", "remixicon", "history-fill"),
+    "auto-neverplayed": ("spring-green", "remixicon", "sparkling-fill"),
+    "auto-at2players": ("electric-violet", "remixicon", "group-fill"),
+    "auto-at4players": ("electric-violet", "remixicon", "team-fill"),
+    "auto-lightgun": ("vivid-red", "remixicon", "crosshair-2-fill"),
+    "auto-wheel": ("vivid-orange", "remixicon", "steering-2-fill"),
+    "auto-retroachievements": ("sun-yellow", "remixicon", "trophy-fill"),
+    "auto-collections": ("dusk-blue", "remixicon", "stack-fill"),
+    "arcade": ("vivid-red", "remixicon", "game-fill"),
+    "auto-verticalarcade": ("neon-magenta", "remixicon", "game-2-fill"),
+    "imageviewer": ("azure-blue", "remixicon", "image-fill"),
+    "nowplaying": ("neon-magenta", "remixicon", "play-circle-fill"),
+    "internet": ("azure-blue", "remixicon", "global-fill"),
+    "screenshots": ("slate-gray", "remixicon", "camera-fill"),
+    "webapps": ("azure-blue", "remixicon", "window-fill"),
+    "ports": ("slate-gray", "remixicon", "terminal-box-fill"),
+    "linuxapps": ("sun-yellow", "simple-icons", "linux"),
+    "linux": ("sun-yellow", "simple-icons", "linux"),
+    "flatpak": ("azure-blue", "simple-icons", "flatpak"),
+    "steam": ("dusk-blue", "simple-icons", "steam"),
+    "epic": ("slate-gray", "simple-icons", "epicgames"),
+    "heroic": ("electric-violet", "simple-icons", "heroicgameslauncher"),
+    "lutris": ("vivid-orange", "simple-icons", "lutris"),
+    "gog": ("electric-violet", "simple-icons", "gogdotcom"),
+}
+ICON_ALIASES = {"collections": "auto-collections", "custom-collections": "auto-collections", "favorites": "auto-favorites", "lightgun": "auto-lightgun"}
+
+
+def library_icons():
+    """name -> (combo, glyph entry) from the icon sets, plus the Retrobox cube for emuconfig / retrobox."""
+    out = {name: (combo, icon_set_glyph(folder, icon)) for name, (combo, folder, icon) in ICON_SETS.items()}
+    for alias, target in ICON_ALIASES.items():
+        if target in out:
+            out[alias] = out[target]
+    cube = os.path.join(SRC, "retrobox-cube.svg")
+    if os.path.isfile(cube):
+        entry = {"svg": open(cube, encoding="utf-8").read()}
+        out["emuconfig"] = ("royal-blue", entry)
+        out["retrobox"] = ("royal-blue", entry)
+    return out
+
+
 def sonic_specials():
     """name -> (combo, glyph entry) for the Sonic family."""
     head, snk = source_glyph(SONIC_TEAM_SVG), source_glyph(SNK_SVG)
@@ -536,13 +594,16 @@ def main():
     for name, value in fallback.items():
         if name not in jobs or jobs[name][0] != "logo":   # a real logo beats a typeset label
             jobs[name] = ("coll", value)
+    library = library_icons()
+    for name, value in library.items():   # icon-set glyphs beat everything else
+        jobs[name] = ("coll", value)
     done, skipped, failed = [], [], []
     for name, (kind, data) in sorted(jobs.items()):
         if only and name not in only:
             continue
         out = os.path.join(ICONS, name + ".svg")
         if os.path.exists(out):
-            if not args.force or MARK not in open(out, encoding="utf-8").read():
+            if not args.force or (MARK not in open(out, encoding="utf-8").read() and name not in library):
                 skipped.append(name)
                 continue
         if kind == "logo":
