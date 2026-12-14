@@ -27,11 +27,11 @@ COMBOS = {
     "vivid-red": ("f23030", "b01c24"), "vivid-orange": ("ff7a0d", "cc5200"), "sun-yellow": ("fcc60a", "e69000"),
     "spring-green": ("10d455", "0c9a3c"), "azure-blue": ("0e96f5", "0e66bd"), "royal-blue": ("2058cc", "153f96"),
     "electric-violet": ("7a3cf5", "5628bd"), "neon-magenta": ("d018f5", "9a10b5"),
-    "slate-gray": ("565e68", "383e46"), "dusk-blue": ("2a6486", "1b4560"), "silver": ("bdc6cf", "8b9198"),
+    "slate-gray": ("565e68", "383e46"), "dusk-blue": ("2a6486", "1b4560"), "silver": ("bdc6cf", "8b9198"), "white": ("ffffff", "d3dae2"),
 }
 # glyph colour per folder colour (default white) and per icon name; a dark one turns the translucent "holes" light.
-COMBO_TINT = {"sun-yellow": "1f1b0d"}
-NAME_TINT = {"zelda": "fcc60a"}
+COMBO_TINT = {"sun-yellow": "1f1b0d", "white": "2b3340"}
+NAME_TINT = {"zelda": "fcc60a", "auto-favorites": "fcc60a", "favorites": "fcc60a"}
 # glyph box inside the 135.47 frame (centre x, centre y, width, height)
 GX, GY, GW, GH = 67.73, 76.5, 92.0, 60.0
 
@@ -72,7 +72,7 @@ COLOR = {
     "superbroswar": "vivid-red", "theforceengine": "slate-gray", "thextech": "vivid-red", "tyrian": "royal-blue", "wario": "sun-yellow",
     "xrick": "vivid-orange", "zelda": "sun-yellow", "windows_installers": "azure-blue",
     # system apps
-    "imageviewer": "azure-blue", "library": "sun-yellow", "nowplaying": "neon-magenta", "recordings": "vivid-red",
+    "imageviewer": "azure-blue", "library": "white", "nowplaying": "neon-magenta", "recordings": "vivid-red",
 }
 DEFAULT = "dusk-blue"
 # a few systems reuse the glyph of another one (theme name differs from the logo name)
@@ -265,8 +265,19 @@ TEXT = {
     "pinballfx": ("PINBALL\nFX", "electric-violet"), "pinballfx2": ("PINBALL\nFX2", "electric-violet"), "pinballfx3": ("PINBALL\nFX3", "electric-violet"),
     "pinballm": ("PINBALL\nM", "electric-violet"), "fpinball": ("FUTURE\nPINBALL", "electric-violet"), "zaccariapinball": ("ZACCARIA\nPINBALL", "electric-violet"),
     "abuse": ("ABUSE", "vivid-red"), "actionmax": ("ACTION\nMAX", "vivid-orange"), 
+    "hcl": ("HCL", "slate-gray"), "3do": ("3DO", "vivid-orange"), "msu-md": ("MSU-MD", "dusk-blue"), "flash": ("FLASH", "vivid-red"), "colecovision": ("COLECO\nVISION", "royal-blue"),
+    "cgenius": ("COMMANDER\nGENIUS", "azure-blue"), "gamate": ("GAMATE", "silver"), "kirby": ("KIRBY", "neon-magenta"), "openjazz": ("OPENJAZZ", "spring-green"),
+    "pygame": ("PYGAME", "spring-green"), "pyxel": ("PYXEL", "azure-blue"), "lcdgames": ("LCD\nGAMES", "slate-gray"), "mario": ("MARIO", "vivid-red"),
+    "model2": ("MODEL 2", "royal-blue"), "model3": ("MODEL 3", "royal-blue"), "lowresnx": ("LOWRES\nNX", "azure-blue"), "scummvm": ("SCUMMVM", "vivid-orange"),
+    "tyrian": ("TYRIAN", "azure-blue"), "systemsp": ("SYSTEM SP", "slate-gray"), "sgb-msu1": ("SGB\nMSU-1", "slate-gray"), "snes-msu": ("SNES\nMSU-1", "spring-green"),
+    "snes-msu1": ("SNES\nMSU-1", "spring-green"), "snesmsu1": ("SNES\nMSU-1", "spring-green"),
     "wonderswan": ("WONDER\nSWAN", "slate-gray"), "odcommander": ("OD\nCOMMANDER", "slate-gray"), "retrobat": ("RETROBAT", "azure-blue"), "auto-quiz": ("?", "royal-blue"), "auto-adult": ("18+", "vivid-red"),
 }
+
+
+# logos that stay unreadable in one colour at icon size: the typeset label of TEXT is used instead
+LABEL_FIRST = {"3do", "msu-md", "flash", "colecovision", "cgenius", "gamate", "hcl", "kirby", "openjazz", "pygame", "pyxel", "lcdgames", "mario", "model2", "model3",
+               "lowresnx", "scummvm", "tyrian", "systemsp", "sgb-msu1", "snes-msu", "snes-msu1", "snesmsu1"}
 
 
 def extras():
@@ -293,8 +304,8 @@ def triforce_entry():
         cx, cy = (a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3
         return '<polygon points="%s" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>' % " ".join(
             "%.2f,%.2f" % (cx + (p[0] - cx) * shrink, cy + (p[1] - cy) * shrink) for p in (a, b, c))
-    top, left, right = (50, 4), (4, 96), (96, 96)
-    ml, mr, mb = (27, 50), (73, 50), (50, 96)
+    top, left, right = (50, 10.2), (4, 89.9), (96, 89.9)   # equilateral: height = width * sqrt(3) / 2
+    ml, mr, mb = (27, 50.05), (73, 50.05), (50, 89.9)
     return simple(tri(top, ml, mr) + tri(ml, left, mb) + tri(mr, mb, right))
 
 
@@ -312,8 +323,8 @@ def icon_set_glyph(folder, name):
 # name -> (folder colour, source folder, icon). Common entries and generic platforms: Remix Icon (Apache-2.0); store / Linux logos: Simple Icons (CC0).
 # These replace whatever is there (hand-drawn pictograms, typeset labels, old logos), except the Windows icon, which is left as it is.
 ICON_SETS = {
-    "auto-favorites": ("sun-yellow", "remixicon", "star-fill"),
-    "auto-allgames": ("azure-blue", "custom", "controller-fill"),
+    "auto-favorites": ("azure-blue", "remixicon", "star-fill"),
+    "auto-allgames": ("white", "custom", "controller-fill"),
     "auto-lastplayed": ("royal-blue", "remixicon", "history-fill"),
     "auto-neverplayed": ("spring-green", "remixicon", "sparkling-fill"),
     "auto-at2players": ("electric-violet", "remixicon", "group-fill"),
@@ -321,7 +332,7 @@ ICON_SETS = {
     "auto-lightgun": ("vivid-red", "remixicon", "crosshair-2-fill"),
     "auto-wheel": ("vivid-orange", "remixicon", "steering-2-fill"),
     "auto-retroachievements": ("sun-yellow", "remixicon", "trophy-fill"),
-    "auto-collections": ("dusk-blue", "remixicon", "stack-fill"),
+    "auto-collections": ("white", "remixicon", "stack-fill"),
     "arcade": ("vivid-red", "remixicon", "game-fill"),
     "auto-verticalarcade": ("neon-magenta", "remixicon", "game-2-fill"),
     "imageviewer": ("azure-blue", "remixicon", "image-fill"),
@@ -351,8 +362,8 @@ def library_icons():
     cube = os.path.join(SRC, "retrobox-cube.svg")
     if os.path.isfile(cube):
         entry = {"svg": open(cube, encoding="utf-8").read()}
-        out["emuconfig"] = ("royal-blue", entry)
-        out["retrobox"] = ("royal-blue", entry)
+        out["emuconfig"] = ("white", entry)
+        out["retrobox"] = ("white", entry)
     return out
 
 
@@ -534,6 +545,120 @@ def best_whiten(raw):
     return best
 
 
+TRACE_WIDTH = 1100   # px of the raster that is vectorised
+SCORE_WIDTH = 500    # px of the rasters that are compared when choosing the recolouring mode
+
+
+def _view(svg_text):
+    """(viewBox tuple, inner markup) of an SVG, or None when it has no viewBox or draws images / <use>."""
+    root = re.search(r"<svg\b[^>]*>", svg_text)
+    vb = re.search(r'viewBox="\s*([-\d.eE+]+)[ ,]+([-\d.eE+]+)[ ,]+([-\d.eE+]+)[ ,]+([-\d.eE+]+)\s*"', root.group(0)) if root else None
+    if not vb or "<image" in svg_text or "<use" in svg_text:
+        return None
+    return tuple(float(v) for v in vb.groups()), svg_text[root.end():svg_text.rindex("</svg>")]
+
+
+def _raster(view, width, background, ink=None):
+    """Gray (ink given: white ink on black) or RGB (no ink: the logo as it is) numpy array of a logo drawn at the given width."""
+    import numpy as np
+    from PIL import Image
+    (vx, vy, vw, vh), inner = view
+    width = width if vw >= vh else max(200, round(width * vw / vh))
+    height = max(1, round(width * vh / vw))
+    probe = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sodipodi="x" xmlns:inkscape="y" '
+             'viewBox="%s %s %s %s" width="%d" height="%d" preserveAspectRatio="none"><rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>'
+             '<g %s>%s</g></svg>' % (vx, vy, vw, vh, width, height, vx - vw, vy - vh, 3 * vw, 3 * vh, background, 'fill="#ffffff"' if ink else "", inner))
+    png = subprocess.run(["rsvg-convert", "-f", "png"], input=probe.encode(), capture_output=True, check=False).stdout
+    if not png:
+        return None
+    return np.array(Image.open(io.BytesIO(png)).convert("L" if ink else "RGB"))
+
+
+def edge_recall(original, mask):
+    """Share of the colour edges of the original logo that survive as an edge of the one-colour mask: a mode that fuses letters or drops outlines scores low."""
+    import cv2
+    import numpy as np
+    edges = np.zeros(mask.shape, bool)
+    for picture in original:   # the logo on white and on black, so that white-only logos have edges too
+        for channel in range(3):
+            edges |= cv2.Canny(picture[:, :, channel], 60, 160) > 0
+    if edges.sum() < 20:
+        return 0.0
+    m8 = mask.astype(np.uint8) * 255
+    boundary = cv2.morphologyEx(m8, cv2.MORPH_GRADIENT, np.ones((3, 3), np.uint8)) > 0
+    near = cv2.dilate(boundary.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+    return float((edges & near).sum()) / float(edges.sum())
+
+
+def extent_ratio(original, mask):
+    """Size of the mask's bounding box against the box of everything the original draws (a mode that drops part of the logo scores low)."""
+    import numpy as np
+    drawn = (original[0].astype(int) < 235).any(axis=2) | (original[1].astype(int) > 20).any(axis=2)
+    if not drawn.any() or not mask.any():
+        return 0.0
+    def area(m):
+        ys, xs = np.nonzero(m)
+        return float((xs.max() - xs.min() + 1) * (ys.max() - ys.min() + 1))
+    return min(1.0, area(mask) / area(drawn))
+
+
+def thin_loss(mask):
+    """Share of the ink that is thinner than about 1.4 % of the logo width (it would vanish at icon size)."""
+    import cv2
+    import numpy as np
+    k = max(3, int(mask.shape[1] * 0.014) | 1)
+    opened = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
+    return 1.0 - float(opened.sum()) / max(1.0, float(mask.sum()))
+
+
+def best_mono(raw):
+    """One-colour glyph of a logo: of the recolouring modes, the one whose white-on-black mask keeps most of the logo's edges while covering a sensible
+    share of its box; its mask is traced into a single even-odd path, so the dark parts are real transparent holes. {"inner", "box"} or None."""
+    try:
+        import numpy as np
+        import potrace
+    except ImportError:
+        return None
+    original_view = _view(raw)
+    if original_view is None:
+        return None
+    original = [_raster(original_view, SCORE_WIDTH, "#ffffff"), _raster(original_view, SCORE_WIDTH, "#000000")]
+    best, best_score = None, -9.0
+    for mode in "ABCD":
+        text = whiten(raw, mode)
+        view = _view(text)
+        small = None if view is None or white_fraction(text) is None else _raster(view, SCORE_WIDTH, "#000000", ink=True)
+        if small is None or original[0] is None or original[1] is None or small.shape[:2] != original[0].shape[:2]:
+            continue
+        mask = small > 128
+        ys, xs = np.nonzero(mask)
+        if len(xs) < 30:
+            continue
+        cover = mask.sum() / float((xs.max() - xs.min() + 1) * (ys.max() - ys.min() + 1))
+        score = edge_recall(original, mask) + 0.6 * extent_ratio(original, mask) - 0.8 * abs(cover - 0.4) - 1.2 * thin_loss(mask)
+        if score > best_score:
+            best, best_score = (text, view), score
+    if best is None:
+        return None
+    text, view = best
+    mask = _raster(view, TRACE_WIDTH, "#000000", ink=True) > 128
+    ys, xs = np.nonzero(mask)
+    if len(xs) < 50:
+        return None
+    parts = []
+    for curve in potrace.Bitmap(~mask).trace(turdsize=6, turnpolicy=potrace.POTRACE_TURNPOLICY_MINORITY, alphamax=1.0, opticurve=True, opttolerance=0.5):
+        start = curve.start_point
+        seg = ["M%.1f %.1f" % (start.x, start.y)]
+        for piece in curve.segments:
+            if piece.is_corner:
+                seg.append("L%.1f %.1f L%.1f %.1f" % (piece.c.x, piece.c.y, piece.end_point.x, piece.end_point.y))
+            else:
+                seg.append("C%.1f %.1f %.1f %.1f %.1f %.1f" % (piece.c1.x, piece.c1.y, piece.c2.x, piece.c2.y, piece.end_point.x, piece.end_point.y))
+        parts.append(" ".join(seg) + " Z")
+    box = (float(xs.min()), float(ys.min()), float(xs.max() + 1), float(ys.max() + 1))
+    return {"inner": '<path fill-rule="evenodd" d="%s"/>' % " ".join(parts), "box": box}
+
+
 # glyph size: every glyph is scaled so that its bounding box has the same "area" (sqrt(w * h) = AREA), capped by a maximum width and height;
 # logos and typeset labels use the smaller set, drawn pictograms and icon-set glyphs the bigger one
 SIZE_LOGO = {"area": 66.0, "w": 94.0, "h": 64.0}
@@ -611,7 +736,7 @@ def main():
         for name, value in sonic_specials().items():   # hand-made compositions beat logos and labels
             jobs[name] = ("coll", value)
     for name, value in fallback.items():
-        if name not in jobs or jobs[name][0] != "logo":   # a real logo beats a typeset label
+        if name not in jobs or jobs[name][0] != "logo" or name in LABEL_FIRST:   # a real logo beats a typeset label
             jobs[name] = ("coll", value)
     library = library_icons()
     for name, value in library.items():   # icon-set glyphs beat everything else
@@ -627,8 +752,12 @@ def main():
                 continue
         if kind == "logo":
             combo = COLOR.get(name, DEFAULT)
-            text = best_whiten(open(data, encoding="utf-8").read())
-            glyph = None if text is None else glyph_group({"svg": text, "picto": False})
+            raw = open(data, encoding="utf-8").read()
+            mono = best_mono(raw)
+            glyph = mono and glyph_group(mono)
+            if glyph is None:   # no potracer / OpenCV, or a logo that cannot be traced: keep the recoloured logo as it is
+                text = best_whiten(raw)
+                glyph = None if text is None else glyph_group({"svg": text, "picto": False})
         else:
             combo, entry = data
             glyph = glyph_group(entry)
