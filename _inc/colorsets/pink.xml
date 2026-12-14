@@ -3,7 +3,7 @@
 	<formatVersion>7</formatVersion>
 	<!-- Colour set: Pink. All colours are RRGGBB; alpha is appended where used. -->
 	<variables>
-		<bg>F0599B</bg>             <!-- flat page background (single colour) -->
+		<bg>DD5D95</bg>             <!-- flat page background (single colour) -->
 		<tile>B0346F</tile>         <!-- unselected tile / folder backdrop -->
 		<accent>FFFFFF</accent>     <!-- selected tile highlight -->
 		<accentText>A31F5C</accentText> <!-- text drawn on top of the accent colour -->

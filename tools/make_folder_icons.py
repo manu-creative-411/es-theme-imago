@@ -18,16 +18,16 @@ import xml.etree.ElementTree as ET
 
 ICONS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "_inc", "system_icons")
 GRADIENT = re.compile(r'<linearGradient\b[^>]*?\bid="linearGradient1[68](?:_tint|-[\w-]+)"[^>]*>.*?</linearGradient>', re.S)
-STOP = re.compile(r"stop-color:#([0-9a-fA-F]{6})")
+STOP = re.compile(r"stop-color:#([0-9a-fA-F]*)[^;\"]*")
 
 
 def pastel(hex6, mix, sat):
     """Blend a colour with white (mix) and scale its saturation (sat)."""
     red, green, blue = (int(hex6[i:i + 2], 16) / 255 for i in (0, 2, 4))
     hue, light, satur = colorsys.rgb_to_hls(red, green, blue)
-    red, green, blue = colorsys.hls_to_rgb(hue, light, satur * sat)
+    red, green, blue = colorsys.hls_to_rgb(hue, light, min(1.0, satur * sat))
     red, green, blue = (c + (1 - c) * mix for c in (red, green, blue))
-    return "".join(f"{round(c * 255):02x}" for c in (red, green, blue))
+    return "".join(f"{min(255, max(0, round(c * 255))):02x}" for c in (red, green, blue))
 
 
 def pastelize(text, mix, sat):
@@ -71,8 +71,8 @@ def build_folder(combo):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--mix", type=float, default=0.12, help="blend with white, 0..1")
-    parser.add_argument("--sat", type=float, default=1.05, help="saturation factor")
+    parser.add_argument("--mix", type=float, default=0.05, help="blend with white, 0..1")
+    parser.add_argument("--sat", type=float, default=1.3, help="saturation factor")
     parser.add_argument("--combo", default="azure-blue", help="colour combo of the generic folder")
     args = parser.parse_args()
     for path in sorted(glob.glob(os.path.join(ICONS, "*.svg"))):

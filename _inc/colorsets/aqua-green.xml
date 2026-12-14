@@ -3,7 +3,7 @@
 	<formatVersion>7</formatVersion>
 	<!-- Colour set: Aqua green. All colours are RRGGBB; alpha is appended where used. -->
 	<variables>
-		<bg>14C9B0</bg>             <!-- flat page background (single colour) -->
+		<bg>20B9A4</bg>             <!-- flat page background (single colour) -->
 		<tile>0A8F82</tile>         <!-- unselected tile / folder backdrop -->
 		<accent>FFFFFF</accent>     <!-- selected tile highlight -->
 		<accentText>036B62</accentText> <!-- text drawn on top of the accent colour -->

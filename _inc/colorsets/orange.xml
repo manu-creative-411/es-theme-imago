@@ -3,7 +3,7 @@
 	<formatVersion>7</formatVersion>
 	<!-- Colour set: Orange. All colours are RRGGBB; alpha is appended where used. -->
 	<variables>
-		<bg>FF7A00</bg>             <!-- flat page background (single colour) -->
+		<bg>EB7A13</bg>             <!-- flat page background (single colour) -->
 		<tile>E05500</tile>         <!-- unselected tile / folder backdrop -->
 		<accent>FFFFFF</accent>     <!-- selected tile highlight -->
 		<accentText>9E3A00</accentText> <!-- text drawn on top of the accent colour -->

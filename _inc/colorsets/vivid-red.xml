@@ -3,7 +3,7 @@
 	<formatVersion>7</formatVersion>
 	<!-- Colour set: Vivid red. All colours are RRGGBB; alpha is appended where used. -->
 	<variables>
-		<bg>E10B24</bg>             <!-- flat page background (single colour) -->
+		<bg>CF1A2F</bg>             <!-- flat page background (single colour) -->
 		<tile>A3101F</tile>         <!-- unselected tile / folder backdrop -->
 		<accent>FFFFFF</accent>     <!-- selected tile highlight -->
 		<accentText>B3001A</accentText> <!-- text drawn on top of the accent colour -->

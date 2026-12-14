@@ -24,10 +24,10 @@ MARK = "data-glyph"
 
 # folder colour combos: name -> (top, bottom). The first twelve are the ones of _template.svg; sun-yellow is the brighter yellow used by new icons.
 COMBOS = {
-    "vivid-red": ("e53535", "a82727"), "vivid-orange": ("e57c27", "a85b1c"), "sun-yellow": ("f7c01c", "dd9209"),
-    "spring-green": ("1fc95c", "169443"), "azure-blue": ("1c90e5", "1469a8"), "royal-blue": ("1c6ee5", "1451a8"),
-    "navy-blue": ("2b4c82", "203860"), "electric-violet": ("7640e5", "562fa8"), "neon-magenta": ("c320e5", "8f18a8"),
-    "slate-gray": ("606e7a", "46505a"), "dusk-blue": ("40576e", "2f4050"), "silver": ("bdc6cf", "8b9198"),
+    "vivid-red": ("f23030", "b01c24"), "vivid-orange": ("ff7a0d", "cc5200"), "sun-yellow": ("fcc60a", "e69000"),
+    "spring-green": ("10d455", "0c9a3c"), "azure-blue": ("0e96f5", "0e66bd"), "royal-blue": ("1766f5", "0f46bd"),
+    "navy-blue": ("2b4f94", "1e386b"), "electric-violet": ("7a3cf5", "5628bd"), "neon-magenta": ("d018f5", "9a10b5"),
+    "slate-gray": ("5f7080", "43505c"), "dusk-blue": ("3d5878", "2b4058"), "silver": ("bdc6cf", "8b9198"),
 }
 # glyph box inside the 135.47 frame (centre x, centre y, width, height)
 GX, GY, GW, GH = 67.73, 76.5, 92.0, 60.0

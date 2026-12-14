@@ -3,7 +3,7 @@
 	<formatVersion>7</formatVersion>
 	<!-- Colour set: Deep blue. All colours are RRGGBB; alpha is appended where used. -->
 	<variables>
-		<bg>0A56D6</bg>             <!-- flat page background (single colour) -->
+		<bg>1859C5</bg>             <!-- flat page background (single colour) -->
 		<tile>0C3C9A</tile>         <!-- unselected tile / folder backdrop -->
 		<accent>FFFFFF</accent>     <!-- selected tile highlight -->
 		<accentText>0A3FA8</accentText> <!-- text drawn on top of the accent colour -->
