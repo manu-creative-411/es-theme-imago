@@ -30,7 +30,7 @@ region: [jp, us]       # preferred region/variant tokens, first match wins (opti
 * `kind: shape`: the glyph is already one colour (a pictogram, an icon from an icon set, a typeset label); it is only fitted into the folder. Its fills should be `#ffffff` (a `#000000` fill means a translucent dark detail).
 * `fit: false`: the glyph file is drawn directly in the icon frame (viewBox `0 0 135.47 135.47`, folder at the back) and is neither fitted nor resized, only recoloured. Used by the icons whose glyph is drawn in Inkscape (n64, gc, windows...). Their ymls say `glyph: white` so that their own details keep their colours.
 * `size: logo` fits the glyph in a smaller box (area 66, max 94 x 64), `size: picto` in a bigger one (area 76, max 94 x 76) for compact pictograms and icon-set glyphs.
-* **Defaults**: without `glyph:` the glyph takes the default tone of its folder colour (table below: a light tint of the folder hue on the dark and saturated folders, a dark shade on yellow, white and silver). Without `folder:` the icon is a `white` folder with the dark `ink` glyph. So an icon yml is normally just `folder: <name>`, and a `glyph:` line is an exception (Zelda's yellow triforce on a grey folder, the yellow star on the blue favourites folder).
+* **Defaults**: without `glyph:` the glyph takes the default tone of its folder colour (table below: a light tint of the folder hue on the dark and saturated folders, a dark shade on yellow, white and silver). Without `folder:` the icon is a `white` folder with the dark `ink` glyph. So an icon yml is normally just `folder: <name>`, and a `glyph:` line is an exception (Zelda's yellow triforce on a grey folder, the orange star on the white favourites folder).
 * `glyph:` examples: `mist` (tone), `toasted` (tone), `sun-yellow` (folder colour: a yellow glyph on another folder, e.g. the Zelda triforce on `slate-gray`), `ffcc00` (raw hex). For dark tones the translucent holes of the glyph turn white so details remain readable.
 * Several icons can share a glyph with `source:` (`linuxapps` uses `linux`, `sonic`/`sonicretro`/`sonic-mania` use the Sonic Team head, `favorites` uses `star-inset`...).
 
@@ -64,14 +64,14 @@ Typeset labels (Poppins Bold converted to paths) and pictograms are plain glyph 
 | `vivid-orange` | `#ff7a0d` | `#cc5200` | `peach` | 34 icons, e.g. `3do`, `actionmax`, `amstradcpc`, `atarijaguarcd`, `auto-racedriving` |
 | `sun-yellow` | `#fcc60a` | `#e69000` | `toasted` | 13 icons, e.g. `auto-action`, `auto-casual`, `auto-reflection`, `auto-retroachievements`, `intellivision` |
 | `spring-green` | `#10d455` | `#0c9a3c` | `mint` | 19 icons, e.g. `atarist`, `auto-adventure`, `auto-neverplayed`, `auto-platform`, `br` |
-| `azure-blue` | `#0e96f5` | `#0e66bd` | `sky` | 25 icons, e.g. `auto-educational`, `auto-favorites`, `auto-huntingandfishing`, `auto-shootemup`, `bennugd` |
+| `azure-blue` | `#1cc2f8` | `#0e90cf` | `sky` | 23 icons, e.g. `auto-educational`, `auto-huntingandfishing`, `auto-shootemup`, `bennugd`, `cdi` |
 | `royal-blue` | `#2058cc` | `#153f96` | `periwinkle` | 36 icons, e.g. `adam`, `arcadia`, `arduboy`, `auto-lastplayed`, `auto-puzzle` |
 | `electric-violet` | `#7a3cf5` | `#5628bd` | `lavender` | 14 icons, e.g. `auto-at2players`, `auto-at4players`, `auto-pinball`, `auto-roleplayings`, `fpinball` |
 | `neon-magenta` | `#d018f5` | `#9a10b5` | `orchid` | 10 icons, e.g. `auto-demo-pt`, `auto-demo`, `auto-musicanddance`, `auto-verticalarcade`, `casloopy` |
 | `slate-gray` | `#565e68` | `#383e46` | `fog` | 48 icons, e.g. `advision`, `apfm1000`, `auto-playingcards`, `auto-simulation`, `auto-spinner` |
 | `dusk-blue` | `#2a6486` | `#1b4560` | `mist` | 17 icons, e.g. `auto-asiaticboard`, `auto-compilation`, `fm7`, `fmtowns`, `gemrb` |
 | `silver` | `#bdc6cf` | `#8b9198` | `steel` | 3 icons, e.g. `apple2`, `apple2gs`, `gamate` |
-| `white` | `#ffffff` | `#d3dae2` | `ink` | 7 icons, e.g. `auto-allgames`, `auto-collections`, `collections`, `custom-collections`, `emuconfig` |
+| `white` | `#ffffff` | `#d3dae2` | `ink` | 9 icons, e.g. `auto-allgames`, `auto-collections`, `auto-favorites`, `collections`, `custom-collections` |
 
 ### Glyph tones
 
@@ -84,7 +84,7 @@ Every folder colour has two equivalent tones with its own hue (circular mean of 
 | `peach` | `#fdebdd` | `vivid-orange` | default of `vivid-orange` |
 | `cream` | `#fdf4dd` | `sun-yellow` |  |
 | `mint` | `#ddfde8` | `spring-green` | default of `spring-green` |
-| `sky` | `#ddeffd` | `azure-blue` | default of `azure-blue` |
+| `sky` | `#ddf4fd` | `azure-blue` | default of `azure-blue` |
 | `periwinkle` | `#dde8fd` | `royal-blue` | default of `royal-blue` |
 | `lavender` | `#e7ddfd` | `electric-violet` | default of `electric-violet` |
 | `orchid` | `#f8ddfd` | `neon-magenta` | default of `neon-magenta` |
@@ -96,7 +96,7 @@ Every folder colour has two equivalent tones with its own hue (circular mean of 
 | `oxblood` | `#360a0b` | `vivid-red` |  |
 | `rust` | `#3b1c05` | `vivid-orange` |  |
 | `forest` | `#083719` | `spring-green` |  |
-| `deep-azure` | `#072238` | `azure-blue` |  |
+| `deep-azure` | `#052b3b` | `azure-blue` |  |
 | `midnight` | `#0c1934` | `royal-blue` |  |
 | `aubergine` | `#180b35` | `electric-violet` |  |
 | `plum` | `#300838` | `neon-magenta` |  |
