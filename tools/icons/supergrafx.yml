@@ -1,3 +1,5 @@
-# supergrafx: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# supergrafx
 folder: [e53535, a82727]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

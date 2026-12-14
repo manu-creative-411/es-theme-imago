@@ -1,3 +1,5 @@
-# wswanc: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# wswanc
 folder: [c320e5, 8f18a8]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

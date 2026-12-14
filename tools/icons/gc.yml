@@ -1,3 +1,5 @@
-# gc: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# gc
 folder: [7640e5, 562fa8]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

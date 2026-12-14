@@ -1,3 +1,5 @@
-# neogeo: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# neogeo
 folder: [40576e, 2f4050]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

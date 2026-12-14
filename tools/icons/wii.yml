@@ -1,3 +1,5 @@
-# wii: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# wii
 folder: [bdc6cf, 8b9198]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

@@ -1,3 +1,5 @@
-# vectrex: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# vectrex
 folder: [606e7a, 46505a]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

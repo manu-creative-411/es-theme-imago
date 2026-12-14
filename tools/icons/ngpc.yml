@@ -1,3 +1,5 @@
-# ngpc: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# ngpc
 folder: [1fc95c, 169443]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

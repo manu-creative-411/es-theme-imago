@@ -1,3 +1,5 @@
-# mastersystem: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# mastersystem
 folder: [1c6ee5, 1451a8]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

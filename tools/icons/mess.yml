@@ -1,3 +1,5 @@
-# mess: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# mess
 folder: [1c90e5, 1469a8]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

@@ -1,3 +1,5 @@
-# pspminis: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# pspminis
 folder: [e57c27, a85b1c]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

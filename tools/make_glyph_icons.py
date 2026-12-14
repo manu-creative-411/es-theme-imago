@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the generated Imago system icons: a coloured folder (same shapes and drop-shadow pipeline as the hand-made icons) with a one-colour glyph.
+"""Builds the generated Imago system icons: a coloured folder with a one-colour glyph.
 
 Everything is data (see tools/icons/README.md for the full documentation, colour names included):
 
@@ -7,10 +7,10 @@ Everything is data (see tools/icons/README.md for the full documentation, colour
 * tools/icons/glyphs/   every glyph, one SVG each; the name may carry region / variant tokens (atari2600.dark.eu.svg, snes.jp.svg ...).
 * tools/icons/<name>.yml one per icon: its folder colour, its glyph tone, how the glyph is drawn, which glyph file it uses.
 
-The script never overwrites an icon that is not marked `data-glyph` (the hand-made ones); `--force` rebuilds the marked ones.
+An existing icon is only overwritten with `--force`.
 After running it: python3 tools/make_folder_icons.py ; python3 tools/make_folder_shadow.py ; python3 tools/build_assets.py
 
-Usage: python3 tools/make_glyph_icons.py [--force] [--handmade] [--only name,name] [--sheet contact.png] [--palette palette.png]
+Usage: python3 tools/make_glyph_icons.py [--force] [--only name,name] [--sheet contact.png] [--palette palette.png]
 Needs: pip install pyyaml pillow numpy opencv-python potracer ; rsvg-convert
 """
 import argparse
@@ -26,7 +26,7 @@ ICONS = os.path.join(ROOT, "_inc", "system_icons")
 SRC = os.path.join(ROOT, "tools", "icons")
 GLYPHS = os.path.join(SRC, "glyphs")
 COLORS = os.path.join(ROOT, "tools", "colors.yml")
-MARK = "data-glyph"
+MARK = "data-glyph"   # attribute written on the fitted glyph group
 # glyph box inside the 135.47 frame (centre x, centre y, width, height)
 GX, GY, GW, GH = 67.73, 76.5, 92.0, 60.0
 # which glyph file of a name is used when an icon has several (region / variant tokens); light-on-dark variants first
@@ -380,7 +380,7 @@ def folder_pair(combo, folders):
 
 
 def folder_markup(combo, folders):
-    """Folder body copied from a hand-made icon (two paths, gradients linearGradient16/18_tint)."""
+    """Folder body copied from snes.svg (two paths, gradients linearGradient16/18_tint)."""
     src = open(os.path.join(ICONS, "snes.svg"), encoding="utf-8").read()
     group = re.search(r'<g id="g50"[^>]*>.*?</g>', src, re.S).group(0)
     top, bottom = folder_pair(combo, folders)
@@ -425,7 +425,7 @@ def glyph_of(spec, name):
     if path is None:
         return None
     raw = open(path, encoding="utf-8").read()
-    if spec.get("kind") == "handmade":   # artwork drawn by hand: no fitting, no recolouring
+    if spec.get("fit") is False:   # glyph already placed and sized inside the 135.47 frame: used as drawn
         return re.search(r"<svg[^>]*>(.*)</svg>", raw, re.S).group(1)
     picto = spec.get("size", "logo") == "picto"
     if spec.get("kind", "shape") == "logo":
@@ -466,9 +466,8 @@ def write_palette(path, folders, tones):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--force", action="store_true", help="rebuild icons made by this script")
+    ap.add_argument("--force", action="store_true", help="overwrite icons that already exist")
     ap.add_argument("--only", default="", help="comma separated icon names")
-    ap.add_argument("--handmade", action="store_true", help="also rebuild the hand-made icons (kind: handmade) from their glyph files")
     ap.add_argument("--sheet", default="", help="write a contact sheet PNG of the generated icons")
     ap.add_argument("--palette", default="", help="write a PNG of the folder colours and glyph tones, then exit")
     args = ap.parse_args()
@@ -480,28 +479,21 @@ def main():
     done, skipped, failed = [], [], []
     for name, spec in read_icon_specs(only).items():
         out = os.path.join(ICONS, name + ".svg")
-        handmade = spec.get("kind") == "handmade"
-        if handmade and not args.handmade:
-            skipped.append(name)
-            continue
-        if os.path.exists(out) and not handmade and (not args.force or MARK not in open(out, encoding="utf-8").read()):
+        if os.path.exists(out) and not args.force:
             skipped.append(name)
             continue
         glyph = glyph_of(spec, name)
         if glyph is None:
             failed.append(name)
-            if os.path.exists(out) and MARK in open(out, encoding="utf-8").read():
-                os.remove(out)   # stale icon of an earlier run
             continue
         folder = spec.get("folder", "white")
-        if spec.get("kind") != "handmade":
-            if "glyph" in spec:
-                tone = spec["glyph"]
-            elif isinstance(folder, str):
-                tone = folders[folder]["glyph"]
-            else:
-                tone = "ink"
-            glyph = tinted(glyph, tone_hex(tone, folders, tones))
+        if "glyph" in spec:
+            tone = spec["glyph"]
+        elif isinstance(folder, str):
+            tone = folders[folder]["glyph"]
+        else:
+            tone = "ink"
+        glyph = tinted(glyph, tone_hex(tone, folders, tones))
         markup = build_icon(name, folder, glyph, folders)   # before opening: snes.svg (the folder source) may be the file being written
         with open(out, "w", encoding="utf-8") as fh:
             fh.write(markup)

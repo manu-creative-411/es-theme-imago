@@ -1,3 +1,5 @@
-# fds: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# fds
 folder: [e5b217, a88211]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

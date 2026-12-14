@@ -9,8 +9,8 @@ The folder icons of `_inc/system_icons` that have a one-colour glyph on a colour
 | One definition per icon | `tools/icons/<name>.yml` (as many ymls as icons) |
 | The script | `tools/make_glyph_icons.py` |
 
-Every icon has a yml, the hand-made ones too (`kind: handmade`: their glyph, drawn in Inkscape, was moved to `glyphs/` untouched; rebuilding them gives the very same image). Only these have no yml: `_folder`, `_template`, `_template_app` (templates; `_folder` is made by `make_folder_icons.py`) and `app_j2me_loader` (a copy of `j2me`).
-The script never overwrites an existing icon unless `--force` is given, and then only the ones it generated itself (they carry the `data-glyph` marker); the hand-made ones are only rebuilt with `--handmade`.
+Every system icon has a yml, whoever drew its glyph; all of them are treated the same way. Only `_folder`, `_template`, `_template_app` (templates; `_folder` is made by `make_folder_icons.py`) and `app_j2me_loader` (a copy of `j2me`) have none.
+An existing icon is only overwritten with `--force`; to edit one by hand, change its glyph file or its yml and rebuild it with `--only <name> --force`.
 
 ## Icon definition (`tools/icons/<name>.yml`)
 
@@ -19,15 +19,16 @@ The script never overwrites an existing icon unless `--force` is given, and then
 ```yaml
 folder: royal-blue     # folder colour name (table below), or [top, bottom] hex pair  (default: white)
 glyph: sun-yellow      # glyph tone: tone name | folder colour name | hex  (default: the folder's default tone)
-kind: logo             # logo | shape | handmade                         (default: shape)
+kind: logo             # logo | shape                         (default: shape)
 size: logo             # logo | picto                                    (default: logo)
+fit: false             # glyph already placed and sized in the 135.47 frame: use as drawn  (default: true)
 source: pce-cd         # glyph file name to use when it is not <name>    (optional)
 region: [jp, us]       # preferred region/variant tokens, first match wins (optional)
 ```
 
 * `kind: logo`: the glyph is a multi-colour console logo. It is traced into **one single colour**: several whitening modes are tried, rasterised, scored by legibility (edge recall, extent, thin-detail loss) and the best one is traced with potrace. Falls back to simple recolouring if potracer/OpenCV are missing.
 * `kind: shape`: the glyph is already one colour (a pictogram, an icon from an icon set, a typeset label); it is only fitted into the folder. Its fills should be `#ffffff` (a `#000000` fill means a translucent dark detail).
-* `kind: handmade`: the glyph file is the artwork of a hand-made icon (its own colours, position and size); `size` and `glyph` are ignored. `folder:` is usually the exact `[top, bottom]` pair the icon always had; replace it with a colour name to move it to the palette.
+* `fit: false`: the glyph file is drawn directly in the icon frame (viewBox `0 0 135.47 135.47`, folder at the back) and is neither fitted nor resized, only recoloured. Used by the icons whose glyph is drawn in Inkscape (n64, gc, windows...). Their ymls say `glyph: white` so that their own details keep their colours.
 * `size: logo` fits the glyph in a smaller box (area 66, max 94 x 64), `size: picto` in a bigger one (area 76, max 94 x 76) for compact pictograms and icon-set glyphs.
 * **Defaults**: without `glyph:` the glyph takes the default tone of its folder colour (table below: a light tint of the folder hue on the dark and saturated folders, a dark shade on yellow, white and silver). Without `folder:` the icon is a `white` folder with the dark `ink` glyph. So an icon yml is normally just `folder: <name>`, and a `glyph:` line is an exception (Zelda's yellow triforce on a grey folder, the yellow star on the blue favourites folder).
 * `glyph:` examples: `mist` (tone), `toasted` (tone), `sun-yellow` (folder colour: a yellow glyph on another folder, e.g. the Zelda triforce on `slate-gray`), `ffcc00` (raw hex). For dark tones the translucent holes of the glyph turn white so details remain readable.
@@ -116,7 +117,7 @@ New colours: add a line under `folders:` or `tones:` of `tools/colors.yml` (hex 
 
 ```sh
 pip install pyyaml pillow numpy opencv-python potracer   # shapely only for make_star_inset.py; rsvg-convert is required
-python3 tools/make_glyph_icons.py --force [--handmade] [--only a,b] [--sheet sheet.png]
+python3 tools/make_glyph_icons.py --force [--only a,b] [--sheet sheet.png]
 python3 tools/make_folder_icons.py     # pastel / saturation of the folder gradients
 python3 tools/make_folder_shadow.py    # folder drop shadows
 python3 tools/build_assets.py          # alias copies, wallpapers

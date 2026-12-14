@@ -1,3 +1,5 @@
-# sega32x: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# sega32x
 folder: [e5b217, a88211]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

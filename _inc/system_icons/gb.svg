@@ -10,7 +10,7 @@
       <stop style="stop-color:#4c5965;stop-opacity:1;" offset="1" />
     </linearGradient>
     <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="24.415001" y1="564.87201" x2="104.743" y2="551.50897" gradientTransform="translate(-0.005,-473.426)">
-      <stop offset=".037" style="stop-color:#fff" id="stop168645" />
+      <stop offset=".037" style="stop-color:#ffffff" id="stop168645" />
       <stop offset=".896" style="stop-color:#898cbf" id="stop168647" />
     </linearGradient>
     <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="28.461" y1="68.836998" x2="54.049" y2="68.836998" gradientTransform="matrix(1,0,0,-1,-0.045,123.99)">

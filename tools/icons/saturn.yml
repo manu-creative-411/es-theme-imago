@@ -1,3 +1,5 @@
-# saturn: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# saturn
 folder: [2b4c82, 203860]
-kind: handmade
+glyph: white
+kind: shape
+fit: false

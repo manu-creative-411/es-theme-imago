@@ -112,7 +112,7 @@ Renaming the theme = renaming the folder; all paths use `${themePath}` or are re
   Navy Blue #305591, Electric Violet #8347ff, Neon Magenta #d924ff, Slate Gray #6b7a88, Dusk Blue #47617a, Silver #d3dce6, Pure Magenta #ff00ff (marker).
 - Gradient of each combo: grey `#e5e5e5 -> #a8a8a8` multiplied by the base colour (lighter on top, darker at the bottom).
 - `app_j2me_loader.svg` is a copy of the (amber yellow) `j2me.svg` folder.
-- **Generated icons**: data-driven, fully documented in [`tools/icons/README.md`](tools/icons/README.md) (folder colours and glyph tones with their names are in `tools/colors.yml`). Glyphs live in `tools/icons/glyphs/`, one `tools/icons/<name>.yml` per icon. `python3 tools/make_glyph_icons.py [--force] [--only a,b] [--sheet sheet.png] [--palette palette.png]`, then `make_folder_icons.py`, `make_folder_shadow.py`, `build_assets.py`. It never overwrites hand-made icons.
+- **Generated icons**: data-driven, fully documented in [`tools/icons/README.md`](tools/icons/README.md) (folder colours and glyph tones with their names are in `tools/colors.yml`). Glyphs live in `tools/icons/glyphs/`, one `tools/icons/<name>.yml` per icon. `python3 tools/make_glyph_icons.py [--force] [--only a,b] [--sheet sheet.png] [--palette palette.png]`, then `make_folder_icons.py`, `make_folder_shadow.py`, `build_assets.py`. Existing icons are only overwritten with `--force`.
 - Name aliases (hacks, regional names, minis, `favorites`, `lightgun`...) are plain copies of another icon, made by `tools/build_assets.py` (`ALIASES`) only when the alias has no icon of its own.
 
 ## System icon sets (option "System icon set", `_inc/icons_<set>/`)

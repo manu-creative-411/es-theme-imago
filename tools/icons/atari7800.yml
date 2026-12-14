@@ -1,3 +1,5 @@
-# atari7800: hand-made icon (glyph drawn in Inkscape, kept exactly as drawn)
+# atari7800
 folder: [bdc6cf, 8b9198]
-kind: handmade
+glyph: white
+kind: shape
+fit: false
