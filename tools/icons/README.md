@@ -63,7 +63,7 @@ Typeset labels (Poppins Bold converted to paths) and pictograms are plain glyph 
 | `sun-yellow` | `#fcc60a` | `#e69000` | `toasted` | 17 icons, e.g. `atarilynx`, `auto-action`, `auto-casual`, `auto-reflection`, `auto-retroachievements` |
 | `spring-green` | `#10d455` | `#0c9a3c` | `mint` | 29 icons, e.g. `android`, `atarist`, `atomiswave`, `auto-adventure`, `auto-neverplayed` |
 | `azure-blue` | `#1cc2f8` | `#0e90cf` | `sky` | 31 icons, e.g. `3ds`, `3dsen`, `atari5200`, `auto-educational`, `auto-huntingandfishing` |
-| `royal-blue` | `#2058cc` | `#153f96` | `periwinkle` | 42 icons, e.g. `64dd`, `adam`, `arcadia`, `arduboy`, `auto-lastplayed` |
+| `royal-blue` | `#1b4fb8` | `#12378a` | `periwinkle` | 42 icons, e.g. `64dd`, `adam`, `arcadia`, `arduboy`, `auto-lastplayed` |
 | `electric-violet` | `#7a3cf5` | `#5628bd` | `lavender` | 22 icons, e.g. `auto-at2players`, `auto-at4players`, `auto-pinball`, `auto-roleplayings`, `fpinball` |
 | `neon-magenta` | `#d018f5` | `#9a10b5` | `orchid` | 12 icons, e.g. `auto-demo-pt`, `auto-demo`, `auto-musicanddance`, `auto-verticalarcade`, `casloopy` |
 | `slate-gray` | `#565e68` | `#383e46` | `fog` | 64 icons, e.g. `advision`, `apfm1000`, `auto-playingcards`, `auto-simulation`, `auto-spinner` |
@@ -83,7 +83,7 @@ Every folder colour has two equivalent tones with its own hue (circular mean of 
 | `cream` | `#fdf4dd` | `sun-yellow` |  |
 | `mint` | `#ddfde8` | `spring-green` | default of `spring-green` |
 | `sky` | `#ddf4fd` | `azure-blue` | default of `azure-blue` |
-| `periwinkle` | `#dde8fd` | `royal-blue` | default of `royal-blue` |
+| `periwinkle` | `#dde7fd` | `royal-blue` | default of `royal-blue` |
 | `lavender` | `#e7ddfd` | `electric-violet` | default of `electric-violet` |
 | `orchid` | `#f8ddfd` | `neon-magenta` | default of `neon-magenta` |
 | `fog` | `#e8ecf3` | `slate-gray` | default of `slate-gray` |
@@ -95,7 +95,7 @@ Every folder colour has two equivalent tones with its own hue (circular mean of 
 | `rust` | `#3b1c05` | `vivid-orange` |  |
 | `forest` | `#083719` | `spring-green` |  |
 | `deep-azure` | `#052b3b` | `azure-blue` |  |
-| `midnight` | `#0c1934` | `royal-blue` |  |
+| `midnight` | `#05163b` | `royal-blue` |  |
 | `aubergine` | `#180b35` | `electric-violet` |  |
 | `plum` | `#300838` | `neon-magenta` |  |
 | `graphite` | `#1d2023` | `slate-gray` |  |

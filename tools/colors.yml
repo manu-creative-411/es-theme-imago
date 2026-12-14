@@ -17,7 +17,7 @@ folders:
   sun-yellow:      {top: fcc60a, bottom: e69000, glyph: toasted}
   spring-green:    {top: 10d455, bottom: 0c9a3c, glyph: mint}
   azure-blue:      {top: 1cc2f8, bottom: 0e90cf, glyph: sky}
-  royal-blue:      {top: 2058cc, bottom: 153f96, glyph: periwinkle}
+  royal-blue:      {top: 1b4fb8, bottom: 12378a, glyph: periwinkle}
   electric-violet: {top: 7a3cf5, bottom: 5628bd, glyph: lavender}
   neon-magenta:    {top: d018f5, bottom: 9a10b5, glyph: orchid}
   slate-gray:      {top: 565e68, bottom: 383e46, glyph: fog}
@@ -32,7 +32,7 @@ tones:
   rust:       3b1c05   # dark tone of vivid-orange
   forest:     083719   # dark tone of spring-green
   deep-azure: 052b3b   # dark tone of azure-blue
-  midnight:   0c1934   # dark tone of royal-blue
+  midnight:   05163b   # dark tone of royal-blue
   aubergine:  180b35   # dark tone of electric-violet
   plum:       300838   # dark tone of neon-magenta
   graphite:   1d2023   # dark tone of slate-gray
@@ -43,7 +43,7 @@ tones:
   cream:      fdf4dd   # light tint of sun-yellow (its default glyph is the dark `toasted`)
   mint:       ddfde8   # light tint of spring-green
   sky:        ddf4fd   # light tint of azure-blue
-  periwinkle: dde8fd   # light tint of royal-blue
+  periwinkle: dde7fd   # light tint of royal-blue
   lavender:   e7ddfd   # light tint of electric-violet
   orchid:     f8ddfd   # light tint of neon-magenta
   fog:        e8ecf3   # light tint of slate-gray
