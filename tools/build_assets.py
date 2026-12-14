@@ -23,7 +23,7 @@ ALIASES = {"gc": "gamecube", "famicom": "nes", "nesh": "nes", "sfc": "snes", "sn
            "tg16": "pcengine", "supergrafx": "pcengine", "tg16cd": "pce-cd", "n64dd": "n64", "64dd": "n64", "sgb": "gb", "gbh": "gb", "gbah": "gba", "gbch": "gbc",
            "ggh": "gamegear", "psxmini": "psx", "pspminis": "psp", "amiga500": "amiga", "amiga4000": "amiga", "atari8bit": "atari800", "3dsen": "3ds",
            "neogeomini": "neogeo", "neogeox": "neogeo", "neogeo64": "neogeo", "fba": "fbneo", "fbn": "fbneo", "fba_libretro": "fbneo", "mess": "mame",
-           "hbmame": "mame", "favorites": "auto-favorites", "lightgun": "auto-lightgun", "collections": "auto-collections", "custom-collections": "auto-collections"}
+           "hbmame": "mame", "sonic3air": "sonic3-air", "sonicmania": "sonic-mania", "favorites": "auto-favorites", "lightgun": "auto-lightgun", "collections": "auto-collections", "custom-collections": "auto-collections"}
 for a, b in ALIASES.items():
     s, d = os.path.join(icons, b + ".svg"), os.path.join(icons, a + ".svg")
     if os.path.isfile(s) and not os.path.exists(d): shutil.copy(s, d)
