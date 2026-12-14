@@ -6,23 +6,26 @@
 #   - a tone name from this list,
 #   - the name of a folder colour (its `top` colour is used, e.g. a yellow triforce is `glyph: sun-yellow`),
 #   - or a raw hex colour such as `ffcc00`.
-#   The dark tones are the "equivalent" of each folder colour: same hue (mean of top and bottom), lightness 0.125, saturation capped at 0.84
-#   (neutral folders keep a low saturation). `toasted` is the original of them all (dark brown for the yellow folder).
+#   Every folder colour has TWO equivalent tones with the same hue (circular mean of top and bottom hue):
+#   a light tint (lightness 0.93, saturation 0.9, 0.3 for the grey folders) used by default on the dark and saturated folders, and a dark
+#   shade (lightness 0.125, saturation capped at 0.84) used by default on the light folders (yellow, white, silver) and available
+#   for any icon (`glyph: oxblood`). `white` is only the neutral glyph.
+# Defaults when an icon yml leaves a field out: no `glyph:` -> the `glyph` of its folder below; no `folder:` -> the white folder with the `ink` glyph.
 folders:
-  vivid-red:       {top: f23030, bottom: b01c24, glyph: white}
-  vivid-orange:    {top: ff7a0d, bottom: cc5200, glyph: white}
+  vivid-red:       {top: f23030, bottom: b01c24, glyph: blush}
+  vivid-orange:    {top: ff7a0d, bottom: cc5200, glyph: peach}
   sun-yellow:      {top: fcc60a, bottom: e69000, glyph: toasted}
-  spring-green:    {top: 10d455, bottom: 0c9a3c, glyph: white}
-  azure-blue:      {top: 0e96f5, bottom: 0e66bd, glyph: white}
-  royal-blue:      {top: 2058cc, bottom: 153f96, glyph: white}
-  electric-violet: {top: 7a3cf5, bottom: 5628bd, glyph: white}
-  neon-magenta:    {top: d018f5, bottom: 9a10b5, glyph: white}
-  slate-gray:      {top: 565e68, bottom: 383e46, glyph: white}
-  dusk-blue:       {top: 2a6486, bottom: 1b4560, glyph: white}
-  silver:          {top: bdc6cf, bottom: 8b9198, glyph: white}
+  spring-green:    {top: 10d455, bottom: 0c9a3c, glyph: mint}
+  azure-blue:      {top: 0e96f5, bottom: 0e66bd, glyph: sky}
+  royal-blue:      {top: 2058cc, bottom: 153f96, glyph: periwinkle}
+  electric-violet: {top: 7a3cf5, bottom: 5628bd, glyph: lavender}
+  neon-magenta:    {top: d018f5, bottom: 9a10b5, glyph: orchid}
+  slate-gray:      {top: 565e68, bottom: 383e46, glyph: fog}
+  dusk-blue:       {top: 2a6486, bottom: 1b4560, glyph: mist}
+  silver:          {top: bdc6cf, bottom: 8b9198, glyph: steel}
   white:           {top: ffffff, bottom: d3dae2, glyph: ink}
 tones:
-  white:      ffffff   # default glyph colour
+  white:      ffffff   # neutral glyph colour, not the default of any folder
   toasted:    3b2a05   # dark tone of sun-yellow
   ink:        2b3340   # dark tone of white (and the usual dark glyph of light folders)
   oxblood:    360a0b   # dark tone of vivid-red
@@ -35,3 +38,14 @@ tones:
   graphite:   1d2023   # dark tone of slate-gray
   deep-teal:  11232f   # dark tone of dusk-blue
   steel:      34404c   # dark tone of silver
+  blush:      fdddde   # light tint of vivid-red (default glyph on it)
+  peach:      fdebdd   # light tint of vivid-orange
+  cream:      fdf4dd   # light tint of sun-yellow (its default glyph is the dark `toasted`)
+  mint:       ddfde8   # light tint of spring-green
+  sky:        ddeffd   # light tint of azure-blue
+  periwinkle: dde8fd   # light tint of royal-blue
+  lavender:   e7ddfd   # light tint of electric-violet
+  orchid:     f8ddfd   # light tint of neon-magenta
+  fog:        e8ecf3   # light tint of slate-gray
+  mist:       ddf1fd   # light tint of dusk-blue
+  pearl:      e8edf3   # light tint of silver (its default glyph is the dark `steel`)
