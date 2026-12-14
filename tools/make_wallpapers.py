@@ -21,7 +21,7 @@ SETS = {  # set -> (bg, white blend for the squares, black blend for the fade, d
     "deep-blue": ("0A56D6", 0.30, 0.45, 0.35),
     "gamecube-purple": ("6F4DE0", 0.30, 0.45, 0.42),
     "aqua-green": ("14C9B0", 0.30, 0.45, 0.0),
-    "orange": ("FF9A00", 0.35, 0.12, 0.0),
+    "orange": ("FF7A00", 0.18, 0.03, 0.0),
     "pink": ("F0599B", 0.30, 0.40, 0.14),
     "yellow": ("F5C518", 0.35, 0.12, 0.08),
 }
