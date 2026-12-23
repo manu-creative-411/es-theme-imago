@@ -16,6 +16,7 @@ folders:
   vivid-orange:    {top: ff7a0d, bottom: cc5200, glyph: peach}
   sun-yellow:      {top: fcc60a, bottom: e69000, glyph: toasted}
   spring-green:    {top: 10d455, bottom: 0c9a3c, glyph: mint}
+  aquamarine:      {top: 10c4a4, bottom: 08806c, glyph: foam}
   azure-blue:      {top: 1cc2f8, bottom: 0e90cf, glyph: sky}
   royal-blue:      {top: 1b4fb8, bottom: 12378a, glyph: periwinkle}
   electric-violet: {top: 7a3cf5, bottom: 5628bd, glyph: lavender}
@@ -31,6 +32,7 @@ tones:
   oxblood:    360a0b   # dark tone of vivid-red
   rust:       3b1c05   # dark tone of vivid-orange
   forest:     083719   # dark tone of spring-green
+  lagoon:     053b30   # dark tone of aquamarine
   deep-azure: 052b3b   # dark tone of azure-blue
   midnight:   05163b   # dark tone of royal-blue
   aubergine:  180b35   # dark tone of electric-violet
@@ -42,6 +44,7 @@ tones:
   peach:      fdebdd   # light tint of vivid-orange
   cream:      fdf4dd   # light tint of sun-yellow (its default glyph is the dark `toasted`)
   mint:       ddfde8   # light tint of spring-green
+  foam:       ddfdf7   # light tint of aquamarine
   sky:        ddf4fd   # light tint of azure-blue
   periwinkle: dde7fd   # light tint of royal-blue
   lavender:   e7ddfd   # light tint of electric-violet

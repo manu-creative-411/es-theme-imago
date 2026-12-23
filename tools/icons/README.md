@@ -75,8 +75,9 @@ Names are `tools/icons/glyphs/<name>.svg` (all region variants of it) or file pa
 | `vivid-red` | `#f23030` | `#b01c24` | `blush` | 61 icons, e.g. `abuse`, `amiga`, `amiga1200`, `amigacd32`, `amigacdtv` |
 | `vivid-orange` | `#ff7a0d` | `#cc5200` | `peach` | 45 icons, e.g. `3do`, `actionmax`, `amstradcpc`, `atarijaguar`, `atarijaguarcd` |
 | `sun-yellow` | `#fcc60a` | `#e69000` | `toasted` | 17 icons, e.g. `atarilynx`, `auto-action`, `auto-casual`, `auto-reflection`, `auto-retroachievements` |
-| `spring-green` | `#10d455` | `#0c9a3c` | `mint` | 29 icons, e.g. `android`, `atarist`, `atomiswave`, `auto-adventure`, `auto-neverplayed` |
-| `azure-blue` | `#1cc2f8` | `#0e90cf` | `sky` | 31 icons, e.g. `3ds`, `3dsen`, `atari5200`, `auto-educational`, `auto-huntingandfishing` |
+| `spring-green` | `#10d455` | `#0c9a3c` | `mint` | 24 icons, e.g. `android`, `atarist`, `auto-adventure`, `auto-neverplayed`, `auto-platform` |
+| `aquamarine` | `#10c4a4` | `#08806c` | `foam` | 12 icons, e.g. `atomiswave`, `auto-educational`, `auto-huntingandfishing`, `dinothawr`, `hurrican` |
+| `azure-blue` | `#1cc2f8` | `#0e90cf` | `sky` | 24 icons, e.g. `3ds`, `3dsen`, `atari5200`, `auto-shootemup`, `bennugd` |
 | `royal-blue` | `#1b4fb8` | `#12378a` | `periwinkle` | 42 icons, e.g. `64dd`, `adam`, `arcadia`, `arduboy`, `auto-lastplayed` |
 | `electric-violet` | `#7a3cf5` | `#5628bd` | `lavender` | 22 icons, e.g. `auto-at2players`, `auto-at4players`, `auto-pinball`, `auto-roleplayings`, `fpinball` |
 | `neon-magenta` | `#d018f5` | `#9a10b5` | `orchid` | 12 icons, e.g. `auto-demo-pt`, `auto-demo`, `auto-musicanddance`, `auto-verticalarcade`, `casloopy` |
@@ -96,6 +97,7 @@ Every folder colour has two equivalent tones with its own hue (circular mean of 
 | `peach` | `#fdebdd` | `vivid-orange` | default of `vivid-orange` |
 | `cream` | `#fdf4dd` | `sun-yellow` |  |
 | `mint` | `#ddfde8` | `spring-green` | default of `spring-green` |
+| `foam` | `#ddfdf7` | `aquamarine` | default of `aquamarine` |
 | `sky` | `#ddf4fd` | `azure-blue` | default of `azure-blue` |
 | `periwinkle` | `#dde7fd` | `royal-blue` | default of `royal-blue` |
 | `lavender` | `#e7ddfd` | `electric-violet` | default of `electric-violet` |
@@ -108,6 +110,7 @@ Every folder colour has two equivalent tones with its own hue (circular mean of 
 | `oxblood` | `#360a0b` | `vivid-red` |  |
 | `rust` | `#3b1c05` | `vivid-orange` |  |
 | `forest` | `#083719` | `spring-green` |  |
+| `lagoon` | `#053b30` | `aquamarine` |  |
 | `deep-azure` | `#052b3b` | `azure-blue` |  |
 | `midnight` | `#05163b` | `royal-blue` |  |
 | `aubergine` | `#180b35` | `electric-violet` |  |
