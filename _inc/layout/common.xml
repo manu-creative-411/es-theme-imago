@@ -87,9 +87,9 @@
 			<fontSize>0.022</fontSize>
 			<color>${menuAccent}</color>
 		</menuTextSmall>
-		<menuTextEdit name="menutextedit">
-			<inactive>${themePath}/assets/icons/menu-textinput.png</inactive>
-			<active>${themePath}/assets/icons/menu-textinput-active.png</active>
+		<menuTextEdit name="menutextedit"> <!-- typed text = menutext colour, so the box follows logoColorScheme: dark box / light text and vice versa -->
+			<inactive>${themePath}/assets/icons/menu-textinput-${logoColorScheme}.png</inactive>
+			<active>${themePath}/assets/icons/menu-textinput-${logoColorScheme}-active.png</active>
 		</menuTextEdit>
 		<menuIcons name="menuicons">
 			<iconSystem>${themePath}/assets/icons/menu-icon-system.svg</iconSystem>
