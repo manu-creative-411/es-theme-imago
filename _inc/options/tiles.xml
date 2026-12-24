@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <theme>
 	<formatVersion>7</formatVersion>
-	<!-- Tiles (iconos de sistema y caratulas): sin placa, selector neon alrededor de la IMAGEN (selectionMode=image). -->
+	<!-- Tiles (system icons and covers): no plate, neon selector around the IMAGE (selectionMode=image). -->
 	<variables>
-		<tPad>14</tPad>            <!-- px entre la imagen y el borde del tile = ancho de la banda del neon. DEBE coincidir con TILE_BAND en tools/make_neon.py -->
-		<tZoom>1.06</tZoom>        <!-- zoom del tile seleccionado -->
-		<gPadX>0.014</gPadX> <!-- holgura izquierda del grid (fraccion del ancho); la derecha la calcula geometry.xml (deja ver parte del siguiente tile) -->
-		<gPadY>0.020</gPadY> <!-- holgura arriba/abajo (fraccion del alto): evita que el zoom/neon se corten -->
+		<tPad>14</tPad>            <!-- px between the image and the edge of the tile = width of the neon band. It MUST match TILE_BAND in tools/make_neon.py -->
+		<tZoom>1.06</tZoom>        <!-- zoom of the selected tile -->
+		<gPadX>0.014</gPadX> <!-- left clearance of the grid (fraction of the width); geometry.xml works out the right one (part of the next tile stays visible) -->
+		<gPadY>0.020</gPadY> <!-- top/bottom clearance (fraction of the height): keeps the zoom and the neon from being cut -->
 	</variables>
 </theme>

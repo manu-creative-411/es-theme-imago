@@ -88,20 +88,19 @@ and the built-in battery indicator hidden (same approach as es-theme-iconic). Ic
   Carousel stays as fallback.
 - Nothing here could be run in a real ES: check F5 reload on a Batocera build (`firstfile()` inside `if`/`<visible>`, `clipRect` of the banner,
   ninepatch `cornerSize` in px, `exists({game:marquee})`, `imagegrid` column count as an integer).
-- No fonts are bundled (default ES font). Add a TTF and a `<fontPath>` if wanted.
 - Logos in assets/branding are placeholders; use the official artwork you are allowed to use.
 
 Renaming the theme = renaming the folder; all paths use `${themePath}` or are relative.
 
 ## Wallpapers (assets/wallpapers/)
-- `<name>.svg` 16:9 (p. ej. 1280x720) = fondo a pantalla completa, capa `e_wallpaper` (z 1, sobre el color plano `bg`). **Debe estar aplanado** (sin `<use>`, `<clipPath>`, filtros ni capas ocultas: NanoSVG no los soporta). Si lo exportas de Inkscape: `python3 tools/flatten_svg.py original.svg assets/wallpapers/<nombre>.svg`.
-- Cada colorset elige el suyo en `_inc/colorsets/*.xml` (`wallpaper`, `wallpaperB1`, `wallpaperB2`). Hoy: Black -> `dark.svg`; el resto -> `<colorset>.svg` (la misma rejilla de cuadrados que Black, recoloreada: base = `bg` oscurecido por `dim` (rojo, azul y morado van mas oscuros que el `bg` plano), cuadrados = base aclarada, vineta = base oscurecida). Se regeneran con `python3 tools/make_wallpapers.py` (paletas en el diccionario `SETS` del script).
+- `<name>.svg` 16:9 (e.g. 1280x720) = full-screen background, layer `e_wallpaper` (z 1, over the flat colour `bg`). **It must be flattened** (no `<use>`, `<clipPath>`, filters or hidden layers: NanoSVG does not support them). If you export it from Inkscape: `python3 tools/flatten_svg.py original.svg assets/wallpapers/<name>.svg`.
+- Each colour set picks its own in `_inc/colorsets/*.xml` (`wallpaper`, `wallpaperB1`, `wallpaperB2`). Black uses `dark.svg`; the others use `<colorset>.svg` (the same grid of squares as Black, recoloured: base = `bg` darkened by `dim` (red, blue and purple are darker than the flat `bg`), squares = lightened base, vignette = darkened base). Regenerate them with `python3 tools/make_wallpapers.py` (palettes in the `SETS` dictionary of the script).
 - `-b1`/`-b2` crops are no longer used (the banner is clipped with `clipRect`, nothing is drawn under it).
-- Opcion de tema `Wallpaper: on/off` (off = usa `none.png`).
-- Para anadir otro: copia `assets/wallpapers/<name>.svg`, ejecuta el script y apunta las 3 variables del colorset a `<name>.svg`, `<name>-b1.svg`, `<name>-b2.svg`.
+- Theme option `Wallpaper: on/off` (off = uses `none.png`).
+- To add another one: copy `assets/wallpapers/<name>.svg`, run the script and point the 3 variables of the colour set to `<name>.svg`, `<name>-b1.svg`, `<name>-b2.svg`.
 
-## Iconos de sistema (_inc/system_icons/)
-- `_folder.svg` es la carpeta generica que se usa cuando un sistema no tiene icono propio (el tema pone primero `_folder.svg` y despues `<system>.svg`; ES se queda con el ultimo `<path>` que existe).
+## System icons (_inc/system_icons/)
+- `_folder.svg` is the generic folder, used when a system has no icon of its own (the theme lists `_folder.svg` first and then `<system>.svg`; ES keeps the last `<path>` that exists).
 - Pastel folders: `python3 tools/make_folder_icons.py [--mix 0.12] [--sat 1.05]` blends the folder gradients with white (the original colours are kept in `data-orig`, so it can be run again with other values) and rebuilds `_folder.svg` from `_template.svg`.
 - Folder drop shadow (offset 0,0, blurred, under the whole folder): `python3 tools/make_folder_shadow.py [--radius 3.5] [--strength 0.05] [--pad 4]`. NanoSVG has no filters, so it is baked as stacked black strokes; the icons' viewBox is widened by `--pad` (the folder looks ~6 % smaller) and `_folder.svg` already has room. The neon selector hugs the image bounds, so its frame sits a little away from the folder. Idempotent; `--strength 0` removes it.
 - Order after editing icons or `_template.svg`: `make_folder_icons.py`, then `make_folder_shadow.py`.
@@ -117,18 +116,18 @@ Renaming the theme = renaming the folder; all paths use `${themePath}` or are re
 - Name aliases (hacks, regional names, minis, `favorites`, `lightgun`...) are plain copies of another icon, made by `tools/build_assets.py` (`ALIASES`) only when the alias has no icon of its own.
 
 ## System icon sets (option "System icon set", `_inc/icons_<set>/`)
-Three sets for the icons of the system view (grid and carousel): **Imago** (default, own SVG folders), **iiSU** and **Alekfull** (square artwork by those authors, see `NOTICE.md` section 4b; **not** the theme author's work).
+Three sets for the icons of the system view (grid and carousel): **Imago** (default, own SVG folders), **iiSU** and **Alekfull** (square artwork by those authors, see `NOTICE.md` section 3b; **not** the theme author's work).
 - Only consoles, handhelds, computers and arcade platforms have an icon in iiSU / Alekfull; any other system, or one missing there, keeps the Imago folder (the `<path>` list is: generic folder, own folder, `_inc/icons_${iconSet}/<system>.jpg`; the last existing file wins, and `icons_imago/` does not exist on purpose).
 - The files are `<ES system name>.jpg` (400 px, JPEG). Regenerate them with `python3 tools/import_icon_sets.py --iisu <clone of iisu-interpreted-es-de> --alekfull <clone of Alekfull-NX>`; the list of systems and the name aliases are in that script.
 - The selection frame draws around the square art as around the folders. Untested in a real ES (JPEG images in `<path>`, aspect and size of the squares).
 
-## Selector neon y tiles (assets/ui/neon-<set>.png, _inc/options/tiles.xml)
-- Los tiles ya no tienen placa: icono/caratula a todo el ancho o alto del tile (`imageSizeMode=maxSize`). El seleccionado lleva un contorno neon que rodea
-  solo la imagen (`selectionMode=image`), tenido con `${neon}` (variable de cada color set). Si tu ES ignora `selectionMode`, el neon rodeara el tile entero.
-- `neon-<set>.png` es un nine-patch con el marco de seleccion (ver "Selection halo everywhere"). Se regenera con `python3 tools/make_neon.py` (TILE_BAND debe ser igual a `tPad`).
-- `tiles.xml`: `tPad` (14), `tZoom` (1.06, zoom del seleccionado) `gPadX` / `gPadY` (holgura izquierda y arriba/abajo del grid, relativa a la pantalla), `gPeek` (en geometry.xml: fraccion del siguiente tile que se deja ver a la derecha, 0.45) y `mX` (separacion horizontal, 0.002).
-  Si el zoom o el neon se cortan en los bordes del grid, sube `gPadY`; si quieres iconos mas grandes, baja `tPad` (y regenera el PNG con el mismo BAND).
-- El grid ocupa el 100 % del ancho (`pos 0`, `size 1`) y, en vertical, `gPad` extra arriba y abajo (la zona util es la de antes). Geometria: `geometry.xml`.
+## Neon selector and tiles (assets/ui/neon-<set>.png, _inc/options/tiles.xml)
+- Tiles have no plate: the icon or cover takes the full width or height of the tile (`imageSizeMode=maxSize`). The selected one has a neon outline around
+  the image only (`selectionMode=image`), tinted with `${neon}` (a variable of each colour set). If your ES ignores `selectionMode`, the neon goes around the whole tile.
+- `neon-<set>.png` is a nine-patch with the selection frame (see "Selection halo everywhere"). Regenerate it with `python3 tools/make_neon.py` (TILE_BAND must be equal to `tPad`).
+- `tiles.xml`: `tPad` (14), `tZoom` (1.06, zoom of the selected tile), `gPadX` / `gPadY` (left and top/bottom clearance of the grid, relative to the screen), `gPeek` (in `geometry.xml`: fraction of the next tile left visible on the right, 0.45) and `mX` (horizontal gap, 0.002).
+  If the zoom or the neon is cut at the edges of the grid, raise `gPadY`; for bigger icons, lower `tPad` (and regenerate the PNG with the same BAND).
+- The grid takes 100 % of the width (`pos 0`, `size 1`) and, vertically, an extra `gPad` above and below (the usable area does not change). Geometry: `geometry.xml`.
 
 ## Fonts (assets/fonts/, _inc/options/fonts.xml)
 Nunito, the interface font of retrostation, in the five weights the theme uses. Elements never hard-code a file: they use a **role variable** from `_inc/options/fonts.xml`, so a weight can be changed in one place.

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Aplana un SVG de Inkscape para EmulationStation (NanoSVG no soporta <use>, <clipPath>, filtros ni capas ocultas).
-Uso:  python3 tools/flatten_svg.py entrada.svg assets/wallpapers/<nombre>.svg
-Expande los <use> en copias directas, elimina capas con display:none, clip-path y metadatos de Inkscape,
-y conserva solo los degradados. Luego ejecuta  python3 tools/build_assets.py  para generar los recortes -b1/-b2."""
+"""Flattens an Inkscape SVG for EmulationStation (NanoSVG does not support <use>, <clipPath>, filters or hidden layers).
+Usage:  python3 tools/flatten_svg.py input.svg assets/wallpapers/<name>.svg
+Expands every <use> into a direct copy, removes display:none layers, clip-path and Inkscape metadata,
+and keeps only the gradients. Then run  python3 tools/build_assets.py  to generate the -b1/-b2 crops."""
 import sys, copy
 import xml.etree.ElementTree as ET
 SVG, XL = "http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"

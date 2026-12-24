@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <theme>
 	<formatVersion>7</formatVersion>
-	<!-- Wallpaper OFF: imagen transparente en lugar del fondo (debe cargarse DESPUES de los colorsets). -->
+	<!-- Wallpaper OFF: transparent image instead of the background (it must load AFTER the colour sets). -->
 	<variables>
 		<wallpaper>${themePath}/assets/wallpapers/none.png</wallpaper>
 		<wallpaperB1>${themePath}/assets/wallpapers/none.png</wallpaperB1>
