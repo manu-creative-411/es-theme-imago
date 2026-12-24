@@ -61,9 +61,9 @@
 			<fontPath>${fontMenuItem}</fontPath>
 			<fontSize>0.027</fontSize>
 			<color>${text}</color>
-			<selectedColor>${menuBg}</selectedColor> <!-- the menu background colour on the selected bar -->
-			<selectorColor>${menuAccent}</selectorColor>
-			<separatorColor>${menuAccent}55</separatorColor>
+			<selectedColor>${accentText}</selectedColor>
+			<selectorColor>${accent}</selectorColor>
+			<separatorColor>${rowSep}</separatorColor>
 		</menuText>
 		<menuText name="menutitle">
 			<fontPath>${fontMenuTitle}</fontPath>
@@ -74,18 +74,18 @@
 			<fontPath>${fontMenuGroup}</fontPath>
 			<fontSize>0.030</fontSize>
 			<color>${menuAccent}</color>
-			<separatorColor>${menuAccent}55</separatorColor>
+			<separatorColor>${rowSep}</separatorColor>
 			<backgroundColor>00000000</backgroundColor>
 		</menuGroup>
 		<menuText name="menufooter">
 			<fontPath>${fontMenuSmall}</fontPath>
 			<fontSize>0.021</fontSize>
-			<color>${menuAccent}</color>
+			<color>${subText}</color>
 		</menuText>
 		<menuTextSmall name="menutextsmall">
 			<fontPath>${fontMenuSmall}</fontPath>
 			<fontSize>0.022</fontSize>
-			<color>${menuAccent}</color>
+			<color>${subText}</color>
 		</menuTextSmall>
 		<menuTextEdit name="menutextedit"> <!-- typed text = menutext colour, so the box follows logoColorScheme: dark box / light text and vice versa -->
 			<inactive>${themePath}/assets/icons/menu-textinput-${logoColorScheme}.png</inactive>

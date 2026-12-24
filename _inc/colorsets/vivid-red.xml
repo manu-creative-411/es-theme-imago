@@ -5,8 +5,8 @@
 	<variables>
 		<bg>CF1A2F</bg>             <!-- flat page background (single colour) -->
 		<tile>A3101F</tile>         <!-- unselected tile / folder backdrop -->
-		<accent>FFFFFF</accent>     <!-- selected tile highlight -->
-		<accentText>B3001A</accentText> <!-- text drawn on top of the accent colour -->
+		<accent>FFFFFF</accent>     <!-- selected item in the menus: its bar, also the focused buttons and tabs -->
+		<accentText>B3001A</accentText> <!-- text on the accent colour -->
 		<text>FFFFFF</text>         <!-- primary text -->
 		<subText>FFC9CF</subText>   <!-- secondary text (subtitle, help bar) -->
 		<box>4D000A</box>           <!-- rounded info box -->
@@ -17,8 +17,8 @@
 		<wallpaperB2>${themePath}/assets/wallpapers/vivid-red-b2.svg</wallpaperB2> <!-- recorte bajo el banner, 2 filas -->
 		<neon>FFADB7</neon>         <!-- color del selector neon (contorno + resplandor) -->
 		<neon2>FF5266</neon2>        <!-- second colour of the selection frame gradient (baked by tools/make_neon.py) -->
-		<menuBg>9B1826</menuBg> <!-- menu background: the list views' card colour (average of panelTop and panelBot); text on the selected bar uses it too -->
-		<menuAccent>FABEC5</menuAccent> <!-- menu: selected-item bar, group titles, subtitles and footers; a shade of the set colour with contrast >= 5 against <box> (the menu background and the selected item's text) -->
+		<menuBg>9B1826</menuBg> <!-- menu background: the list views' card colour (average of panelTop and panelBot) -->
+		<menuAccent>FABEC5</menuAccent> <!-- menu: group titles only; a shade of the set colour, contrast >= 3.3 against menuBg -->
 		<neonSet>vivid-red</neonSet> <!-- suffix of assets/ui/neon-<set>.png and neon-row-<set>.png (see tools/make_neon.py) -->
 		<logoColorScheme>dark</logoColorScheme> <!-- dark|light: picks <system>/<scheme>[-<region>].svg in _inc/system_logos and assets/icons/menu-textinput-<scheme>*.png -->
 		<lsSmooth>0</lsSmooth> <!-- 1: smooth 0,0 shadow under the console logo of the detailed view -->
