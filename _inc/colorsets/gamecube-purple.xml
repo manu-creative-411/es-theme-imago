@@ -8,7 +8,7 @@
 		<accent>FFFFFF</accent>     <!-- selected item in the menus: its bar, also the focused buttons and tabs -->
 		<accentText>3B2893</accentText> <!-- text on the accent colour -->
 		<text>FFFFFF</text>         <!-- primary text -->
-		<subText>D8CCFF</subText>   <!-- secondary text (subtitle, help bar) -->
+		<subText>D8CCFF</subText>   <!-- secondary text -->
 		<box>170D40</box>           <!-- rounded info box -->
 			<boxFile>box-gamecube-purple</boxFile> <!-- assets/ui/box-<set>-h??.svg, default info box -->
 		<dimText>A592F0</dimText>   <!-- tertiary text (year column) -->

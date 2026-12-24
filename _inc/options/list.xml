@@ -22,8 +22,7 @@
 		     The font size compensates the ES font scale: the text always fills about half of its row. -->
 		<listRowH>${basicListH} / ${listRows}</listRowH>
 		<listFontSize>${listRowH} * 0.5 / ${esFontScale}</listFontSize>
-		<!-- Fewer rows = bigger text around the list too: game info (infoScale) and interface (uiScale: help bar, status capsule,
-		     captions). They are targets, not extras: the part the ES font scale already gives is taken off, so they never add up. -->
+		<!-- Fewer rows = bigger text around the list too: game info (infoScale) and interface (uiScale: status capsule, captions). They are targets, not extras: the part the ES font scale already gives is taken off, so they never add up. -->
 		<infoSize>1</infoSize>
 		<infoSize if="${listRows} &lt;= 11">1.06</infoSize>
 		<infoSize if="${listRows} &lt;= 9">1.14</infoSize>
@@ -37,8 +36,6 @@
 		<descFontSize>0.024 * ${infoScale}</descFontSize>
 		<captionFontSize>0.018 * ${uiScale}</captionFontSize>
 		<statusFontSize>0.024 * ${uiScale}</statusFontSize>
-		<helpFontSize>0.026 * ${uiScale}</helpFontSize>
-		<helpY>0.981 - ${helpFontSize}</helpY> <!-- grows upwards -->
 		<!-- Rounded corners. <rectangle> takes them in PIXELS, hence ${screen.height}. -->
 		<listSepH>1 / (${screen.height} * ${listRowH})</listSepH>
 		<listRadius>${screen.height} * ${listRowH} * 0.30</listRadius>

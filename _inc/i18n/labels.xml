@@ -15,7 +15,6 @@
 		<t_systemview>System view</t_systemview>
 		<t_gamerows>Game icon rows</t_gamerows>
 		<t_listrows>List rows</t_listrows>
-		<t_helpicons>Help icons</t_helpicons>
 		<t_iconset>System icon set</t_iconset>
 		<o_default>(default)</o_default>
 		<o_on>On</o_on>
@@ -44,11 +43,6 @@
 		<o_lrows13>13 rows</o_lrows13>
 		<o_lrows15>15 rows</o_lrows15>
 		<o_lrows17>17 rows</o_lrows17>
-		<o_helpdefault>Default (Batocera)</o_helpdefault>
-		<o_buttons4>Generic 4 buttons</o_buttons4>
-		<o_buttons6>Generic 6 buttons</o_buttons6>
-		<o_buttons8>Generic 8 buttons</o_buttons8>
-		<o_snesalt>SNES alt</o_snesalt>
 	</variables>
 	<variables lang="es"> <!-- Spanish -->
 		<t_colorset>Conjunto de colores</t_colorset>
@@ -60,7 +54,6 @@
 		<t_systemview>Vista de sistemas</t_systemview>
 		<t_gamerows>Filas de iconos de juegos</t_gamerows>
 		<t_listrows>Filas de la lista</t_listrows>
-		<t_helpicons>Iconos de ayuda</t_helpicons>
 		<t_iconset>Conjunto de iconos de sistemas</t_iconset>
 		<o_default>(por defecto)</o_default>
 		<o_on>Activado</o_on>
@@ -89,11 +82,6 @@
 		<o_lrows13>13 filas</o_lrows13>
 		<o_lrows15>15 filas</o_lrows15>
 		<o_lrows17>17 filas</o_lrows17>
-		<o_helpdefault>Por defecto (Batocera)</o_helpdefault>
-		<o_buttons4>4 botones genéricos</o_buttons4>
-		<o_buttons6>6 botones genéricos</o_buttons6>
-		<o_buttons8>8 botones genéricos</o_buttons8>
-		<o_snesalt>SNES alternativo</o_snesalt>
 	</variables>
 	<variables lang="pt"> <!-- Portuguese -->
 		<t_colorset>Conjunto de cores</t_colorset>
@@ -105,7 +93,6 @@
 		<t_systemview>Visualização de sistemas</t_systemview>
 		<t_gamerows>Linhas de ícones de jogos</t_gamerows>
 		<t_listrows>Linhas da lista</t_listrows>
-		<t_helpicons>Ícones de ajuda</t_helpicons>
 		<t_iconset>Conjunto de ícones de sistemas</t_iconset>
 		<o_default>(padrão)</o_default>
 		<o_on>Ativado</o_on>
@@ -134,11 +121,6 @@
 		<o_lrows13>13 linhas</o_lrows13>
 		<o_lrows15>15 linhas</o_lrows15>
 		<o_lrows17>17 linhas</o_lrows17>
-		<o_helpdefault>Padrão (Batocera)</o_helpdefault>
-		<o_buttons4>4 botões genéricos</o_buttons4>
-		<o_buttons6>6 botões genéricos</o_buttons6>
-		<o_buttons8>8 botões genéricos</o_buttons8>
-		<o_snesalt>SNES alternativo</o_snesalt>
 	</variables>
 	<variables lang="gl"> <!-- Galician -->
 		<t_colorset>Conxunto de cores</t_colorset>
@@ -150,7 +132,6 @@
 		<t_systemview>Vista de sistemas</t_systemview>
 		<t_gamerows>Filas de iconas de xogos</t_gamerows>
 		<t_listrows>Filas da lista</t_listrows>
-		<t_helpicons>Iconas de axuda</t_helpicons>
 		<t_iconset>Conxunto de iconas de sistemas</t_iconset>
 		<o_default>(por defecto)</o_default>
 		<o_on>Activado</o_on>
@@ -179,11 +160,6 @@
 		<o_lrows13>13 filas</o_lrows13>
 		<o_lrows15>15 filas</o_lrows15>
 		<o_lrows17>17 filas</o_lrows17>
-		<o_helpdefault>Por defecto (Batocera)</o_helpdefault>
-		<o_buttons4>4 botóns xenéricos</o_buttons4>
-		<o_buttons6>6 botóns xenéricos</o_buttons6>
-		<o_buttons8>8 botóns xenéricos</o_buttons8>
-		<o_snesalt>SNES alternativo</o_snesalt>
 	</variables>
 	<variables lang="ca"> <!-- Catalan -->
 		<t_colorset>Joc de colors</t_colorset>
@@ -195,7 +171,6 @@
 		<t_systemview>Vista de sistemes</t_systemview>
 		<t_gamerows>Files d'icones de jocs</t_gamerows>
 		<t_listrows>Files de la llista</t_listrows>
-		<t_helpicons>Icones d'ajuda</t_helpicons>
 		<t_iconset>Joc d'icones de sistemes</t_iconset>
 		<o_default>(per defecte)</o_default>
 		<o_on>Activat</o_on>
@@ -224,11 +199,6 @@
 		<o_lrows13>13 files</o_lrows13>
 		<o_lrows15>15 files</o_lrows15>
 		<o_lrows17>17 files</o_lrows17>
-		<o_helpdefault>Per defecte (Batocera)</o_helpdefault>
-		<o_buttons4>4 botons genèrics</o_buttons4>
-		<o_buttons6>6 botons genèrics</o_buttons6>
-		<o_buttons8>8 botons genèrics</o_buttons8>
-		<o_snesalt>SNES alternatiu</o_snesalt>
 	</variables>
 	<variables lang="eu"> <!-- Basque -->
 		<t_colorset>Kolore-multzoa</t_colorset>
@@ -240,7 +210,6 @@
 		<t_systemview>Sistemen ikuspegia</t_systemview>
 		<t_gamerows>Jokoen ikonoen errenkadak</t_gamerows>
 		<t_listrows>Zerrendaren errenkadak</t_listrows>
-		<t_helpicons>Laguntza-ikonoak</t_helpicons>
 		<t_iconset>Sistemen ikono-multzoa</t_iconset>
 		<o_default>(lehenetsia)</o_default>
 		<o_on>Aktibatuta</o_on>
@@ -269,11 +238,6 @@
 		<o_lrows13>13 errenkada</o_lrows13>
 		<o_lrows15>15 errenkada</o_lrows15>
 		<o_lrows17>17 errenkada</o_lrows17>
-		<o_helpdefault>Lehenetsia (Batocera)</o_helpdefault>
-		<o_buttons4>4 botoi generiko</o_buttons4>
-		<o_buttons6>6 botoi generiko</o_buttons6>
-		<o_buttons8>8 botoi generiko</o_buttons8>
-		<o_snesalt>SNES alternatiboa</o_snesalt>
 	</variables>
 	<variables lang="fr"> <!-- French -->
 		<t_colorset>Jeu de couleurs</t_colorset>
@@ -285,7 +249,6 @@
 		<t_systemview>Vue des systèmes</t_systemview>
 		<t_gamerows>Lignes d'icônes de jeux</t_gamerows>
 		<t_listrows>Lignes de la liste</t_listrows>
-		<t_helpicons>Icônes d'aide</t_helpicons>
 		<t_iconset>Jeu d'icônes des systèmes</t_iconset>
 		<o_default>(par défaut)</o_default>
 		<o_on>Activé</o_on>
@@ -314,11 +277,6 @@
 		<o_lrows13>13 lignes</o_lrows13>
 		<o_lrows15>15 lignes</o_lrows15>
 		<o_lrows17>17 lignes</o_lrows17>
-		<o_helpdefault>Par défaut (Batocera)</o_helpdefault>
-		<o_buttons4>4 boutons génériques</o_buttons4>
-		<o_buttons6>6 boutons génériques</o_buttons6>
-		<o_buttons8>8 boutons génériques</o_buttons8>
-		<o_snesalt>SNES alternative</o_snesalt>
 	</variables>
 	<variables lang="it"> <!-- Italian -->
 		<t_colorset>Set di colori</t_colorset>
@@ -330,7 +288,6 @@
 		<t_systemview>Vista dei sistemi</t_systemview>
 		<t_gamerows>Righe di icone dei giochi</t_gamerows>
 		<t_listrows>Righe dell'elenco</t_listrows>
-		<t_helpicons>Icone della guida</t_helpicons>
 		<t_iconset>Set di icone dei sistemi</t_iconset>
 		<o_default>(predefinito)</o_default>
 		<o_on>Attivato</o_on>
@@ -359,11 +316,6 @@
 		<o_lrows13>13 righe</o_lrows13>
 		<o_lrows15>15 righe</o_lrows15>
 		<o_lrows17>17 righe</o_lrows17>
-		<o_helpdefault>Predefinito (Batocera)</o_helpdefault>
-		<o_buttons4>4 pulsanti generici</o_buttons4>
-		<o_buttons6>6 pulsanti generici</o_buttons6>
-		<o_buttons8>8 pulsanti generici</o_buttons8>
-		<o_snesalt>SNES alternativo</o_snesalt>
 	</variables>
 	<variables lang="de"> <!-- German -->
 		<t_colorset>Farbschema</t_colorset>
@@ -375,7 +327,6 @@
 		<t_systemview>Systemansicht</t_systemview>
 		<t_gamerows>Zeilen der Spielsymbole</t_gamerows>
 		<t_listrows>Zeilen der Liste</t_listrows>
-		<t_helpicons>Hilfesymbole</t_helpicons>
 		<t_iconset>Systemsymbol-Set</t_iconset>
 		<o_default>(Standard)</o_default>
 		<o_on>Ein</o_on>
@@ -404,11 +355,6 @@
 		<o_lrows13>13 Zeilen</o_lrows13>
 		<o_lrows15>15 Zeilen</o_lrows15>
 		<o_lrows17>17 Zeilen</o_lrows17>
-		<o_helpdefault>Standard (Batocera)</o_helpdefault>
-		<o_buttons4>4 generische Tasten</o_buttons4>
-		<o_buttons6>6 generische Tasten</o_buttons6>
-		<o_buttons8>8 generische Tasten</o_buttons8>
-		<o_snesalt>SNES alternativ</o_snesalt>
 	</variables>
 	<variables lang="uk"> <!-- Ukrainian -->
 		<t_colorset>Набір кольорів</t_colorset>
@@ -420,7 +366,6 @@
 		<t_systemview>Вигляд систем</t_systemview>
 		<t_gamerows>Рядки значків ігор</t_gamerows>
 		<t_listrows>Рядки списку</t_listrows>
-		<t_helpicons>Значки підказок</t_helpicons>
 		<t_iconset>Набір значків систем</t_iconset>
 		<o_default>(за замовчуванням)</o_default>
 		<o_on>Увімкнено</o_on>
@@ -449,11 +394,6 @@
 		<o_lrows13>13 рядків</o_lrows13>
 		<o_lrows15>15 рядків</o_lrows15>
 		<o_lrows17>17 рядків</o_lrows17>
-		<o_helpdefault>За замовчуванням (Batocera)</o_helpdefault>
-		<o_buttons4>4 універсальні кнопки</o_buttons4>
-		<o_buttons6>6 універсальних кнопок</o_buttons6>
-		<o_buttons8>8 універсальних кнопок</o_buttons8>
-		<o_snesalt>SNES альтернативний</o_snesalt>
 	</variables>
 	<variables lang="ru"> <!-- Russian -->
 		<t_colorset>Цветовая схема</t_colorset>
@@ -465,7 +405,6 @@
 		<t_systemview>Вид систем</t_systemview>
 		<t_gamerows>Строки значков игр</t_gamerows>
 		<t_listrows>Строки списка</t_listrows>
-		<t_helpicons>Значки подсказок</t_helpicons>
 		<t_iconset>Набор значков систем</t_iconset>
 		<o_default>(по умолчанию)</o_default>
 		<o_on>Включено</o_on>
@@ -494,11 +433,6 @@
 		<o_lrows13>13 строк</o_lrows13>
 		<o_lrows15>15 строк</o_lrows15>
 		<o_lrows17>17 строк</o_lrows17>
-		<o_helpdefault>По умолчанию (Batocera)</o_helpdefault>
-		<o_buttons4>4 универсальные кнопки</o_buttons4>
-		<o_buttons6>6 универсальных кнопок</o_buttons6>
-		<o_buttons8>8 универсальных кнопок</o_buttons8>
-		<o_snesalt>SNES альтернативный</o_snesalt>
 	</variables>
 	<variables lang="pl"> <!-- Polish -->
 		<t_colorset>Zestaw kolorów</t_colorset>
@@ -510,7 +444,6 @@
 		<t_systemview>Widok systemów</t_systemview>
 		<t_gamerows>Rzędy ikon gier</t_gamerows>
 		<t_listrows>Wiersze listy</t_listrows>
-		<t_helpicons>Ikony pomocy</t_helpicons>
 		<t_iconset>Zestaw ikon systemów</t_iconset>
 		<o_default>(domyślnie)</o_default>
 		<o_on>Włączone</o_on>
@@ -539,11 +472,6 @@
 		<o_lrows13>13 wierszy</o_lrows13>
 		<o_lrows15>15 wierszy</o_lrows15>
 		<o_lrows17>17 wierszy</o_lrows17>
-		<o_helpdefault>Domyślne (Batocera)</o_helpdefault>
-		<o_buttons4>4 uniwersalne przyciski</o_buttons4>
-		<o_buttons6>6 uniwersalnych przycisków</o_buttons6>
-		<o_buttons8>8 uniwersalnych przycisków</o_buttons8>
-		<o_snesalt>SNES alternatywny</o_snesalt>
 	</variables>
 	<variables lang="el"> <!-- Greek -->
 		<t_colorset>Σύνολο χρωμάτων</t_colorset>
@@ -555,7 +483,6 @@
 		<t_systemview>Προβολή συστημάτων</t_systemview>
 		<t_gamerows>Σειρές εικονιδίων παιχνιδιών</t_gamerows>
 		<t_listrows>Σειρές λίστας</t_listrows>
-		<t_helpicons>Εικονίδια βοήθειας</t_helpicons>
 		<t_iconset>Σύνολο εικονιδίων συστημάτων</t_iconset>
 		<o_default>(προεπιλογή)</o_default>
 		<o_on>Ενεργό</o_on>
@@ -584,10 +511,5 @@
 		<o_lrows13>13 σειρές</o_lrows13>
 		<o_lrows15>15 σειρές</o_lrows15>
 		<o_lrows17>17 σειρές</o_lrows17>
-		<o_helpdefault>Προεπιλογή (Batocera)</o_helpdefault>
-		<o_buttons4>4 γενικά κουμπιά</o_buttons4>
-		<o_buttons6>6 γενικά κουμπιά</o_buttons6>
-		<o_buttons8>8 γενικά κουμπιά</o_buttons8>
-		<o_snesalt>SNES εναλλακτικό</o_snesalt>
 	</variables>
 </theme>

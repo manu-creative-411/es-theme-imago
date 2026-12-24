@@ -95,7 +95,7 @@
 			<pos>0.5 0.9</pos>
 			<zIndex>10</zIndex>
 			<alignment>center</alignment>
-			<fontPath>./assets/fonts/Poppins-SemiBold.otf</fontPath>
+			<fontPath>./assets/fonts/Nunito-SemiBold.ttf</fontPath>
 			<fontSize>0.04</fontSize>
 			<color>${splashColor}</color>
 			<forceUppercase>true</forceUppercase>

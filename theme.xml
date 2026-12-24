@@ -53,16 +53,6 @@
 	<include>./_inc/options/geometry.xml</include>
 	<include>./_inc/layout/common.xml</include>
 	<include>./_inc/layout/chrome.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="default" displayName="${o_helpdefault}">./_inc/help/default.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="xbox" displayName="Xbox">./_inc/help/xbox.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="playstation" displayName="PlayStation">./_inc/help/playstation.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="snes" displayName="SNES">./_inc/help/snes.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="buttons" displayName="${o_buttons4}">./_inc/help/buttons.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="6buttons" displayName="${o_buttons6}">./_inc/help/6buttons.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="8buttons" displayName="${o_buttons8}">./_inc/help/8buttons.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="snesalt" displayName="${o_snesalt}">./_inc/help/snesalt.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="xboxone" displayName="Xbox One">./_inc/help/xboxone.xml</include>
-	<include subset="helpicons" subSetDisplayName="${t_helpicons}" name="arcade" displayName="Arcade">./_inc/help/arcade.xml</include>
 	<include>./_inc/layout/system-grid.xml</include>
 	<include>./_inc/layout/system-carousel.xml</include>
 	<include>./_inc/layout/gamelist-common.xml</include>

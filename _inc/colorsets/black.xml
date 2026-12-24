@@ -8,7 +8,7 @@
 		<accent>AF8CF6</accent>     <!-- selected item in the menus: its bar, also the focused buttons and tabs -->
 		<accentText>111118</accentText> <!-- text on the accent colour -->
 		<text>F2F2F7</text>         <!-- primary text -->
-		<subText>A0A0AD</subText>   <!-- secondary text (subtitle, help bar) -->
+		<subText>A0A0AD</subText>   <!-- secondary text -->
 		<box>2A2A32</box>           <!-- rounded info box -->
 			<boxFile>box-black</boxFile> <!-- assets/ui/box-<set>-h??.svg, default info box -->
 		<dimText>6C6C7A</dimText>   <!-- tertiary text (year column) -->

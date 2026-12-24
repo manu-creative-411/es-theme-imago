@@ -10,7 +10,7 @@ _inc/colorsets/*.xml             6 palettes (variables: bg, tile, accent, text, 
 _inc/branding/*.xml              brand logo selection (variables only)
 _inc/options/                    option variable files (banner on/off + height, rows, logo region, wallpaper, tiles, list, geometry)
 _inc/options/geometry.xml        every icon-view coordinate derived from bOn / bannerPct / rows (ordered variables: edit with care)
-_inc/layout/common.xml           background, help bar, game tiles, menu
+_inc/layout/common.xml           background, game tiles, menu
 _inc/layout/chrome.xml           top-right status capsule (network, battery, clock; iconic icons) + brand logo on its left
 _inc/layout/system-grid.xml      system view: optional banner + cartel + icon grid (parametric)
 _inc/layout/system-carousel.xml  system view: single-row carousel (guarded by `if="${sysCarousel} == 1"`)
@@ -20,7 +20,7 @@ _inc/layout/gamelist-detailed.xml  built-in `detailed` view (default): list on t
 _inc/options/fontscale.xml       esFontScale (ES "Theme Font Scale", same logic as es-theme-iconic)
 _inc/options/listrows-*.xml      "List rows" option (auto from the font scale, or 7-17)
 _inc/options/list.xml            list geometry, row font size / corner radius, card captions (en + es)
-                                 and text sizes by row count: game info grows from 11 rows down, help bar / status capsule / captions from 9
+                                 and text sizes by row count: game info grows from 11 rows down, status capsule / captions from 9
 _inc/system_icons/               <system>.svg         square icon of each system (system view tiles)
 _inc/system_bg/                  <system>.png|svg|jpg Carbon console art (system view; fallback for games without image)
 _inc/system_logos/               console logo, ordered <path> chain (see README.txt there)
@@ -30,7 +30,7 @@ assets/branding/                 retrobat.svg, batocera.svg, retrobox.svg (PLACE
 ```
 
 ## Options (UI Settings > Theme Configuration)
-Color set / **System icon set** / Help icons / Branding / Region (console logo region) / **Banner** (off [default], on) / **Banner height** (30-50 %, default 40) /
+Color set / **System icon set** / Branding / Region (console logo region) / **Banner** (off [default], on) / **Banner height** (30-50 %, default 40) /
 **System view** (icons 1-4 rows [default 3], carousel) / **Game icons** (1-4 rows [default 3]) / List rows (auto, 7-17). Default game view:
 `detailed`; `basic` and the custom **Icons** view are in the same menu (Game list view style).
 
@@ -131,7 +131,7 @@ Three sets for the icons of the system view (grid and carousel): **Imago** (defa
 - El grid ocupa el 100 % del ancho (`pos 0`, `size 1`) y, en vertical, `gPad` extra arriba y abajo (la zona util es la de antes). Geometria: `geometry.xml`.
 
 ## Fonts (assets/fonts/, _inc/options/fonts.xml)
-Poppins, all 18 files. Elements never hard-code a file: they use a **role variable** from `_inc/options/fonts.xml`, so a weight can be changed in one place.
+Nunito, the interface font of retrostation, in the five weights the theme uses. Elements never hard-code a file: they use a **role variable** from `_inc/options/fonts.xml`, so a weight can be changed in one place.
 
 | Role variable | Weight | Used by |
 |---|---|---|
@@ -141,12 +141,11 @@ Poppins, all 18 files. Elements never hard-code a file: they use a **role variab
 | `fontMenuSmall` | Regular | menu small text and footer (`menutextsmall`, `menufooter`) |
 | `fontTitle` | Bold | console and game titles: info strip, name over the banner box, carousel title |
 | `fontInfo` | Regular | maker, developer, year, game count |
-| `fontUI` | Medium | clock, help bar |
 
 The clock and the battery percentage in the top-right capsule use **DM Mono** (`fontClock` Medium, `fontStatus` Regular; OFL, fixed-width digits so they do not jiggle); capsule order, left to right: clock, network, battery icon, battery %.
-Raw weights (`fontThin` ... `fontBlack`) are also defined for new elements. Poppins is much wider than the default ES font, so sizes were reduced
-(titles 0.030, info 0.024, help 0.026, banner box name 0.040 via `bFS1/bFS2` in `banner-on/off.xml`, menu 0.021-0.036). Poppins is released under the SIL Open Font License:
-keep its license text if you redistribute the theme.
+Raw weights (`fontLight`, `fontRegular`, `fontMedium`, `fontSemiBold`, `fontBold`) are also defined for new elements. ES needs one file per weight, so the files are static
+instances of the project's variable font (`fontTools.varLib.instancer`, `wght` = 300 ... 700). Nunito is released under the SIL Open Font License (`assets/fonts/Nunito-OFL.txt`):
+keep it if you redistribute the theme.
 
 ## Menu icons (assets/icons/)
 The 14 menu icons come from es-theme-iconic (white SVG, 24x24; ES tints them with the menu text colour, so they work on dark and light colour sets),
@@ -154,13 +153,11 @@ wired in the `menu` view of `_inc/layout/common.xml` (`menuIcons` + `menuTextEdi
 (glyph scaled to 22/24 of the box so it matches the others). Use that same icon for anything related to controllers/gamepads
 (`gamepad.svg`, `gun.svg`, `wheel.svg` are the native controller indicator: without `imagePath` ES draws a plain grey square per pad at the top-left; the `screen` view places it in the footer.)
 
-## Help icons (_inc/help/, option "Help icons")
-Same option and logic as es-theme-recalboxy (subset `helpicons`): Default (Batocera) / Xbox / PlayStation / SNES / Generic 4, 6 and 8 buttons / SNES alt / Xbox One / Arcade.
-`default.xml` is an empty preset (Batocera's own icons, tinted with the help colour). The others override the `helpsystem name="help"` icons and are included in `theme.xml`
-AFTER `common.xml`. Xbox, PlayStation and SNES map the *physical position* of Batocera's buttons (A = east, B = south, X = north, Y = west) and are full-colour icons
-(`iconColor` FFFFFFFF, not tinted); the generic sets keep the theme tint (`${subText}`). Font and size of the help bar stay in `common.xml`.
+## Button help
+The theme does not define it (no `helpsystem` element, icons or option): the frontend draws it. The layouts only leave the bottom strip of the screen free (`zoneBottom` in `geometry.xml`).
 
-**Licence:** the package mixes licences (own work, CC BY-SA 4.0 from Wikimedia Commons, CC BY-NC-SA from Recalbox/Carbon/Iconic). Read `NOTICE.md`, `_inc/help/NOTICE.md` and `_inc/help/CREDITS-wikimedia.txt` before redistributing: the package is non-commercial because of its third-party parts.
+## Licences
+The package mixes licences (own work, CC BY-NC-SA from Carbon/Iconic, font and icon licences). Read `NOTICE.md` before redistributing: the package is non-commercial because of its third-party parts.
 
 - Sums that reach ES as `0 + ...` must contain at least one `${}`: a variable whose value has no `${` is NOT evaluated, so `0 + 0.5 + (0)` stays a literal string and the position falls back to 0. Use numbers directly instead.
 
@@ -178,7 +175,7 @@ The names ES shows in the theme configuration menu (option groups such as "Color
 - `_inc/i18n/labels.xml` holds one `<variables>` block per language (`lang="xx"`); the English block has no `lang` and loads first, so any missing value falls back to English. `theme.xml` includes it before the subsets and uses `${t_...}` (group titles) and `${o_...}` (option names) in `subSetDisplayName` / `displayName`.
 - The `name` attributes (the stored settings) are never translated, so changing language does not reset the chosen options.
 - To add a language: copy a `<variables lang="..">` block and translate the values; to add a label: add the variable to every block and reference it from `theme.xml`.
-- Poppins has no Cyrillic or Greek glyphs: Ukrainian, Russian and Greek text relies on ES's fallback font. Untested in a real ES.
+- Nunito covers Latin and Cyrillic (Ukrainian, Russian), not Greek: Greek text relies on ES's fallback font. Untested in a real ES.
 
 ## Colour sets
 Black, Light gray, Vivid red, Deep blue, Aqua green, GameCube purple, **Orange**, **Pink** and **Yellow** (`_inc/colorsets/<set>.xml`; wallpapers by `tools/make_wallpapers.py`, selection frames by `tools/make_neon.py`, info boxes `assets/ui/box-<set>-h??.svg`). Pink and Yellow have their wallpaper slightly dimmed (`dim` in `SETS` of `make_wallpapers.py`) so the icons and text stand out; Yellow is a light set (dark text, `logoColorScheme` light, light loading screen). Adding a set: copy a colorset XML, add it to `theme.xml`, `splash.xml`, `SETS` in `make_wallpapers.py`, the box SVGs and the colour name in `_inc/i18n/labels.xml`, then run `tools/make_wallpapers.py` and `tools/make_neon.py`.
