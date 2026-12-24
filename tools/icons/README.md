@@ -75,7 +75,7 @@ Names are `tools/icons/glyphs/<name>.svg` (all region variants of it) or file pa
 | `vivid-red` | `#f23030` | `#b01c24` | `blush` | 61 icons, e.g. `abuse`, `amiga`, `amiga1200`, `amigacd32`, `amigacdtv` |
 | `vivid-orange` | `#ff7a0d` | `#cc5200` | `peach` | 45 icons, e.g. `3do`, `actionmax`, `amstradcpc`, `atarijaguar`, `atarijaguarcd` |
 | `sun-yellow` | `#fcc60a` | `#e69000` | `toasted` | 17 icons, e.g. `atarilynx`, `auto-action`, `auto-casual`, `auto-reflection`, `auto-retroachievements` |
-| `spring-green` | `#10d455` | `#0c9a3c` | `mint` | 24 icons, e.g. `android`, `atarist`, `auto-adventure`, `auto-neverplayed`, `auto-platform` |
+| `spring-green` | `#10d455` | `#0c9a3c` | `mint` | 25 icons, e.g. `android`, `androidapps`, `atarist`, `auto-adventure`, `auto-neverplayed`, `auto-platform` |
 | `aquamarine` | `#10c4a4` | `#08806c` | `foam` | 12 icons, e.g. `atomiswave`, `auto-educational`, `auto-huntingandfishing`, `dinothawr`, `hurrican` |
 | `azure-blue` | `#1cc2f8` | `#0e90cf` | `sky` | 24 icons, e.g. `3ds`, `3dsen`, `atari5200`, `auto-shootemup`, `bennugd` |
 | `royal-blue` | `#1b4fb8` | `#12378a` | `periwinkle` | 42 icons, e.g. `64dd`, `adam`, `arcadia`, `arduboy`, `auto-lastplayed` |
