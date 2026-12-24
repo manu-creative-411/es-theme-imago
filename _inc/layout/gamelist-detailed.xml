@@ -1101,7 +1101,7 @@
 			<pos>0.375 0.28</pos>
 			<size>0.145 0.028</size>
 			<color>${dimText}</color>
-			<fontSize>0.018</fontSize>
+			<fontSize>${captionFontSize}</fontSize>
 			<alignment>left</alignment>
 			<multiLine>false</multiLine>
 			<zIndex>45</zIndex>
@@ -1112,7 +1112,7 @@
 			<pos>0.375 0.38</pos>
 			<size>0.145 0.028</size>
 			<color>${dimText}</color>
-			<fontSize>0.018</fontSize>
+			<fontSize>${captionFontSize}</fontSize>
 			<alignment>left</alignment>
 			<multiLine>false</multiLine>
 			<zIndex>45</zIndex>
@@ -1123,7 +1123,7 @@
 			<pos>0.375 0.48</pos>
 			<size>0.145 0.028</size>
 			<color>${dimText}</color>
-			<fontSize>0.018</fontSize>
+			<fontSize>${captionFontSize}</fontSize>
 			<alignment>left</alignment>
 			<multiLine>false</multiLine>
 			<zIndex>45</zIndex>
@@ -1134,7 +1134,7 @@
 			<pos>0.375 0.58</pos>
 			<size>0.145 0.028</size>
 			<color>${dimText}</color>
-			<fontSize>0.018</fontSize>
+			<fontSize>${captionFontSize}</fontSize>
 			<alignment>left</alignment>
 			<multiLine>false</multiLine>
 			<zIndex>45</zIndex>
@@ -1144,7 +1144,7 @@
 			<pos>0.375 0.308</pos>
 			<size>0.145 0.040</size>
 			<color>${text}</color>
-			<fontSize>0.026</fontSize>
+			<fontSize>${infoFontSize}</fontSize>
 			<alignment>left</alignment>
 			<autoScroll>horizontal</autoScroll>
 			<autoScrollDelay>1500</autoScrollDelay>
@@ -1158,7 +1158,7 @@
 			<pos>0.375 0.408</pos>
 			<size>0.145 0.040</size>
 			<color>${text}</color>
-			<fontSize>0.026</fontSize>
+			<fontSize>${infoFontSize}</fontSize>
 			<alignment>left</alignment>
 			<autoScroll>horizontal</autoScroll>
 			<autoScrollDelay>1500</autoScrollDelay>
@@ -1173,7 +1173,7 @@
 			<size>0.145 0.040</size>
 			<format>%Y</format>
 			<fontPath>${fontMedium}</fontPath>
-			<fontSize>0.026</fontSize>
+			<fontSize>${infoFontSize}</fontSize>
 			<color>${text}</color>
 			<alignment>left</alignment>
 			<zIndex>45</zIndex>
@@ -1218,7 +1218,7 @@
 			<pos>0.045 0.745</pos>
 			<size>0.47 0.176</size>
 			<fontPath>${fontInfo}</fontPath>
-			<fontSize>0.024</fontSize>
+			<fontSize>${descFontSize}</fontSize>
 			<color>${subText}</color>
 			<alignment>left</alignment>
 			<lineSpacing>1.3</lineSpacing>

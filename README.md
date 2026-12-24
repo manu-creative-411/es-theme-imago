@@ -20,6 +20,7 @@ _inc/layout/gamelist-detailed.xml  built-in `detailed` view (default): list on t
 _inc/options/fontscale.xml       esFontScale (ES "Theme Font Scale", same logic as es-theme-iconic)
 _inc/options/listrows-*.xml      "List rows" option (auto from the font scale, or 7-17)
 _inc/options/list.xml            list geometry, row font size / corner radius, card captions (en + es)
+                                 and text sizes by row count: game info grows from 11 rows down, help bar / status capsule / captions from 9
 _inc/system_icons/               <system>.svg         square icon of each system (system view tiles)
 _inc/system_bg/                  <system>.png|svg|jpg Carbon console art (system view; fallback for games without image)
 _inc/system_logos/               console logo, ordered <path> chain (see README.txt there)

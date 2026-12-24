@@ -14,7 +14,8 @@
 		<shMx>24 / ${screen.width}</shMx>
 		<shMy>24 / ${screen.height}</shMy>
 		<!-- Top-right capsule (network, battery, clock) and the cartel (name card), same height band -->
-		<capW>0.19</capW>
+		<capTextW>5.4 * (${statusFontSize} - 0.024) / ${scrRatio}</capTextW> <!-- extra width of its text (9 characters of DM Mono, 0.6 em each) -->
+		<capW>0.19 + ${capTextW}</capW>
 		<capH>0.074</capH>
 		<capY>0.026</capY>
 		<capX>0.975 - ${capW}</capX>
@@ -91,7 +92,7 @@
 		<rowYearX>0.915</rowYearX>
 		<rowDevX>0.615</rowDevX>
 		<capR>${screen.height} * ${capH} / 2</capR>
-		<capInW>0.2041 / ${scrRatio} + 0.044</capInW>
+		<capInW>0.2041 / ${scrRatio} + 0.044 + ${capTextW}</capInW>
 		<capInX>0 + ${capX} + (${capW} - ${capInW}) / 2 - 0.004</capInX>
 		<capStackH>0.044</capStackH>
 		<capStackY>0 + ${capY} + (${capH} - ${capStackH}) / 2</capStackY>

@@ -18,8 +18,8 @@
 		</image>
 		<helpsystem name="help">
 			<fontPath>${fontUI}</fontPath>
-			<fontSize>0.026</fontSize>
-			<pos>0.02 0.955</pos>
+			<fontSize>${helpFontSize}</fontSize>
+			<pos>0.02 ${helpY}</pos>
 			<textColor>${subText}</textColor>
 			<iconColor>${subText}</iconColor>
 		</helpsystem>
