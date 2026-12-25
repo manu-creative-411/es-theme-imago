@@ -38,12 +38,9 @@
 		<splashBar>bottom-bar-light.png</splashBar>
 		<splashColor>444444</splashColor>
 	</variables>
-	<!-- Branding: assets/splash/<brand>-<dark|light>.png|svg, then <brand>.png|svg (from es-theme-iconic).
-	     Retrobox has none: its splash is the frontend's own, which is dark whatever the colour set. -->
+	<!-- Branding: assets/splash/<brand>-<dark|light>.png|svg, then <brand>.png|svg (from es-theme-iconic). -->
 	<variables ifSubset="branding:Retrobox">
 		<splashBrand>retrobox</splashBrand>
-		<splashBar>bottom-bar-dark.png</splashBar>
-		<splashColor>E0E0E0</splashColor>
 	</variables>
 	<variables ifSubset="branding:Batocera">
 		<splashBrand>batocera</splashBrand>
@@ -61,7 +58,6 @@
 			<minSize>1 1</minSize>
 			<linearSmooth>true</linearSmooth>
 			<!-- ES keeps the LAST <path> that exists: lowest priority first. -->
-			<path>:/logo.png</path>
 			<path>./assets/splash/${splashBrand}.png</path>
 			<path>./assets/splash/${splashBrand}.svg</path>
 			<path>./assets/splash/${splashBrand}-${splashScheme}.png</path>
