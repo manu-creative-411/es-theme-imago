@@ -21,6 +21,7 @@ a port of **Siddy212/iconic-es-de** (https://github.com/Siddy212/iconic-es-de).
 - The authorship of the individual menu icons is not documented in those repositories. Until the authors confirm otherwise, treat them conservatively as **CC BY-NC-SA** (attribution, non-commercial).
 - `menu-icon-controller.svg` was replaced by the author's own controller icon (see section 1).
 - `menu-icon-games.svg` is the die of **Remix Icon** 4.5.0 (`dice-fill`, Apache License 2.0, (c) Remix Design), made white.
+- `menu-icon-update.svg` is the two arrows in a circle of **Remix Icon** 4.9.1 (`loop-right-line`, Apache License 2.0, (c) Remix Design), made white.
 
 ### 3b. Loading screen artwork - `assets/splash/`
 Copied from **es-theme-iconic** (`_inc/splash`, `_inc/other`; CC0-1.0, except its `_default.png`, which is not used). The distribution logos (Retrobox, Batocera, RetroBat, Knulli, Recalbox, EmuELEC) are trademarks of their owners; the licence covers only the drawing, not the marks.
