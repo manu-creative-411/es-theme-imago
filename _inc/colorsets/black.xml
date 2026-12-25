@@ -5,7 +5,7 @@
 	<variables>
 		<bg>0B0B0F</bg>             <!-- flat page background (single colour) -->
 		<tile>262631</tile>         <!-- unselected tile / folder backdrop -->
-		<accent>AF8CF6</accent>     <!-- selected item in the menus: its bar, also the focused buttons and tabs -->
+		<accent>9CC3EE</accent>     <!-- selected item in the menus: its bar, also the focused buttons and tabs -->
 		<accentText>111118</accentText> <!-- text on the accent colour -->
 		<text>F2F2F7</text>         <!-- primary text -->
 		<subText>A0A0AD</subText>   <!-- secondary text -->
@@ -15,10 +15,10 @@
 		<wallpaper>${themePath}/assets/wallpapers/dark.svg</wallpaper> <!-- assets/wallpapers/: full-screen background (none.png = no background) -->
 		<wallpaperB1>${themePath}/assets/wallpapers/dark-b1.svg</wallpaperB1> <!-- crop below the banner, 1 row -->
 		<wallpaperB2>${themePath}/assets/wallpapers/dark-b2.svg</wallpaperB2> <!-- crop below the banner, 2 rows -->
-		<neon>9B6BFF</neon>         <!-- colour of the neon selector (outline + glow) -->
-		<neon2>3F36F0</neon2>        <!-- second colour of the selection frame gradient (baked by tools/make_neon.py) -->
+		<neon>6DB0F2</neon>         <!-- colour of the neon selector (outline + glow) -->
+		<neon2>2A62B8</neon2>        <!-- second colour of the selection frame gradient (baked by tools/make_neon.py) -->
 		<menuBg>2C2C35</menuBg> <!-- menu background: the list views' card colour (average of panelTop and panelBot) -->
-		<menuAccent>AF8CF6</menuAccent> <!-- menu: group titles only; a shade of the set colour, contrast >= 3.3 against menuBg -->
+		<menuAccent>9CC3EE</menuAccent> <!-- menu: group titles only; a shade of the set colour, contrast >= 3.3 against menuBg -->
 		<neonSet>black</neonSet> <!-- suffix of assets/ui/neon-<set>.png and neon-row-<set>.png (see tools/make_neon.py) -->
 		<logoColorScheme>dark</logoColorScheme> <!-- dark|light: picks <system>/<scheme>[-<region>].svg in _inc/system_logos and assets/icons/menu-textinput-<scheme>*.png -->
 		<lsSmooth>0</lsSmooth> <!-- 1: smooth 0,0 shadow under the console logo of the detailed view -->
