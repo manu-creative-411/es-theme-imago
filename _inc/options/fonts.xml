@@ -4,7 +4,7 @@
 	<!-- Nunito (assets/fonts/), the interface font of retrostation. Roles pick a weight; change a role here and every element that uses it follows. -->
 	<variables>
 		<!-- Roles -->
-		<fontMenuItem>${themePath}/assets/fonts/Nunito-Light.ttf</fontMenuItem> <!-- Light: selectable entries of the main menu -->
+		<fontMenuItem>${themePath}/assets/fonts/Nunito-Medium.ttf</fontMenuItem> <!-- Medium: selectable entries of the main menu -->
 		<fontMenuGroup>${themePath}/assets/fonts/Nunito-Medium.ttf</fontMenuGroup> <!-- Medium: menu group names -->
 		<fontMenuTitle>${themePath}/assets/fonts/Nunito-Medium.ttf</fontMenuTitle> <!-- Medium: menu title -->
 		<fontMenuSmall>${themePath}/assets/fonts/Nunito-Regular.ttf</fontMenuSmall> <!-- Regular: menu small text / footer -->
