@@ -13,7 +13,7 @@ https://creativecommons.org/publicdomain/zero/1.0/
 Limit of the rule: it only applies to files that are really the author's own. A file that is an *adaptation* of a ShareAlike / NonCommercial work
 (e.g. a layout copied from another theme) must keep that licence. The console glyphs drawn on the folder icons depict trademarks of their owners; the licence covers the author's drawing, not the trademarks.
 
-## 2. Menu icons, status icons and text-input images - `assets/icons/menu-icon-*.svg`, `menu-textinput*.png`, `battery-icon-*.svg`, `network-icon-*.svg`, `gun.svg`, `wheel.svg`
+## 2. Menu icons, status icons and text-input images - `assets/icons/menu-icon-*.svg`, `menu-textinput*.png`, `gun.svg`, `wheel.svg`
 Taken from **es-theme-iconic** (author's fork https://github.com/manu-creative-411/es-theme-iconic), forked from **Delgan/iconic-es** (https://github.com/Delgan/iconic-es),
 a port of **Siddy212/iconic-es-de** (https://github.com/Siddy212/iconic-es-de).
 - Delgan/iconic-es: repository `LICENSE` is **CC0-1.0**; its README names the artists whose artwork the theme uses.

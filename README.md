@@ -11,7 +11,7 @@ _inc/branding/*.xml              brand logo selection (variables only)
 _inc/options/                    option variable files (banner on/off + height, rows, logo region, wallpaper, tiles, list, geometry)
 _inc/options/geometry.xml        every icon-view coordinate derived from bOn / bannerPct / rows (ordered variables: edit with care)
 _inc/layout/common.xml           background, game tiles, menu
-_inc/layout/chrome.xml           top-right status capsule (network, battery, clock; iconic icons) + brand logo on its left
+_inc/layout/chrome.xml           top-right status capsule (network, battery, clock) + brand logo on its left
 _inc/layout/system-grid.xml      system view: optional banner + cartel + icon grid (parametric)
 _inc/layout/system-carousel.xml  system view: single-row carousel (guarded by `if="${sysCarousel} == 1"`)
 _inc/layout/gamelist-grid.xml    "Icons" view of the game list: banner (console art + game/console logo) / cartel / icon grid
@@ -58,7 +58,7 @@ Color set / **System icon set** / Branding / Region (console logo region) / **Ba
 
 ## Status capsule
 `chrome.xml`: the native clock / battery+wifi indicators belong to the `screen` view (hidden there, as iconic does); a stackpanel with `clock`, `batteryText`, `batteryIcon` and `networkIcon` inside a rounded card, top right. The built-in clock is moved off screen
-and the built-in battery indicator hidden (same approach as es-theme-iconic). Icons are iconic's (`assets/icons/battery-*.svg`, `network-icon-*.svg`).
+and the built-in battery indicator hidden (same approach as es-theme-iconic). The icons of the battery and of the network are retrostation's own: they tell a cable from the Wi-Fi and its signal, and the battery takes its colour from the charge.
 
 ## Artwork lookup
 - icon: _inc/system_icons/<system.theme>.svg
