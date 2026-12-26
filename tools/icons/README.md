@@ -25,7 +25,7 @@ region: [jp, us]       # preferred region/variant tokens, first match wins (opti
 ```
 
 * `size: logo` fits the glyph in a smaller box (area 72, max 100 x 70), `size: picto` in a bigger one (area 82, max 100 x 82) for compact pictograms and icon-set glyphs.
-* **Defaults**: without `glyph:` the glyph takes the default tone of its folder colour (table below: a light tint of the folder hue on the dark and saturated folders, a dark shade on yellow, light blue, white and silver). Without `folder:` the icon is a `white` folder with the dark `ink` glyph. So an icon yml is normally just `folder: <name>`, and a `glyph:` line is an exception (Zelda's yellow triforce on a grey folder, the orange star on the white favourites folder, the light Sonic head on light blue).
+* **Defaults**: without `glyph:` the glyph takes the default tone of its folder colour (table below: a light tint of the folder hue on the dark and saturated folders, a dark shade on yellow, light blue, white and silver). Without `folder:` the icon is a `white` folder with the dark `ink` glyph. So an icon yml is normally just `folder: <name>`, and a `glyph:` line is an exception (Zelda's yellow triforce on a grey folder, the orange star on the white favourites folder).
 * `glyph:` examples: `mist` (tone), `toasted` (tone), `sun-yellow` (folder colour: a yellow glyph on another folder, e.g. the Zelda triforce on `slate-gray`), `ffcc00` (raw hex). For dark tones the translucent holes of the glyph turn white so details remain readable.
 * Several icons can share a glyph with `source:` (`linuxapps` uses `linux`, `sonic`/`sonicretro`/`sonic-mania` use the Sonic Team head, `favorites` uses `star-inset`...).
 
