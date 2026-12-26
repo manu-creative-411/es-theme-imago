@@ -25,7 +25,7 @@ region: [jp, us]       # preferred region/variant tokens, first match wins (opti
 ```
 
 * `size: logo` fits the glyph in a smaller box (area 72, max 100 x 70), `size: picto` in a bigger one (area 82, max 100 x 82) for compact pictograms and icon-set glyphs.
-* **Defaults**: without `glyph:` the glyph takes the default tone of its folder colour (table below: a light tint of the folder hue on the dark and saturated folders, a dark shade on yellow, white and silver). Without `folder:` the icon is a `white` folder with the dark `ink` glyph. So an icon yml is normally just `folder: <name>`, and a `glyph:` line is an exception (Zelda's yellow triforce on a grey folder, the orange star on the white favourites folder).
+* **Defaults**: without `glyph:` the glyph takes the default tone of its folder colour (table below: a light tint of the folder hue on the dark and saturated folders, a dark shade on yellow, light blue, white and silver). Without `folder:` the icon is a `white` folder with the dark `ink` glyph. So an icon yml is normally just `folder: <name>`, and a `glyph:` line is an exception (Zelda's yellow triforce on a grey folder, the orange star on the white favourites folder, the light Sonic head on light blue).
 * `glyph:` examples: `mist` (tone), `toasted` (tone), `sun-yellow` (folder colour: a yellow glyph on another folder, e.g. the Zelda triforce on `slate-gray`), `ffcc00` (raw hex). For dark tones the translucent holes of the glyph turn white so details remain readable.
 * Several icons can share a glyph with `source:` (`linuxapps` uses `linux`, `sonic`/`sonicretro`/`sonic-mania` use the Sonic Team head, `favorites` uses `star-inset`...).
 
@@ -72,16 +72,16 @@ Names are `tools/icons/glyphs/<name>.svg` (all region variants of it) or file pa
 
 | Name | Top | Bottom | Default glyph tone | Icons using it |
 |------|-----|--------|--------------------|-------------------|
-| `vivid-red` | `#f23030` | `#b01c24` | `blush` | 61 icons, e.g. `abuse`, `amiga`, `amiga1200`, `amigacd32`, `amigacdtv` |
-| `vivid-orange` | `#ff7a0d` | `#cc5200` | `peach` | 45 icons, e.g. `3do`, `actionmax`, `amstradcpc`, `atarijaguar`, `atarijaguarcd` |
-| `sun-yellow` | `#fcc60a` | `#e69000` | `toasted` | 17 icons, e.g. `atarilynx`, `auto-action`, `auto-casual`, `auto-reflection`, `auto-retroachievements` |
-| `spring-green` | `#10d455` | `#0c9a3c` | `mint` | 25 icons, e.g. `android`, `androidapps`, `atarist`, `auto-adventure`, `auto-neverplayed`, `auto-platform` |
+| `vivid-red` | `#f23030` | `#b01c24` | `blush` | 63 icons, e.g. `3ds`, `3dsen`, `abuse`, `amiga`, `amiga1200` |
+| `vivid-orange` | `#ff7a0d` | `#cc5200` | `peach` | 46 icons, e.g. `3do`, `actionmax`, `amstradcpc`, `atarijaguar`, `atarijaguarcd` |
+| `sun-yellow` | `#fcc60a` | `#e69000` | `toasted` | 19 icons, e.g. `atarilynx`, `auto-action`, `auto-casual`, `auto-reflection`, `auto-retroachievements` |
+| `spring-green` | `#10d455` | `#0c9a3c` | `mint` | 24 icons, e.g. `android`, `androidapps`, `atarist`, `auto-adventure`, `auto-neverplayed` |
 | `aquamarine` | `#10c4a4` | `#08806c` | `foam` | 12 icons, e.g. `atomiswave`, `auto-educational`, `auto-huntingandfishing`, `dinothawr`, `hurrican` |
-| `azure-blue` | `#1cc2f8` | `#0e90cf` | `sky` | 24 icons, e.g. `3ds`, `3dsen`, `atari5200`, `auto-shootemup`, `bennugd` |
-| `royal-blue` | `#1b4fb8` | `#12378a` | `periwinkle` | 42 icons, e.g. `64dd`, `adam`, `arcadia`, `arduboy`, `auto-lastplayed` |
-| `electric-violet` | `#7a3cf5` | `#5628bd` | `lavender` | 22 icons, e.g. `auto-at2players`, `auto-at4players`, `auto-pinball`, `auto-roleplayings`, `fpinball` |
+| `azure-blue` | `#1cc2f8` | `#0e90cf` | `deep-azure` | 19 icons, e.g. `atari5200`, `auto-shootemup`, `bennugd`, `cdi`, `cgenius` |
+| `royal-blue` | `#1b4fb8` | `#12378a` | `periwinkle` | 46 icons, e.g. `64dd`, `adam`, `arcadia`, `arduboy`, `auto-lastplayed` |
+| `electric-violet` | `#7a3cf5` | `#5628bd` | `lavender` | 26 icons, e.g. `auto-at2players`, `auto-at4players`, `auto-pinball`, `auto-roleplayings`, `fpinball` |
 | `neon-magenta` | `#d018f5` | `#9a10b5` | `orchid` | 12 icons, e.g. `auto-demo-pt`, `auto-demo`, `auto-musicanddance`, `auto-verticalarcade`, `casloopy` |
-| `slate-gray` | `#565e68` | `#383e46` | `fog` | 64 icons, e.g. `advision`, `apfm1000`, `auto-playingcards`, `auto-simulation`, `auto-spinner` |
+| `slate-gray` | `#565e68` | `#383e46` | `fog` | 57 icons, e.g. `advision`, `apfm1000`, `auto-playingcards`, `auto-simulation`, `auto-spinner` |
 | `dusk-blue` | `#2a6486` | `#1b4560` | `mist` | 18 icons, e.g. `auto-asiaticboard`, `auto-compilation`, `dos`, `fm7`, `fmtowns` |
 | `silver` | `#bdc6cf` | `#8b9198` | `steel` | 7 icons, e.g. `apple2`, `apple2gs`, `atari7800`, `gamate`, `nds` |
 | `white` | `#ffffff` | `#d3dae2` | `ink` | 9 icons, e.g. `auto-allgames`, `auto-collections`, `auto-favorites`, `collections`, `custom-collections` |
@@ -98,7 +98,7 @@ Every folder colour has two equivalent tones with its own hue (circular mean of 
 | `cream` | `#fdf4dd` | `sun-yellow` |  |
 | `mint` | `#ddfde8` | `spring-green` | default of `spring-green` |
 | `foam` | `#ddfdf7` | `aquamarine` | default of `aquamarine` |
-| `sky` | `#ddf4fd` | `azure-blue` | default of `azure-blue` |
+| `sky` | `#ddf4fd` | `azure-blue` |  |
 | `periwinkle` | `#dde7fd` | `royal-blue` | default of `royal-blue` |
 | `lavender` | `#e7ddfd` | `electric-violet` | default of `electric-violet` |
 | `orchid` | `#f8ddfd` | `neon-magenta` | default of `neon-magenta` |
@@ -111,7 +111,7 @@ Every folder colour has two equivalent tones with its own hue (circular mean of 
 | `rust` | `#3b1c05` | `vivid-orange` |  |
 | `forest` | `#083719` | `spring-green` |  |
 | `lagoon` | `#053b30` | `aquamarine` |  |
-| `deep-azure` | `#052b3b` | `azure-blue` |  |
+| `deep-azure` | `#052b3b` | `azure-blue` | default of `azure-blue` |
 | `midnight` | `#05163b` | `royal-blue` |  |
 | `aubergine` | `#180b35` | `electric-violet` |  |
 | `plum` | `#300838` | `neon-magenta` |  |
