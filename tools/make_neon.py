@@ -3,11 +3,13 @@
 
 Each PNG is a nine-patch holding a crisp rounded-rectangle frame: 1 px white outline, then a band that goes from the
 <neon> colour (outside) to <neon2> (inside) and fades into white at its inner edge. The colours are baked in, so the layouts tint with white (FFFFFFFF).
-One pair of files per colour set in _inc/colorsets/ (<neon> and <neon2> are read from each XML).
+One pair of files per colour set in _inc/colorsets/ and per accent colour in _inc/accents/ (<neon>, <neon2> and the <neonSet> suffix are read
+from each XML).
 
-Usage: python3 tools/make_neon.py            (all sets)
+Usage: python3 tools/make_neon.py            (all sets and accents)
 Constraint: TILE_BAND must equal <tPad> in _inc/options/tiles.xml; ROW_BAND must equal cornerSize in gen lists (12).
 """
+import glob
 import os
 import re
 import numpy as np
@@ -58,24 +60,19 @@ def frame(band, thick, offset, radius, col1, col2):
 
 
 def main():
-    sets_dir = os.path.join(ROOT, "_inc", "colorsets")
     ui_dir = os.path.join(ROOT, "assets", "ui")
-    for fname in sorted(os.listdir(sets_dir)):
-        if not fname.endswith(".xml"):
+    for path in sorted(glob.glob(os.path.join(ROOT, "_inc", "colorsets", "*.xml")) + glob.glob(os.path.join(ROOT, "_inc", "accents", "*.xml"))):
+        with open(path, encoding="utf-8") as fh:
+            values = dict(re.findall(r"<(neon|neon2|neonSet)>([\w-]+)<", fh.read()))
+        if len(values) < 3:
             continue
-        name = fname[:-4]
-        with open(os.path.join(sets_dir, fname), encoding="utf-8") as fh:
-            text = fh.read()
-        match = re.search(r"<neon>([0-9A-Fa-f]{6})</neon>", text)
-        match2 = re.search(r"<neon2>([0-9A-Fa-f]{6})</neon2>", text)
-        if not match or not match2:
-            continue
-        col1, col2 = hex_rgb(match.group(1)), hex_rgb(match2.group(1))
+        name = values["neonSet"]
+        col1, col2 = hex_rgb(values["neon"]), hex_rgb(values["neon2"])
         tile = frame(TILE_BAND, TILE_THICK, TILE_BAND - TILE_GAP - 1 - TILE_THICK, TILE_RADIUS, col1, col2)
         row = frame(ROW_BAND, ROW_THICK, 0, ROW_RADIUS, col1, col2)
         tile.save(os.path.join(ui_dir, f"neon-{name}.png"))
         row.save(os.path.join(ui_dir, f"neon-row-{name}.png"))
-        print("ok:", name, match.group(1), match2.group(1))
+        print("ok:", name, values["neon"], values["neon2"])
 
 
 if __name__ == "__main__":
