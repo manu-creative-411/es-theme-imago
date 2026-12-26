@@ -8,7 +8,7 @@
 		<neon>BDC6CF</neon>
 		<neon2>8B9198</neon2>
 		<neonSet>accent-silver</neonSet>
-		<menuAccent if="${subset.colorset} == 'Black'">BDC6CF</menuAccent>
-		<menuAccent if="${subset.colorset} == 'Light gray'">627487</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'dark'">BDC6CF</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">5C6D7E</menuAccent>
 	</variables>
 </theme>

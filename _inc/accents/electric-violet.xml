@@ -8,7 +8,7 @@
 		<neon>7A3CF5</neon>
 		<neon2>5628BD</neon2>
 		<neonSet>accent-electric-violet</neonSet>
-		<menuAccent if="${subset.colorset} == 'Black'">A880F8</menuAccent>
-		<menuAccent if="${subset.colorset} == 'Light gray'">7A3CF5</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'dark'">A880F8</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">7A3CF5</menuAccent>
 	</variables>
 </theme>

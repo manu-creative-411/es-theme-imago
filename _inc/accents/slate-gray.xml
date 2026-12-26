@@ -8,6 +8,7 @@
 		<neon>565E68</neon>
 		<neon2>383E46</neon2>
 		<neonSet>accent-slate-gray</neonSet>
-		<menuAccent if="${subset.colorset} == 'Light gray'">565E68</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'dark'">8D96A1</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">565E68</menuAccent>
 	</variables>
 </theme>

@@ -20,14 +20,12 @@
 		<o_default>(default)</o_default>
 		<o_on>On</o_on>
 		<o_off>Off</o_off>
+		<o_dark>Dark</o_dark>
+		<o_light>Light</o_light>
 		<o_black>Black</o_black>
-		<o_lightgray>Light gray</o_lightgray>
 		<o_vividred>Vivid red</o_vividred>
-		<o_deepblue>Deep blue</o_deepblue>
 		<o_aquagreen>Aqua green</o_aquagreen>
-		<o_gamecube>GameCube purple</o_gamecube>
 		<o_orange>Orange</o_orange>
-		<o_pink>Pink</o_pink>
 		<o_yellow>Yellow</o_yellow>
 		<o_green>Green</o_green>
 		<o_lightblue>Light blue</o_lightblue>
@@ -69,14 +67,12 @@
 		<o_default>(por defecto)</o_default>
 		<o_on>Activado</o_on>
 		<o_off>Desactivado</o_off>
+		<o_dark>Oscuro</o_dark>
+		<o_light>Claro</o_light>
 		<o_black>Negro</o_black>
-		<o_lightgray>Gris claro</o_lightgray>
 		<o_vividred>Rojo vivo</o_vividred>
-		<o_deepblue>Azul profundo</o_deepblue>
 		<o_aquagreen>Verde aguamarina</o_aquagreen>
-		<o_gamecube>Púrpura GameCube</o_gamecube>
 		<o_orange>Naranja</o_orange>
-		<o_pink>Rosa</o_pink>
 		<o_yellow>Amarillo</o_yellow>
 		<o_green>Verde</o_green>
 		<o_lightblue>Azul claro</o_lightblue>
@@ -118,14 +114,12 @@
 		<o_default>(padrão)</o_default>
 		<o_on>Ativado</o_on>
 		<o_off>Desativado</o_off>
+		<o_dark>Escuro</o_dark>
+		<o_light>Claro</o_light>
 		<o_black>Preto</o_black>
-		<o_lightgray>Cinza claro</o_lightgray>
 		<o_vividred>Vermelho vivo</o_vividred>
-		<o_deepblue>Azul profundo</o_deepblue>
 		<o_aquagreen>Verde-água</o_aquagreen>
-		<o_gamecube>Roxo GameCube</o_gamecube>
 		<o_orange>Laranja</o_orange>
-		<o_pink>Rosa</o_pink>
 		<o_yellow>Amarelo</o_yellow>
 		<o_green>Verde</o_green>
 		<o_lightblue>Azul claro</o_lightblue>
@@ -167,14 +161,12 @@
 		<o_default>(por defecto)</o_default>
 		<o_on>Activado</o_on>
 		<o_off>Desactivado</o_off>
+		<o_dark>Escuro</o_dark>
+		<o_light>Claro</o_light>
 		<o_black>Negro</o_black>
-		<o_lightgray>Gris claro</o_lightgray>
 		<o_vividred>Vermello vivo</o_vividred>
-		<o_deepblue>Azul profundo</o_deepblue>
 		<o_aquagreen>Verde auga</o_aquagreen>
-		<o_gamecube>Púrpura GameCube</o_gamecube>
 		<o_orange>Laranxa</o_orange>
-		<o_pink>Rosa</o_pink>
 		<o_yellow>Amarelo</o_yellow>
 		<o_green>Verde</o_green>
 		<o_lightblue>Azul claro</o_lightblue>
@@ -216,14 +208,12 @@
 		<o_default>(per defecte)</o_default>
 		<o_on>Activat</o_on>
 		<o_off>Desactivat</o_off>
+		<o_dark>Fosc</o_dark>
+		<o_light>Clar</o_light>
 		<o_black>Negre</o_black>
-		<o_lightgray>Gris clar</o_lightgray>
 		<o_vividred>Vermell viu</o_vividred>
-		<o_deepblue>Blau profund</o_deepblue>
 		<o_aquagreen>Verd aigua</o_aquagreen>
-		<o_gamecube>Porpra GameCube</o_gamecube>
 		<o_orange>Taronja</o_orange>
-		<o_pink>Rosa</o_pink>
 		<o_yellow>Groc</o_yellow>
 		<o_green>Verd</o_green>
 		<o_lightblue>Blau clar</o_lightblue>
@@ -265,14 +255,12 @@
 		<o_default>(lehenetsia)</o_default>
 		<o_on>Aktibatuta</o_on>
 		<o_off>Desaktibatuta</o_off>
+		<o_dark>Iluna</o_dark>
+		<o_light>Argia</o_light>
 		<o_black>Beltza</o_black>
-		<o_lightgray>Gris argia</o_lightgray>
 		<o_vividred>Gorri bizia</o_vividred>
-		<o_deepblue>Urdin sakona</o_deepblue>
 		<o_aquagreen>Ur-berdea</o_aquagreen>
-		<o_gamecube>GameCube more iluna</o_gamecube>
 		<o_orange>Laranja</o_orange>
-		<o_pink>Arrosa</o_pink>
 		<o_yellow>Horia</o_yellow>
 		<o_green>Berdea</o_green>
 		<o_lightblue>Urdin argia</o_lightblue>
@@ -314,14 +302,12 @@
 		<o_default>(par défaut)</o_default>
 		<o_on>Activé</o_on>
 		<o_off>Désactivé</o_off>
+		<o_dark>Sombre</o_dark>
+		<o_light>Clair</o_light>
 		<o_black>Noir</o_black>
-		<o_lightgray>Gris clair</o_lightgray>
 		<o_vividred>Rouge vif</o_vividred>
-		<o_deepblue>Bleu profond</o_deepblue>
 		<o_aquagreen>Vert d'eau</o_aquagreen>
-		<o_gamecube>Violet GameCube</o_gamecube>
 		<o_orange>Orange</o_orange>
-		<o_pink>Rose</o_pink>
 		<o_yellow>Jaune</o_yellow>
 		<o_green>Vert</o_green>
 		<o_lightblue>Bleu clair</o_lightblue>
@@ -363,14 +349,12 @@
 		<o_default>(predefinito)</o_default>
 		<o_on>Attivato</o_on>
 		<o_off>Disattivato</o_off>
+		<o_dark>Scuro</o_dark>
+		<o_light>Chiaro</o_light>
 		<o_black>Nero</o_black>
-		<o_lightgray>Grigio chiaro</o_lightgray>
 		<o_vividred>Rosso vivo</o_vividred>
-		<o_deepblue>Blu profondo</o_deepblue>
 		<o_aquagreen>Verde acqua</o_aquagreen>
-		<o_gamecube>Viola GameCube</o_gamecube>
 		<o_orange>Arancione</o_orange>
-		<o_pink>Rosa</o_pink>
 		<o_yellow>Giallo</o_yellow>
 		<o_green>Verde</o_green>
 		<o_lightblue>Azzurro</o_lightblue>
@@ -412,14 +396,12 @@
 		<o_default>(Standard)</o_default>
 		<o_on>Ein</o_on>
 		<o_off>Aus</o_off>
+		<o_dark>Dunkel</o_dark>
+		<o_light>Hell</o_light>
 		<o_black>Schwarz</o_black>
-		<o_lightgray>Hellgrau</o_lightgray>
 		<o_vividred>Leuchtendes Rot</o_vividred>
-		<o_deepblue>Tiefblau</o_deepblue>
 		<o_aquagreen>Aquagrün</o_aquagreen>
-		<o_gamecube>GameCube-Lila</o_gamecube>
 		<o_orange>Orange</o_orange>
-		<o_pink>Rosa</o_pink>
 		<o_yellow>Gelb</o_yellow>
 		<o_green>Grün</o_green>
 		<o_lightblue>Hellblau</o_lightblue>
@@ -461,14 +443,12 @@
 		<o_default>(за замовчуванням)</o_default>
 		<o_on>Увімкнено</o_on>
 		<o_off>Вимкнено</o_off>
+		<o_dark>Темний</o_dark>
+		<o_light>Світлий</o_light>
 		<o_black>Чорний</o_black>
-		<o_lightgray>Світло-сірий</o_lightgray>
 		<o_vividred>Яскраво-червоний</o_vividred>
-		<o_deepblue>Глибокий синій</o_deepblue>
 		<o_aquagreen>Аквазелений</o_aquagreen>
-		<o_gamecube>Пурпуровий GameCube</o_gamecube>
 		<o_orange>Помаранчевий</o_orange>
-		<o_pink>Рожевий</o_pink>
 		<o_yellow>Жовтий</o_yellow>
 		<o_green>Зелений</o_green>
 		<o_lightblue>Блакитний</o_lightblue>
@@ -510,14 +490,12 @@
 		<o_default>(по умолчанию)</o_default>
 		<o_on>Включено</o_on>
 		<o_off>Выключено</o_off>
+		<o_dark>Тёмный</o_dark>
+		<o_light>Светлый</o_light>
 		<o_black>Чёрный</o_black>
-		<o_lightgray>Светло-серый</o_lightgray>
 		<o_vividred>Ярко-красный</o_vividred>
-		<o_deepblue>Глубокий синий</o_deepblue>
 		<o_aquagreen>Цвет морской волны</o_aquagreen>
-		<o_gamecube>Пурпурный GameCube</o_gamecube>
 		<o_orange>Оранжевый</o_orange>
-		<o_pink>Розовый</o_pink>
 		<o_yellow>Жёлтый</o_yellow>
 		<o_green>Зелёный</o_green>
 		<o_lightblue>Голубой</o_lightblue>
@@ -559,14 +537,12 @@
 		<o_default>(domyślnie)</o_default>
 		<o_on>Włączone</o_on>
 		<o_off>Wyłączone</o_off>
+		<o_dark>Ciemny</o_dark>
+		<o_light>Jasny</o_light>
 		<o_black>Czarny</o_black>
-		<o_lightgray>Jasnoszary</o_lightgray>
 		<o_vividred>Żywa czerwień</o_vividred>
-		<o_deepblue>Głęboki niebieski</o_deepblue>
 		<o_aquagreen>Zieleń akwamaryny</o_aquagreen>
-		<o_gamecube>Fiolet GameCube</o_gamecube>
 		<o_orange>Pomarańczowy</o_orange>
-		<o_pink>Różowy</o_pink>
 		<o_yellow>Żółty</o_yellow>
 		<o_green>Zielony</o_green>
 		<o_lightblue>Jasnoniebieski</o_lightblue>
@@ -608,14 +584,12 @@
 		<o_default>(προεπιλογή)</o_default>
 		<o_on>Ενεργό</o_on>
 		<o_off>Ανενεργό</o_off>
+		<o_dark>Σκούρο</o_dark>
+		<o_light>Ανοιχτό</o_light>
 		<o_black>Μαύρο</o_black>
-		<o_lightgray>Ανοιχτό γκρι</o_lightgray>
 		<o_vividred>Έντονο κόκκινο</o_vividred>
-		<o_deepblue>Βαθύ μπλε</o_deepblue>
 		<o_aquagreen>Γαλαζοπράσινο</o_aquagreen>
-		<o_gamecube>Μωβ GameCube</o_gamecube>
 		<o_orange>Πορτοκαλί</o_orange>
-		<o_pink>Ροζ</o_pink>
 		<o_yellow>Κίτρινο</o_yellow>
 		<o_green>Πράσινο</o_green>
 		<o_lightblue>Γαλάζιο</o_lightblue>

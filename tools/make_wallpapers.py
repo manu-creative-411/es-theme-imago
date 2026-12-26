@@ -17,13 +17,6 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 WALL = os.path.join(ROOT, "assets", "wallpapers")
 SETS = {  # set -> (bg, white blend for the squares, black blend for the fade, dim of the base)
     "light-gray": ("D4D4DA", 0.65, 0.10, 0.0),
-    "vivid-red": ("CF1A2F", 0.30, 0.45, 0.35),
-    "deep-blue": ("1859C5", 0.30, 0.45, 0.35),
-    "gamecube-purple": ("6E52CE", 0.30, 0.45, 0.42),
-    "aqua-green": ("20B9A4", 0.30, 0.45, 0.0),
-    "orange": ("EB7A13", 0.18, 0.03, 0.0),
-    "pink": ("DD5D95", 0.30, 0.40, 0.14),
-    "yellow": ("E1B926", 0.35, 0.12, 0.08),
 }
 BASE = re.compile(r'fill:#[0-9a-fA-F]{6}(;fill-opacity:1;stroke-width:20;paint-order:stroke fill markers" width="1920")')
 SQUARE = re.compile(r"fill:#[0-9a-fA-F]{6}(;fill-opacity:1;stroke:none;stroke-width:7\.28019)")

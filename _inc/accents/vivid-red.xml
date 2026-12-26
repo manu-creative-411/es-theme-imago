@@ -8,7 +8,7 @@
 		<neon>F23030</neon>
 		<neon2>B01C24</neon2>
 		<neonSet>accent-vivid-red</neonSet>
-		<menuAccent if="${subset.colorset} == 'Black'">F56565</menuAccent>
-		<menuAccent if="${subset.colorset} == 'Light gray'">E10E0E</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'dark'">F56565</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">D20D0D</menuAccent>
 	</variables>
 </theme>

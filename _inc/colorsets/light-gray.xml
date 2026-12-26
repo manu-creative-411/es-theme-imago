@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <theme>
 	<formatVersion>7</formatVersion>
-	<!-- Colour set: Light gray. All colours are RRGGBB; alpha is appended where used. -->
+	<!-- Colour set: Light gray (shown as "Light"). Off-white cards and menus, never pure white. All colours are RRGGBB; alpha is appended where used. -->
 	<variables>
 		<bg>D4D4DA</bg>             <!-- flat page background (single colour) -->
-		<tile>FFFFFF</tile>         <!-- unselected tile / folder backdrop -->
+		<tile>F1F1F2</tile>         <!-- unselected tile / folder backdrop -->
 		<accent>1B3A8C</accent>     <!-- selected item in the menus: its bar, also the focused buttons and tabs -->
 		<accentText>FFFFFF</accentText> <!-- text on the accent colour -->
 		<text>22222B</text>         <!-- primary text -->
-		<subText>6B6B78</subText>   <!-- secondary text -->
-		<box>FFFFFF</box>           <!-- rounded info box -->
+		<subText>62626F</subText>   <!-- secondary text -->
+		<box>F1F1F2</box>           <!-- rounded info box -->
 			<boxFile>box-light-gray</boxFile> <!-- assets/ui/box-<set>-h??.svg, default info box -->
 		<dimText>9A9AA6</dimText>   <!-- tertiary text (year column) -->
 		<wallpaper>${themePath}/assets/wallpapers/light-gray.svg</wallpaper> <!-- assets/wallpapers/: full-screen background (none.png = no background) -->
@@ -17,7 +17,7 @@
 		<wallpaperB2>${themePath}/assets/wallpapers/light-gray-b2.svg</wallpaperB2> <!-- crop below the banner, 2 rows -->
 		<neon>2EE6C0</neon>         <!-- colour of the neon selector (outline + glow) -->
 		<neon2>12C4FF</neon2>        <!-- second colour of the selection frame gradient (baked by tools/make_neon.py) -->
-		<menuBg>F8F8F8</menuBg> <!-- menu background: the list views' card colour (average of panelTop and panelBot) -->
+		<menuBg>ECECEE</menuBg> <!-- menu background: the list views' card colour (average of panelTop and panelBot) -->
 		<menuAccent>1B3A8C</menuAccent> <!-- menu: group titles only; a shade of the set colour, contrast >= 3.3 against menuBg -->
 		<neonSet>light-gray</neonSet> <!-- suffix of assets/ui/neon-<set>.png and neon-row-<set>.png (see tools/make_neon.py) -->
 		<logoColorScheme>light</logoColorScheme> <!-- dark|light: picks <system>/<scheme>[-<region>].svg in _inc/system_logos and assets/icons/menu-textinput-<scheme>*.png -->
@@ -25,11 +25,11 @@
 		<lsStep>3</lsStep> <!-- its ring step in px, then alpha (hex) of the centre and the 4 rings -->
 		<lsA0>1C</lsA0> <lsA1>14</lsA1> <lsA2>0C</lsA2> <lsA3>07</lsA3> <lsA4>04</lsA4>
 		<!-- Texture (iconic-style): shadow + vertical gradient body + hairline edge, selected row, separators, scrollbar. Derived from tile / accent / text. -->
-		<panelTop>FFFFFF</panelTop>             <!-- card body, top of the vertical gradient -->
-		<panelBot>F0F0F0</panelBot>             <!-- card body, bottom -->
+		<panelTop>F1F1F2</panelTop>             <!-- card body, top of the vertical gradient -->
+		<panelBot>E6E6E9</panelBot>             <!-- card body, bottom -->
 		<panelEdge>00000020</panelEdge>          <!-- 1 px hairline around cards -->
 		<shadowColor>2A2A3CB0</shadowColor>    <!-- tint of assets/ui/shadow.png (the PNG is black) -->
-		<rowSel>DFDFE1</rowSel>                 <!-- selected list row (flat), text on it = text -->
+		<rowSel>D3D3D8</rowSel>                 <!-- selected list row (flat), text on it = text -->
 		<rowSelEdge>00000030</rowSelEdge>
 		<rowSep>22222B1E</rowSep>                 <!-- hairline between list rows -->
 		<thumb>22222BC0</thumb>                 <!-- scrollbar thumb -->

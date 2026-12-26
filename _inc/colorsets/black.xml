@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <theme>
 	<formatVersion>7</formatVersion>
-	<!-- Colour set: Black. All colours are RRGGBB; alpha is appended where used. -->
+	<!-- Colour set: Black (shown as "Dark"). All colours are RRGGBB; alpha is appended where used. -->
 	<variables>
 		<bg>0B0B0F</bg>             <!-- flat page background (single colour) -->
 		<tile>262631</tile>         <!-- unselected tile / folder backdrop -->

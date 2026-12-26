@@ -8,7 +8,7 @@
 		<neon>1B4FB8</neon>
 		<neon2>12378A</neon2>
 		<neonSet>accent-royal-blue</neonSet>
-		<menuAccent if="${subset.colorset} == 'Black'">6994E9</menuAccent>
-		<menuAccent if="${subset.colorset} == 'Light gray'">1B4FB8</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'dark'">6994E9</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">1B4FB8</menuAccent>
 	</variables>
 </theme>

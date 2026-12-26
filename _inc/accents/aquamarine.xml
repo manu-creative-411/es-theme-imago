@@ -8,7 +8,7 @@
 		<neon>10C4A4</neon>
 		<neon2>08806C</neon2>
 		<neonSet>accent-aquamarine</neonSet>
-		<menuAccent if="${subset.colorset} == 'Black'">10C4A4</menuAccent>
-		<menuAccent if="${subset.colorset} == 'Light gray'">0A7D69</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'dark'">10C4A4</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">0A7965</menuAccent>
 	</variables>
 </theme>

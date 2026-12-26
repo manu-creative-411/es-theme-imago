@@ -3,30 +3,25 @@
 	<formatVersion>7</formatVersion>
 	<!-- Order matters: variables (colour set, branding) must be loaded before the layouts that use them. -->
 	<include>./_inc/i18n/labels.xml</include> <!-- translated option labels: must come before the subsets that use them -->
-	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Black" displayName="${o_black}">./_inc/colorsets/black.xml</include>
-	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Light gray" displayName="${o_lightgray}">./_inc/colorsets/light-gray.xml</include>
-	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Vivid red" displayName="${o_vividred}">./_inc/colorsets/vivid-red.xml</include>
-	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Deep blue" displayName="${o_deepblue}">./_inc/colorsets/deep-blue.xml</include>
-	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Aqua green" displayName="${o_aquagreen}">./_inc/colorsets/aqua-green.xml</include>
-	<include subset="colorset" subSetDisplayName="${t_colorset}" name="GameCube purple" displayName="${o_gamecube}">./_inc/colorsets/gamecube-purple.xml</include>
-	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Orange" displayName="${o_orange}">./_inc/colorsets/orange.xml</include>
-	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Pink" displayName="${o_pink}">./_inc/colorsets/pink.xml</include>
-	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Yellow" displayName="${o_yellow}">./_inc/colorsets/yellow.xml</include>
-	<!-- Accent colour: only for the neutral sets. ES hides the option elsewhere. `if` and not `ifSubset`: the latter is always true until a colour set is chosen. Files by tools/make_accents.py; dark gray cannot be seen on Black, nor white on Light gray. -->
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="default" displayName="${t_colorset} ${o_default}">./_inc/accents/default.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="vivid-red" displayName="${o_vividred}">./_inc/accents/vivid-red.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="vivid-orange" displayName="${o_orange}">./_inc/accents/vivid-orange.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="sun-yellow" displayName="${o_yellow}">./_inc/accents/sun-yellow.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="spring-green" displayName="${o_green}">./_inc/accents/spring-green.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="aquamarine" displayName="${o_aquagreen}">./_inc/accents/aquamarine.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="azure-blue" displayName="${o_lightblue}">./_inc/accents/azure-blue.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="royal-blue" displayName="${o_darkblue}">./_inc/accents/royal-blue.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="electric-violet" displayName="${o_violet}">./_inc/accents/electric-violet.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="neon-magenta" displayName="${o_magenta}">./_inc/accents/neon-magenta.xml</include>
-	<include if="${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="slate-gray" displayName="${o_darkgray}">./_inc/accents/slate-gray.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="dusk-blue" displayName="${o_steelblue}">./_inc/accents/dusk-blue.xml</include>
-	<include if="${subset.colorset} == 'Black' || ${subset.colorset} == 'Light gray'" subset="accent" subSetDisplayName="${t_accent}" name="silver" displayName="${o_silver}">./_inc/accents/silver.xml</include>
-	<include if="${subset.colorset} == 'Black'" subset="accent" subSetDisplayName="${t_accent}" name="white" displayName="${o_white}">./_inc/accents/white.xml</include>
+	<include>./_inc/colorsets/black.xml</include> <!-- base: a saved colour set that no longer exists would otherwise leave the theme without colours -->
+	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Black" displayName="${o_dark}">./_inc/colorsets/black.xml</include>
+	<include subset="colorset" subSetDisplayName="${t_colorset}" name="Light gray" displayName="${o_light}">./_inc/colorsets/light-gray.xml</include>
+	<!-- Accent colour: files by tools/make_accents.py. The neutral one is white on the dark set and black on the light one, under the same name so it follows the set. -->
+	<include subset="accent" subSetDisplayName="${t_accent}" name="default" displayName="${t_colorset} ${o_default}">./_inc/accents/default.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="vivid-red" displayName="${o_vividred}">./_inc/accents/vivid-red.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="vivid-orange" displayName="${o_orange}">./_inc/accents/vivid-orange.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="sun-yellow" displayName="${o_yellow}">./_inc/accents/sun-yellow.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="spring-green" displayName="${o_green}">./_inc/accents/spring-green.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="aquamarine" displayName="${o_aquagreen}">./_inc/accents/aquamarine.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="azure-blue" displayName="${o_lightblue}">./_inc/accents/azure-blue.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="royal-blue" displayName="${o_darkblue}">./_inc/accents/royal-blue.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="electric-violet" displayName="${o_violet}">./_inc/accents/electric-violet.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="neon-magenta" displayName="${o_magenta}">./_inc/accents/neon-magenta.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="slate-gray" displayName="${o_darkgray}">./_inc/accents/slate-gray.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="dusk-blue" displayName="${o_steelblue}">./_inc/accents/dusk-blue.xml</include>
+	<include subset="accent" subSetDisplayName="${t_accent}" name="silver" displayName="${o_silver}">./_inc/accents/silver.xml</include>
+	<include if="${logoColorScheme} == 'dark'" subset="accent" subSetDisplayName="${t_accent}" name="white" displayName="${o_white}">./_inc/accents/white.xml</include>
+	<include if="${logoColorScheme} == 'light'" subset="accent" subSetDisplayName="${t_accent}" name="white" displayName="${o_black}">./_inc/accents/black.xml</include>
 	<include subset="wallpaper" subSetDisplayName="${t_wallpaper}" name="on" displayName="${o_on} ${o_default}">./_inc/options/wallpaper-on.xml</include>
 	<include subset="wallpaper" subSetDisplayName="${t_wallpaper}" name="off" displayName="${o_off}">./_inc/options/wallpaper-off.xml</include>
 	<include subset="branding" subSetDisplayName="${t_branding}" name="Retrobox" displayName="Retrobox">./_inc/branding/retrobox.xml</include>

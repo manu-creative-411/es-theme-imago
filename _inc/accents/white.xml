@@ -8,6 +8,7 @@
 		<neon>FFFFFF</neon>
 		<neon2>D3DAE2</neon2>
 		<neonSet>accent-white</neonSet>
-		<menuAccent if="${subset.colorset} == 'Black'">FFFFFF</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'dark'">FFFFFF</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">FFFFFF</menuAccent>
 	</variables>
 </theme>
