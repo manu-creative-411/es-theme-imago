@@ -571,7 +571,7 @@
 					<size>0.92 ${listSepH}</size>
 					<color>${rowSep}</color>
 					<storyboard event="activate">
-						<animation property="color" to="${rowSep}00" duration="0"/>
+						<animation property="color" to="00000000" duration="0"/>
 					</storyboard>
 					<storyboard event="deactivate">
 						<animation property="color" to="${rowSep}" duration="0"/>
