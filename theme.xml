@@ -24,6 +24,8 @@
 	<include if="${logoColorScheme} == 'light'" subset="accent" subSetDisplayName="${t_accent}" name="white" displayName="${o_black}">./_inc/accents/black.xml</include>
 	<include subset="wallpaper" subSetDisplayName="${t_wallpaper}" name="on" displayName="${o_on} ${o_default}">./_inc/options/wallpaper-on.xml</include>
 	<include subset="wallpaper" subSetDisplayName="${t_wallpaper}" name="off" displayName="${o_off}">./_inc/options/wallpaper-off.xml</include>
+	<include subset="status" subSetDisplayName="${t_status}" name="on" displayName="${o_on} ${o_default}">./_inc/options/status-on.xml</include>
+	<include subset="status" subSetDisplayName="${t_status}" name="off" displayName="${o_off}">./_inc/options/status-off.xml</include>
 	<include subset="branding" subSetDisplayName="${t_branding}" name="Retrobox" displayName="Retrobox">./_inc/branding/retrobox.xml</include>
 	<include subset="branding" subSetDisplayName="${t_branding}" name="RetroBat" displayName="RetroBat">./_inc/branding/retrobat.xml</include>
 	<include subset="branding" subSetDisplayName="${t_branding}" name="Batocera" displayName="Batocera">./_inc/branding/batocera.xml</include>

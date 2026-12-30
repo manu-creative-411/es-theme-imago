@@ -31,7 +31,7 @@ assets/branding/                 retrobat.svg, batocera.svg, retrobox.svg (PLACE
 ```
 
 ## Options (UI Settings > Theme Configuration)
-Color set / **Accent colour** / **System icon set** / Branding / Region (console logo region) / **Banner** (off [default], on) / **Banner height** (30-50 %, default 40) /
+Color set / **Accent colour** / **Clock and indicators** (on [default], off) / **System icon set** / Branding / Region (console logo region) / **Banner** (off [default], on) / **Banner height** (30-50 %, default 40) /
 **System view** (icons 1-4 rows [default 3], carousel) / **Game icons** (1-4 rows [default 3]) / List rows (auto, 7-17). Default game view:
 `detailed`; `basic` and the custom **Icons** view are in the same menu (Game list view style).
 
@@ -61,6 +61,7 @@ Color set / **Accent colour** / **System icon set** / Branding / Region (console
 `chrome.xml`: the native clock / battery+wifi indicators belong to the `screen` view (hidden there, as iconic does); a stackpanel with `clock`, `batteryText`, `batteryIcon` and `networkIcon` inside a rounded card, top right. The built-in clock is moved off screen
 and the built-in battery indicator hidden (same approach as es-theme-iconic). The icons of the battery and of the network are retrostation's own: they tell a cable from the Wi-Fi and its signal, and the battery takes its colour from the charge.
 The clock is fixed to the left end and the icons to the right end, with the same padding (`capPad`). The width follows what is shown (12-hour clock, battery, percentage): the `capHas*` variables in `geometry.xml` read it from the frontend while it runs.
+Option **Clock and indicators: off** (`statusOn` = 0, `_inc/options/status-off.xml`): the whole block goes, the brand logo on its left included, and its band is given to the rest: the lists start at the top (`statusBand` in `list.xml`; two rows more in automatic mode), and in the icon views without banner the info row and the grid move up (`nameY`, `rowY` in `geometry.xml`).
 
 ## Artwork lookup
 - icon: _inc/system_icons/<system.theme>.svg

@@ -4,20 +4,22 @@
 	<!-- Game list (Imago Basic / Imago Detailed). Must be included after fontscale.xml and the "List rows" option.
 	     The panels and the selector are drawn with <rectangle> (no baked images), so any row count works. -->
 	<variables>
+		<!-- Height of the band of the status capsule, which the lists take when it is off -->
+		<statusBand>0.10 * (1 - ${statusOn})</statusBand>
 		<!-- Detailed: list panel on the right, game info on the left -->
 		<listPanelX>0.555</listPanelX>
-		<listPanelY>0.13</listPanelY>
+		<listPanelY>0.13 - ${statusBand}</listPanelY>
 		<listPanelW>0.42</listPanelW>
-		<listPanelH>0.80</listPanelH>
+		<listPanelH>0.80 + ${statusBand}</listPanelH>
 		<listX>0.565</listX>
-		<listY>0.145</listY>
+		<listY>0.145 - ${statusBand}</listY>
 		<listW>0.40</listW>
-		<listH>0.77</listH>
+		<listH>0.77 + ${statusBand}</listH>
 		<!-- Basic: same panel, centred and shorter (developer / year below it) -->
 		<basicPanelX>0.29</basicPanelX>
-		<basicPanelH>0.73</basicPanelH>
+		<basicPanelH>0.73 + ${statusBand}</basicPanelH>
 		<basicListX>0.30</basicListX>
-		<basicListH>0.70</basicListH>
+		<basicListH>0.70 + ${statusBand}</basicListH>
 		<!-- Row geometry. Derived from the shortest list (Basic) so the text fits both views.
 		     The font size compensates the ES font scale: the text always takes the same part of its row. -->
 		<listRowH>${basicListH} / ${listRows}</listRowH>

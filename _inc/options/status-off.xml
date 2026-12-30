@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme>
+	<formatVersion>7</formatVersion>
+	<!-- Status capsule OFF: not drawn, and its band is given to the lists and the grids (list.xml, geometry.xml, listrows-auto.xml). -->
+	<variables>
+		<statusOn>0</statusOn>
+	</variables>
+</theme>

@@ -26,7 +26,7 @@
 	</view>
 	<!-- Top-right capsule as in Cocoon, with the icons of the frontend; brand logo on its left. The clock is fixed to its left end and the
 	     icons to its right end, with the same padding; it widens to the left with what is shown (see geometry.xml). -->
-	<view name="system, basic, detailed, grid">
+	<view name="system, basic, detailed, grid" if="${statusOn} == 1">
 		<image name="e_brand" extra="true">
 			<path>${brandLogo}</path>
 			<pos>${brandX0} ${capY}</pos>

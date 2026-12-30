@@ -2,7 +2,8 @@
 <theme>
 	<formatVersion>7</formatVersion>
 	<!-- List rows: Automatic. 13 rows at font scale 1; a bigger font scale gives fewer rows (13 / scale, nearest odd number).
-	     Only odd numbers: the text list keeps the selected row centred, an even count cuts the first and last rows in half. -->
+	     Only odd numbers: the text list keeps the selected row centred, an even count cuts the first and last rows in half.
+	     Without the status capsule the lists are taller: two rows more, with the text about as big. -->
 	<variables>
 		<listRows>19</listRows>
 		<listRows if="${esFontScale} &gt;= 0.7222">17</listRows>
@@ -11,5 +12,6 @@
 		<listRows if="${esFontScale} &gt;= 1.0833">11</listRows>
 		<listRows if="${esFontScale} &gt;= 1.3">9</listRows>
 		<listRows if="${esFontScale} &gt;= 1.625">7</listRows>
+		<listRows if="${statusOn} == 0">0 + ${listRows} + 2</listRows>
 	</variables>
 </theme>

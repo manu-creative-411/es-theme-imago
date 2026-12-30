@@ -9,6 +9,7 @@
 		<t_colorset>Color set</t_colorset>
 		<t_accent>Accent colour</t_accent>
 		<t_wallpaper>Wallpaper</t_wallpaper>
+		<t_status>Clock and indicators</t_status>
 		<t_branding>Branding</t_branding>
 		<t_logoregion>Region</t_logoregion>
 		<t_banner>Banner</t_banner>
@@ -56,6 +57,7 @@
 		<t_colorset>Conjunto de colores</t_colorset>
 		<t_accent>Color de acento</t_accent>
 		<t_wallpaper>Fondo de pantalla</t_wallpaper>
+		<t_status>Reloj e indicadores</t_status>
 		<t_branding>Marca</t_branding>
 		<t_logoregion>Región</t_logoregion>
 		<t_banner>Banner</t_banner>
@@ -103,6 +105,7 @@
 		<t_colorset>Conjunto de cores</t_colorset>
 		<t_accent>Cor de destaque</t_accent>
 		<t_wallpaper>Papel de parede</t_wallpaper>
+		<t_status>Relógio e indicadores</t_status>
 		<t_branding>Marca</t_branding>
 		<t_logoregion>Região</t_logoregion>
 		<t_banner>Banner</t_banner>
@@ -150,6 +153,7 @@
 		<t_colorset>Conxunto de cores</t_colorset>
 		<t_accent>Cor de acento</t_accent>
 		<t_wallpaper>Fondo de pantalla</t_wallpaper>
+		<t_status>Reloxo e indicadores</t_status>
 		<t_branding>Marca</t_branding>
 		<t_logoregion>Rexión</t_logoregion>
 		<t_banner>Banner</t_banner>
@@ -197,6 +201,7 @@
 		<t_colorset>Joc de colors</t_colorset>
 		<t_accent>Color d'accent</t_accent>
 		<t_wallpaper>Fons de pantalla</t_wallpaper>
+		<t_status>Rellotge i indicadors</t_status>
 		<t_branding>Marca</t_branding>
 		<t_logoregion>Regió</t_logoregion>
 		<t_banner>Bàner</t_banner>
@@ -244,6 +249,7 @@
 		<t_colorset>Kolore-multzoa</t_colorset>
 		<t_accent>Azentu-kolorea</t_accent>
 		<t_wallpaper>Horma-papera</t_wallpaper>
+		<t_status>Erlojua eta adierazleak</t_status>
 		<t_branding>Marka</t_branding>
 		<t_logoregion>Eskualdea</t_logoregion>
 		<t_banner>Bannerra</t_banner>
@@ -291,6 +297,7 @@
 		<t_colorset>Jeu de couleurs</t_colorset>
 		<t_accent>Couleur d'accent</t_accent>
 		<t_wallpaper>Fond d'écran</t_wallpaper>
+		<t_status>Horloge et indicateurs</t_status>
 		<t_branding>Marque</t_branding>
 		<t_logoregion>Région</t_logoregion>
 		<t_banner>Bannière</t_banner>
@@ -338,6 +345,7 @@
 		<t_colorset>Set di colori</t_colorset>
 		<t_accent>Colore d'accento</t_accent>
 		<t_wallpaper>Sfondo</t_wallpaper>
+		<t_status>Orologio e indicatori</t_status>
 		<t_branding>Marchio</t_branding>
 		<t_logoregion>Regione</t_logoregion>
 		<t_banner>Banner</t_banner>
@@ -385,6 +393,7 @@
 		<t_colorset>Farbschema</t_colorset>
 		<t_accent>Akzentfarbe</t_accent>
 		<t_wallpaper>Hintergrundbild</t_wallpaper>
+		<t_status>Uhr und Anzeigen</t_status>
 		<t_branding>Marke</t_branding>
 		<t_logoregion>Region</t_logoregion>
 		<t_banner>Banner</t_banner>
@@ -432,6 +441,7 @@
 		<t_colorset>Набір кольорів</t_colorset>
 		<t_accent>Колір акценту</t_accent>
 		<t_wallpaper>Шпалери</t_wallpaper>
+		<t_status>Годинник та індикатори</t_status>
 		<t_branding>Брендинг</t_branding>
 		<t_logoregion>Регіон</t_logoregion>
 		<t_banner>Банер</t_banner>
@@ -479,6 +489,7 @@
 		<t_colorset>Цветовая схема</t_colorset>
 		<t_accent>Акцентный цвет</t_accent>
 		<t_wallpaper>Обои</t_wallpaper>
+		<t_status>Часы и индикаторы</t_status>
 		<t_branding>Брендинг</t_branding>
 		<t_logoregion>Регион</t_logoregion>
 		<t_banner>Баннер</t_banner>
@@ -526,6 +537,7 @@
 		<t_colorset>Zestaw kolorów</t_colorset>
 		<t_accent>Kolor akcentu</t_accent>
 		<t_wallpaper>Tapeta</t_wallpaper>
+		<t_status>Zegar i wskaźniki</t_status>
 		<t_branding>Marka</t_branding>
 		<t_logoregion>Region</t_logoregion>
 		<t_banner>Baner</t_banner>
@@ -573,6 +585,7 @@
 		<t_colorset>Σύνολο χρωμάτων</t_colorset>
 		<t_accent>Χρώμα έμφασης</t_accent>
 		<t_wallpaper>Ταπετσαρία</t_wallpaper>
+		<t_status>Ρολόι και ενδείξεις</t_status>
 		<t_branding>Ταυτότητα</t_branding>
 		<t_logoregion>Περιοχή</t_logoregion>
 		<t_banner>Μπάνερ</t_banner>

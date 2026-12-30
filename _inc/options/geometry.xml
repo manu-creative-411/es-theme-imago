@@ -48,8 +48,9 @@
 		<ctY>${bOn} * (${bannerH} - ${ctH}) / 2 + (1 - ${bOn}) * ${ctTopY}</ctY>
 		<plateX>(1 - ${plateW}) / 2</plateX>
 		<!-- Info row above the grid (maker + year left, game count right): under the banner, or under the cartel without it -->
+		<nameY>0.026 + 0.008 * ${statusOn}</nameY> <!-- console name without banner -->
 		<rowH>0.034</rowH>
-		<rowY>0 + ${bOn} * (${bannerH} + 0.014) + (1 - ${bOn}) * 0.120</rowY>
+		<rowY>0 + ${bOn} * (${bannerH} + 0.014) + (1 - ${bOn}) * (0.094 + 0.026 * ${statusOn})</rowY> <!-- without banner: closer to the name when the capsule is off -->
 		<!-- Logo drop shadow (blur steps in px as screen fractions) -->
 		<lsDx>4 / ${screen.width}</lsDx>
 		<lsDy>4 / ${screen.height}</lsDy>
