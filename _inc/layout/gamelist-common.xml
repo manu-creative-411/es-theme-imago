@@ -560,8 +560,6 @@
 			<primaryColor>${subText}</primaryColor>
 			<secondaryColor>${dimText}</secondaryColor>
 			<scrollbarColor>${thumb}</scrollbarColor>
-			<scrollbarSize>0.0045</scrollbarSize>
-			<scrollbarCorner>0.5</scrollbarCorner>
 			<scrollbarAlignment>outer right</scrollbarAlignment>
 			<zIndex>40</zIndex>
 			<itemTemplate>

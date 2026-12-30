@@ -49,6 +49,7 @@
 	<view name="menu">
 		<menuBackground name="menubg">
 			<color>${menuBg}F2</color>
+			<scrollbarColor>${thumb}</scrollbarColor>
 		</menuBackground>
 		<menuText name="menutext">
 			<fontPath>${fontMenuItem}</fontPath>
