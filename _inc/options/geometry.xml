@@ -17,7 +17,7 @@
 		<shMx>24 / ${screen.width}</shMx>
 		<shMy>24 / ${screen.height}</shMy>
 		<!-- Top-right capsule (network, battery, clock) and the cartel (name card), same height band -->
-		<capChar>0.6 * ${statusFontSize} / ${scrRatio}</capChar> <!-- width of a character of DM Mono -->
+		<capEm>${statusFontSize} / ${scrRatio}</capEm> <!-- size of its text, as a fraction of the screen width -->
 		<capH>0.074</capH>
 		<capY>0.026</capY>
 		<ctTopX>0.025</ctTopX>
@@ -100,10 +100,10 @@
 		<capStackX>0 + ${capRight} - ${capPad} - ${capStackW}</capStackX>
 		<!-- The capsule is as wide as what it shows: this is its width with the network icon alone, and what each of the others adds -->
 		<capW0>2 * ${capPad} + 0.033 / ${scrRatio}</capW0>
-		<capClockW>5 * ${capChar} + 2 * ${capSep}</capClockW>
-		<cap12W>3 * ${capChar}</cap12W>
+		<capClockW>2.8 * ${capEm} + 2 * ${capSep}</capClockW> <!-- the digits of Poppins are not all as wide: this is the widest time, so the capsule never changes with the minutes -->
+		<cap12W>1.75 * ${capEm}</cap12W>
 		<capBatW>0.044 / ${scrRatio} + ${capSep}</capBatW>
-		<capPctW>3 * ${capChar} + ${capSep}</capPctW> <!-- two digits; 100 % takes a little of the gap after the clock -->
+		<capPctW>2.05 * ${capEm} + ${capSep}</capPctW> <!-- two digits; 100 % takes a little of the gap after the clock -->
 		<capX0>0 + ${capRight} - ${capW0}</capX0>
 		<capShX0>0 + ${capX0} - ${shMx}</capShX0>
 		<capShW0>0 + ${capW0} + 2 * ${shMx}</capShW0>

@@ -46,14 +46,12 @@ All rights remain with them; the files are included only so the icons can be sel
 
 ## 4. Fonts - `assets/fonts/`
 **Poppins** (Light, Regular, Medium, SemiBold, Bold), Copyright 2014-2017 Indian Type Foundry, SIL Open Font License 1.1 (https://openfontlicense.org). Notice and licence URL are embedded in the font files and repeated in `assets/fonts/FONT-LICENSE.txt`. Unmodified.
-**DM Mono** (Regular, Medium), Copyright 2020 The DM Mono Project Authors (https://github.com/googlefonts/dm-mono), SIL Open Font License 1.1; used for the clock and battery percentage (fixed-width digits). Unmodified.
 
 ## 5. Obligations of the third-party parts and how this package meets them
 | Part | Licence | Obligations | Done here |
 |---|---|---|---|
 | Carbon console art (`system_bg`, `system_logos`) | CC BY-NC-SA 4.0 | same as above | credited in section 3; **if any Carbon file was altered (resized, recoloured, converted, renamed), write it here: ______** |
 | Iconic menu icons / text-input images | treated as CC BY-NC-SA (authorship undocumented) | credit + non-commercial | credited in section 2 |
-| DM Mono | SIL OFL 1.1 | same as Poppins (name "DM Mono" is not reserved, files unmodified) | `assets/fonts/FONT-LICENSE.txt` |
 | Generated system icons (`_inc/system_icons`, marker `data-glyph`) | derived from the Carbon logos (CC BY-NC-SA 4.0) + Poppins outlines (OFL) | same as the Carbon row: the logo marks are adaptations (recoloured white, scaled) and stay CC BY-NC-SA 4.0; own pictograms are the theme author's | `tools/make_glyph_icons.py` |
 | Remix Icon glyphs (`tools/icons/glyphs/` (Remix Icon files), used for favourites, all games, 2/4 players, arcade, webapps, ports, screenshots...) | Apache License 2.0, (c) Remix Design | keep the licence notice when redistributing | `tools/make_glyph_icons.py` |
 | Game controller glyph (`tools/icons/glyphs/auto-allgames.svg`, used for `auto-allgames`) | drawn by the assistant in the style of Remix Icon for this theme; CC BY-NC-SA like the theme | none | `tools/make_glyph_icons.py` |
