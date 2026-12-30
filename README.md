@@ -142,7 +142,7 @@ Poppins, in the five weights the theme uses. Elements never hard-code a file: th
 | `fontTitle` | Bold | console and game titles: info strip, name over the banner box, carousel title |
 | `fontInfo` | Regular | maker, developer, year, game count |
 
-The clock (`fontClock`, Medium) and the battery percentage (`fontStatus`, Regular) of the top-right capsule have roles of their own. If you change their font, check the widths in em of `capClockW`, `cap12W` and `capPctW` (`geometry.xml`). Capsule order, left to right: clock, network, battery icon, battery %.
+The clock (`fontClock`) and the battery percentage (`fontStatus`), both Bold, in the top-right capsule have roles of their own. If you change their font, check the widths in em of `capClockW`, `cap12W` and `capPctW` (`geometry.xml`). Capsule order, left to right: clock, network, battery icon, battery %.
 Raw weights (`fontLight`, `fontRegular`, `fontMedium`, `fontSemiBold`, `fontBold`) are also defined for new elements. Poppins is released under the SIL Open Font License:
 keep `assets/fonts/FONT-LICENSE.txt` if you redistribute the theme.
 
