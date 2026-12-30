@@ -146,11 +146,8 @@ The clock (`fontClock`) and the battery percentage (`fontStatus`), both Bold, in
 Raw weights (`fontLight`, `fontRegular`, `fontMedium`, `fontSemiBold`, `fontBold`) are also defined for new elements. Poppins is released under the SIL Open Font License:
 keep `assets/fonts/FONT-LICENSE.txt` if you redistribute the theme.
 
-## Menu icons (assets/icons/)
-The 14 menu icons come from es-theme-iconic (white SVG, 24x24; ES tints them with the menu text colour, so they work on dark and light colour sets),
-wired in the `menu` view of `_inc/layout/common.xml` (`menuIcons` + `menuTextEdit`). `menu-icon-controller.svg` and `gamepad.svg` are the custom controller icon
-(glyph scaled to 22/24 of the box so it matches the others). Use that same icon for anything related to controllers/gamepads
-(`gamepad.svg`, `gun.svg`, `wheel.svg` are the native controller indicator: without `imagePath` ES draws a plain grey square per pad at the top-left; the `screen` view places it in the footer.)
+## Icons
+The icons of the menus, the controllers (bottom right) and the stars are the ones of retrostation (`:/icons/<name>.svg`; the list is in `tools/icons` of its sources), so the theme has none of its own. In the menus only `iconQuit` is given: with it the frontend draws its own icon in every entry, those added later included. `assets/icons/` only has the images of the text box (`menuTextEdit`).
 
 ## Button help
 The theme does not define it (no `helpsystem` element, icons or option): the frontend draws it. The layouts only leave the bottom strip of the screen free (`zoneBottom` in `geometry.xml`).

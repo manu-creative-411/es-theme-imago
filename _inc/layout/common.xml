@@ -88,22 +88,8 @@
 			<inactive>${themePath}/assets/icons/menu-textinput-${logoColorScheme}.png</inactive>
 			<active>${themePath}/assets/icons/menu-textinput-${logoColorScheme}-active.png</active>
 		</menuTextEdit>
-		<menuIcons name="menuicons">
-			<iconSystem>${themePath}/assets/icons/menu-icon-system.svg</iconSystem>
-			<iconUpdates>${themePath}/assets/icons/menu-icon-update.svg</iconUpdates>
-			<iconControllers>${themePath}/assets/icons/menu-icon-controller.svg</iconControllers>
-			<iconGames>${themePath}/assets/icons/menu-icon-games.svg</iconGames>
-			<iconUI>${themePath}/assets/icons/menu-icon-ui.svg</iconUI>
-			<iconSound>${themePath}/assets/icons/menu-icon-sound.svg</iconSound>
-			<iconNetwork>${themePath}/assets/icons/menu-icon-network.svg</iconNetwork>
-			<iconScraper>${themePath}/assets/icons/menu-icon-scraper.svg</iconScraper>
-			<iconAdvanced>${themePath}/assets/icons/menu-icon-advanced.svg</iconAdvanced>
-			<iconQuit>${themePath}/assets/icons/menu-icon-quit.svg</iconQuit>
-			<iconRetroachievements>${themePath}/assets/icons/menu-icon-achievements.svg</iconRetroachievements>
-			<iconKodi>${themePath}/assets/icons/menu-icon-kodi.svg</iconKodi>
-			<iconRestart>${themePath}/assets/icons/menu-icon-restart.svg</iconRestart>
-			<iconShutdown>${themePath}/assets/icons/menu-icon-shutdown.svg</iconShutdown>
-			<iconFastShutdown>${themePath}/assets/icons/menu-icon-shutdown.svg</iconFastShutdown>
+		<menuIcons name="menuicons"> <!-- retrostation's own: a window has icons only if the theme gives this one, and the others are then the frontend's -->
+			<iconQuit>:/icons/retrobox-log-out.svg</iconQuit>
 		</menuIcons>
 	</view>
 </theme>

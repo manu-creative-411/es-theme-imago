@@ -17,9 +17,9 @@
 			<itemSpacing>0.004</itemSpacing>
 			<horizontalAlignment>right</horizontalAlignment>
 			<color>${subText}</color>
-			<imagePath>${themePath}/assets/icons/gamepad.svg</imagePath>
-			<gunPath>${themePath}/assets/icons/gun.svg</gunPath>
-			<wheelPath>${themePath}/assets/icons/wheel.svg</wheelPath>
+			<imagePath>:/icons/retrobox-gamepad.svg</imagePath>
+			<gunPath>:/icons/retrobox-gun.svg</gunPath>
+			<wheelPath>:/icons/steering-2-fill.svg</wheelPath>
 			<activityColor>${text}</activityColor>
 			<hotkeyColor>${neon}</hotkeyColor>
 		</controllerActivity>
