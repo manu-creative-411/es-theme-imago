@@ -24,11 +24,13 @@
 			<hotkeyColor>${neon}</hotkeyColor>
 		</controllerActivity>
 	</view>
-	<!-- Top-right capsule (network, battery, clock) as in Cocoon, with the icons of the frontend; brand logo on its left. -->
+	<!-- Top-right capsule as in Cocoon, with the icons of the frontend; brand logo on its left. The clock is fixed to its left end and the
+	     icons to its right end, with the same padding; it widens to the left with what is shown (see geometry.xml). -->
 	<view name="system, basic, detailed, grid">
 		<image name="e_brand" extra="true">
 			<path>${brandLogo}</path>
-			<pos>${brandX} ${capY}</pos>
+			<pos>${brandX0} ${capY}</pos>
+			<x>${brandX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
 			<origin>1 0</origin>
 			<maxSize>0.14 ${capH}</maxSize>
 			<horizontalAlignment>right</horizontalAlignment>
@@ -36,25 +38,54 @@
 		</image>
 		<ninepatch name="e_cap_sh" extra="true">
 			<path>${themePath}/assets/ui/shadow.png</path>
-			<pos>${capShX} ${capShY}</pos>
-			<size>${capShW} ${capShH}</size>
+			<pos>${capShX0} ${capShY}</pos>
+			<size>${capShW0} ${capShH}</size>
+			<x>${capShX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
+			<w>${capShW0} + ${capHasClock} * ${capClockW} + ${capHas12} * ${cap12W} + ${capHasBat} * ${capBatW} + ${capHasPct} * ${capPctW}</w>
 			<cornerSize>40 40</cornerSize>
 			<color>${shadowColor}</color>
 			<zIndex>96</zIndex>
 		</ninepatch>
-		<rectangle name="e_cap" extra="true">
-			<pos>${capX} ${capY}</pos>
-			<size>${capW} ${capH}</size>
-			<color>${menuBg}F2</color>
-			<borderColor>${panelEdge}</borderColor>
-			<borderSize>1</borderSize>
+		<image name="e_cap" extra="true">
+			<path>${themePath}/assets/ui/white.png</path>
+			<pos>${capX0} ${capY}</pos>
+			<size>${capW0} ${capH}</size>
+			<x>${capX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
+			<w>${capW0} + ${capHasClock} * ${capClockW} + ${capHas12} * ${cap12W} + ${capHasBat} * ${capBatW} + ${capHasPct} * ${capPctW}</w>
+			<color>${panelLip}</color>
+			<colorEnd>${panelShade}</colorEnd>
 			<roundCorners>${capR}</roundCorners>
 			<zIndex>97</zIndex>
-		</rectangle>
+		</image>
+		<image name="e_cap_gl" extra="true">
+			<path>${themePath}/assets/ui/white.png</path>
+			<pos>${capX0} ${capY}</pos>
+			<size>${capW0} ${capH}</size>
+			<x>${capX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
+			<w>${capW0} + ${capHasClock} * ${capClockW} + ${capHas12} * ${cap12W} + ${capHasBat} * ${capBatW} + ${capHasPct} * ${capPctW}</w>
+			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
+			<color>${panelTop}</color>
+			<colorEnd>${panelBot}</colorEnd>
+			<roundCorners>${capR}</roundCorners>
+			<zIndex>98</zIndex>
+		</image>
+		<stackpanel name="e_status_time" extra="true"> <!-- a panel for the clock alone: it centres its text in the height of the icons -->
+			<pos>${capClockX0} ${capStackY}</pos>
+			<size>${capStackW} ${capStackH}</size>
+			<x>${capClockX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
+			<zIndex>100</zIndex>
+			<orientation>horizontal</orientation>
+			<clock name="e_status_clock" extra="true">
+				<color>${text}</color>
+				<fontSize>${statusFontSize}</fontSize>
+				<lineSpacing>1</lineSpacing>
+				<fontPath>${fontClock}</fontPath>
+			</clock>
+		</stackpanel>
 		<stackpanel name="e_status" extra="true">
-			<pos>${capInX} ${capStackY}</pos>
-			<size>${capInW} ${capStackH}</size>
-			<separator>0.008</separator>
+			<pos>${capStackX} ${capStackY}</pos>
+			<size>${capStackW} ${capStackH}</size>
+			<separator>${capSep}</separator>
 			<zIndex>100</zIndex>
 			<orientation>horizontal</orientation>
 			<reverse>true</reverse>
@@ -73,16 +104,6 @@
 				<maxSize>1 0.75</maxSize>
 				<color>${text}</color>
 			</networkIcon>
-			<rectangle name="e_status_gap" extra="true">
-				<size>0.012 0.01</size>
-				<color>00000000</color>
-			</rectangle>
-			<clock name="e_status_clock" extra="true">
-				<color>${text}</color>
-				<fontSize>${statusFontSize}</fontSize>
-				<lineSpacing>1</lineSpacing>
-				<fontPath>${fontClock}</fontPath>
-			</clock>
 		</stackpanel>
 	</view>
 </theme>

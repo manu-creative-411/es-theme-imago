@@ -4,7 +4,5 @@
 	<!-- Wallpaper OFF: transparent image instead of the background (it must load AFTER the colour sets). -->
 	<variables>
 		<wallpaper>${themePath}/assets/wallpapers/none.png</wallpaper>
-		<wallpaperB1>${themePath}/assets/wallpapers/none.png</wallpaperB1>
-		<wallpaperB2>${themePath}/assets/wallpapers/none.png</wallpaperB2>
 	</variables>
 </theme>

@@ -48,7 +48,9 @@
 
 	<view name="menu">
 		<menuBackground name="menubg">
-			<color>${menuBg}F2</color>
+			<path>${themePath}/assets/ui/panel-${logoColorScheme}.png</path> <!-- edge and gradient of the cards; tools/make_panel.py -->
+			<cornerSize>16 16</cornerSize>
+			<color>${panelLip}F7</color> <!-- the image is relative to panelLip, the brightest colour of the panel -->
 		</menuBackground>
 		<menuText name="menutext">
 			<fontPath>${fontMenuItem}</fontPath>

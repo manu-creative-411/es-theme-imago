@@ -10,15 +10,16 @@
 		<!-- ES defines screen.ratio as a NAME ("16:9"), so the numeric ratio is computed here -->
 		<scrRatio>${screen.width} / ${screen.height}</scrRatio>
 		<bannerH>${bannerPct} / 100 * ${bannerK}</bannerH>
+		<!-- Visible part of the edge (panelLip to panelShade) around the body of the cards: 1.5 px at 720p -->
+		<lipH>0.002</lipH>
+		<lipW>${lipH} / ${scrRatio}</lipW>
 		<!-- Shadow margin of assets/ui/shadow.png (px) as screen fractions -->
 		<shMx>24 / ${screen.width}</shMx>
 		<shMy>24 / ${screen.height}</shMy>
 		<!-- Top-right capsule (network, battery, clock) and the cartel (name card), same height band -->
-		<capTextW>5.4 * (${statusFontSize} - 0.024) / ${scrRatio}</capTextW> <!-- extra width of its text (9 characters of DM Mono, 0.6 em each) -->
-		<capW>0.19 + ${capTextW}</capW>
+		<capChar>0.6 * ${statusFontSize} / ${scrRatio}</capChar> <!-- width of a character of DM Mono -->
 		<capH>0.074</capH>
 		<capY>0.026</capY>
-		<capX>0.975 - ${capW}</capX>
 		<ctTopX>0.025</ctTopX>
 		<ctTopY>0.016</ctTopY>
 		<ctW>0.46</ctW>
@@ -92,15 +93,31 @@
 		<rowYearX>0.915</rowYearX>
 		<rowDevX>0.615</rowDevX>
 		<capR>${screen.height} * ${capH} / 2</capR>
-		<capInW>0.2041 / ${scrRatio} + 0.044 + ${capTextW}</capInW>
-		<capInX>0 + ${capX} + (${capW} - ${capInW}) / 2 - 0.004</capInX>
+		<capPad>0.018</capPad> <!-- the same room before the clock and after the last icon -->
+		<capSep>0.008</capSep>
+		<capRight>0.975</capRight>
+		<capStackW>0.15</capStackW> <!-- the icons, aligned to its right end -->
+		<capStackX>0 + ${capRight} - ${capPad} - ${capStackW}</capStackX>
+		<!-- The capsule is as wide as what it shows: this is its width with the network icon alone, and what each of the others adds -->
+		<capW0>2 * ${capPad} + 0.033 / ${scrRatio}</capW0>
+		<capClockW>5 * ${capChar} + 2 * ${capSep}</capClockW>
+		<cap12W>3 * ${capChar}</cap12W>
+		<capBatW>0.044 / ${scrRatio} + ${capSep}</capBatW>
+		<capPctW>3 * ${capChar} + ${capSep}</capPctW> <!-- two digits; 100 % takes a little of the gap after the clock -->
+		<capX0>0 + ${capRight} - ${capW0}</capX0>
+		<capShX0>0 + ${capX0} - ${shMx}</capShX0>
+		<capShW0>0 + ${capW0} + 2 * ${shMx}</capShW0>
+		<capClockX0>0 + ${capX0} + ${capPad}</capClockX0>
+		<brandX0>0 + ${capX0} - 0.012</brandX0>
+		<!-- What is shown (0/1), read from the frontend while it runs -->
+		<capHasClock>({global:clock} == 1)</capHasClock>
+		<capHas12>({global:clock} == 1 &amp;&amp; {settings:ClockMode12} == 1)</capHas12>
+		<capHasBat>({global:battery} == 1 &amp;&amp; {settings:ShowBattery} != '')</capHasBat>
+		<capHasPct>({global:battery} == 1 &amp;&amp; {settings:ShowBattery} == 'text')</capHasPct>
 		<capStackH>0.044</capStackH>
 		<capStackY>0 + ${capY} + (${capH} - ${capStackH}) / 2</capStackY>
-		<capShX>0 + ${capX} - ${shMx}</capShX>
 		<capShY>${capY} - ${shMy}</capShY>
-		<capShW>0 + ${capW} + 2 * ${shMx}</capShW>
 		<capShH>0 + ${capH} + 2 * ${shMy}</capShH>
-		<brandX>0 + ${capX} - 0.012</brandX>
 		<lsLogo0X>0 + 0.025 + (${lsDx} * 0)</lsLogo0X>
 		<lsLogo0Y>0 + 0.035 + (${lsDy} * 0)</lsLogo0Y>
 		<lsLogo1X>0 + 0.025 + (${lsDx} * 1)</lsLogo1X>

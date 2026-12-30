@@ -1,48 +1,74 @@
 #!/usr/bin/env python3
-"""Colour-set wallpapers (3DS-style grid of squares) derived from the black one.
+"""Generate assets/wallpapers/<name>.svg: the grid of squares of retrostation's Home, 1920x1080, one per colour set.
 
-assets/wallpapers/dark*.svg is the black set's wallpaper (plain page, grey-blue squares, darker fade on the right). For every other colour set this
-script copies it with three colours swapped (matched by role, not by value, so it can be run again with other settings):
-  - base     = the page rectangle     -> the set's flat background colour (bg) blended towards black by "dim"
-  - squares  = the 112 grid squares   -> that base blended towards white
-  - shade    = the edge vignette (both stops of its gradient) -> that base blended towards black
-It writes <set>.svg, <set>-b1.svg and <set>-b2.svg (full screen and the two crops used under the banner).
-
-Usage: python3 tools/make_wallpapers.py
+Same drawing as squares() in retrostation (es-app/src/views/WallpaperPatterns.cpp): one square in the middle of the
+screen and the others growing towards the edges, which cut the last ones. The page is the <bg> of the colour set; the
+colour of the squares and their opacity (middle and sides of the screen) are the ones of its Palette.h.
 """
-import os
+import math
 import re
+from itertools import accumulate, product
+from pathlib import Path
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-WALL = os.path.join(ROOT, "assets", "wallpapers")
-SETS = {  # set -> (bg, white blend for the squares, black blend for the fade, dim of the base)
-    "light-gray": ("D4D4DA", 0.65, 0.10, 0.0),
+ROOT = Path(__file__).resolve().parent.parent
+WIDTH, HEIGHT = 1920, 1080
+SCALE = HEIGHT / 720
+PITCH = 88 * SCALE
+SMALLEST, LARGEST = 34, 81  # side of the squares, for a screen of 720 lines
+GROWTH = list(accumulate((1, 1, 2, 3, 5, 8, 13, 21, 34)))  # Fibonacci: what a square has grown at each step
+STOPS = 16  # of the horizontal gradient, that follows a curve
+
+WALLPAPERS = {  # name: (colour set, squares, opacity in the middle, opacity at the sides)
+    "dark": ("black.xml", "#7c9cd8", 0x20, 0x12),
+    "light-gray": ("light-gray.xml", "#5c7cb0", 0x10, 0x1C),
 }
-BASE = re.compile(r'fill:#[0-9a-fA-F]{6}(;fill-opacity:1;stroke-width:20;paint-order:stroke fill markers" width="1920")')
-SQUARE = re.compile(r"fill:#[0-9a-fA-F]{6}(;fill-opacity:1;stroke:none;stroke-width:7\.28019)")
-SHADE = re.compile(r"stop-color:#[0-9a-fA-F]{6}(;stop-opacity:(?:0\.52403355|0);\" offset=\"[01]\" id=\"stop44[45]\")")
 
 
-def blend(hex6, other, amount):
-    """Mix a colour with white (255) or black (0)."""
-    return "".join(f"{round(int(hex6[i:i + 2], 16) * (1 - amount) + other * amount):02x}" for i in (0, 2, 4))
+def side_at(distance):
+    """Return the side of a square by its distance to the middle, counted in squares."""
+    step = int(distance)
+    if step + 1 >= len(GROWTH):
+        return LARGEST * SCALE
+    before = GROWTH[step - 1] if step else 0
+    return min(LARGEST, SMALLEST + before + (GROWTH[step] - before) * (distance - step)) * SCALE
 
 
-def recolor(text, bg, white, black, dim=0.0):
-    """Swap the three role colours of a wallpaper SVG."""
-    bg = blend(bg, 0, dim)
-    text = BASE.sub(lambda m: f"fill:#{bg.lower()}{m.group(1)}", text)
-    text = SQUARE.sub(lambda m: f"fill:#{blend(bg, 255, white)}{m.group(1)}", text)
-    return SHADE.sub(lambda m: f"stop-color:#{blend(bg, 0, black)}{m.group(1)}", text)
+def squares():
+    """Return the path with every square."""
+    columns, rows = int(WIDTH / 2 / PITCH) + 1, int(HEIGHT / 2 / PITCH) + 1
+    path = []
+    for row, column in product(range(-rows, rows + 1), range(-columns, columns + 1)):
+        side = side_at(math.hypot(row, column))
+        x, y = (WIDTH - side) / 2 + column * PITCH, (HEIGHT - side) / 2 + row * PITCH
+        path.append(f"M{x:.2f} {y:.2f}h{side:.2f}v{side:.2f}h{-side:.2f}z")
+    return "".join(path)
+
+
+def gradient(color, middle, sides):
+    """Return the stops of the gradient that goes across the screen."""
+    stops = []
+    for index in range(STOPS + 1):
+        offset = index / STOPS
+        opacity = middle + (sides - middle) * (2 * offset - 1) ** 2
+        stops.append(f'<stop offset="{offset:g}" stop-color="{color}" stop-opacity="{opacity / 255:.4f}"/>')
+    return "".join(stops)
 
 
 def main():
-    for name, (bg, white, black, dim) in SETS.items():
-        for suffix in ("", "-b1", "-b2"):
-            with open(os.path.join(WALL, f"dark{suffix}.svg"), encoding="utf-8") as src:
-                text = src.read()
-            with open(os.path.join(WALL, f"{name}{suffix}.svg"), "w", encoding="utf-8") as dst:
-                dst.write(recolor(text, bg, white, black, dim))
+    """Write the wallpapers."""
+    path = squares()
+    for name, (file_name, color, middle, sides) in WALLPAPERS.items():
+        xml = (ROOT / "_inc" / "colorsets" / file_name).read_text(encoding="utf-8")
+        page = re.search(r"<bg>(\w{6})</bg>", xml).group(1).lower()
+        target = ROOT / "assets" / "wallpapers" / f"{name}.svg"
+        target.write_text(
+            f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}">\n'
+            f'<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{WIDTH}" y2="0">'
+            f"{gradient(color, middle, sides)}</linearGradient></defs>\n"
+            f'<rect width="{WIDTH}" height="{HEIGHT}" fill="#{page}"/>\n<path fill="url(#g)" d="{path}"/>\n</svg>\n',
+            encoding="utf-8",
+        )
+        print("written", target.relative_to(ROOT))
 
 
 if __name__ == "__main__":

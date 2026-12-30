@@ -3,16 +3,16 @@
 	<formatVersion>7</formatVersion>
 	<!-- Detailed view: list card on the right, game info on the left.
 	     Shown: image, developer, publisher, year, rating, description. Geometry variables: _inc/options/list.xml.
-	     Cards = shadow + tinted body + sheen. -->
+	     Cards = shadow + edge + body. -->
 	<view name="detailed">
 		<ninepatch name="e_list_panel_sh" extra="true">
 			<pos>${listDetShX} ${listDetShY}</pos>
 			<size>${listDetShW} ${listDetShH}</size>
 		</ninepatch>
-		<rectangle name="e_list_panel">
+		<image name="e_list_panel">
 			<pos>${listPanelX} ${listPanelY}</pos>
 			<size>${listPanelW} ${listPanelH}</size>
-		</rectangle>
+		</image>
 		<image name="e_list_panel_gl" extra="true">
 			<pos>${listPanelX} ${listPanelY}</pos>
 			<size>${listPanelW} ${listPanelH}</size>
@@ -1043,20 +1043,22 @@
 			<color>${shadowColor}</color>
 			<zIndex>18</zIndex>
 		</ninepatch>
-		<rectangle name="e_img_card" extra="true">
+		<image name="e_img_card" extra="true">
+			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.025 0.25</pos>
 			<size>0.31 0.44</size>
-			<color>${panelTop}</color>
-			<borderColor>${panelEdge}</borderColor>
-			<borderSize>1</borderSize>
+			<color>${panelLip}</color>
+			<colorEnd>${panelShade}</colorEnd>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>19</zIndex>
-		</rectangle>
+		</image>
 		<image name="e_img_card_gl" extra="true">
-			<path>${themePath}/assets/ui/sheen.png</path>
+			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.025 0.25</pos>
 			<size>0.31 0.44</size>
-			<color>${panelBot}</color>
+			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
+			<color>${panelTop}</color>
+			<colorEnd>${panelBot}</colorEnd>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>20</zIndex>
 		</image>
@@ -1078,20 +1080,22 @@
 			<color>${shadowColor}</color>
 			<zIndex>18</zIndex>
 		</ninepatch>
-		<rectangle name="e_info_card" extra="true">
+		<image name="e_info_card" extra="true">
+			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.36 0.25</pos>
 			<size>0.175 0.44</size>
-			<color>${panelTop}</color>
-			<borderColor>${panelEdge}</borderColor>
-			<borderSize>1</borderSize>
+			<color>${panelLip}</color>
+			<colorEnd>${panelShade}</colorEnd>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>19</zIndex>
-		</rectangle>
+		</image>
 		<image name="e_info_card_gl" extra="true">
-			<path>${themePath}/assets/ui/sheen.png</path>
+			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.36 0.25</pos>
 			<size>0.175 0.44</size>
-			<color>${panelBot}</color>
+			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
+			<color>${panelTop}</color>
+			<colorEnd>${panelBot}</colorEnd>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>20</zIndex>
 		</image>
@@ -1196,20 +1200,22 @@
 			<color>${shadowColor}</color>
 			<zIndex>18</zIndex>
 		</ninepatch>
-		<rectangle name="e_desc_card" extra="true">
+		<image name="e_desc_card" extra="true">
+			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.025 0.73</pos>
 			<size>0.51 0.20</size>
-			<color>${panelTop}</color>
-			<borderColor>${panelEdge}</borderColor>
-			<borderSize>1</borderSize>
+			<color>${panelLip}</color>
+			<colorEnd>${panelShade}</colorEnd>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>19</zIndex>
-		</rectangle>
+		</image>
 		<image name="e_desc_card_gl" extra="true">
-			<path>${themePath}/assets/ui/sheen.png</path>
+			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.025 0.73</pos>
 			<size>0.51 0.20</size>
-			<color>${panelBot}</color>
+			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
+			<color>${panelTop}</color>
+			<colorEnd>${panelBot}</colorEnd>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>20</zIndex>
 		</image>

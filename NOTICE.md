@@ -4,7 +4,7 @@ This theme is a **collection of separate works under different licences**. Nothi
 Informational only, not legal advice; check each source before redistributing.
 
 ## 1. Own work of the theme author
-Layouts and options XML, colour sets, `tools/`, `assets/ui/neon-*.png`, the wallpaper `assets/wallpapers/dark.svg` (made by the author),
+Layouts and options XML, colour sets, `tools/`, `assets/ui/neon-*.png`, `assets/ui/panel-*.png`, the wallpapers `assets/wallpapers/*.svg` (the pattern of retrostation, by the author),
 `assets/icons/menu-icon-controller.svg` and `gamepad.svg` (author's controller icon), the console folder icons `_inc/system_icons/` (author's work: folder shapes, gradients and glyphs).
 
 **Licence: CC0-1.0** (public domain dedication; chosen by the author: *the least restrictive of the licences present in the package*, and no attribution is required for these files).
@@ -45,7 +45,7 @@ All rights remain with them; the files are included only so the icons can be sel
 - Console logos and names in the artwork are trademarks of their owners.
 
 ## 4. Fonts - `assets/fonts/`
-**Nunito** (Light, Regular, Medium, SemiBold, Bold), Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1: `assets/fonts/Nunito-OFL.txt`. Static instances of the variable font, outlines not modified.
+**Poppins** (Light, Regular, Medium, SemiBold, Bold), Copyright 2014-2017 Indian Type Foundry, SIL Open Font License 1.1 (https://openfontlicense.org). Notice and licence URL are embedded in the font files and repeated in `assets/fonts/FONT-LICENSE.txt`. Unmodified.
 **DM Mono** (Regular, Medium), Copyright 2020 The DM Mono Project Authors (https://github.com/googlefonts/dm-mono), SIL Open Font License 1.1; used for the clock and battery percentage (fixed-width digits). Unmodified.
 
 ## 5. Obligations of the third-party parts and how this package meets them
@@ -53,14 +53,14 @@ All rights remain with them; the files are included only so the icons can be sel
 |---|---|---|---|
 | Carbon console art (`system_bg`, `system_logos`) | CC BY-NC-SA 4.0 | same as above | credited in section 3; **if any Carbon file was altered (resized, recoloured, converted, renamed), write it here: ______** |
 | Iconic menu icons / text-input images | treated as CC BY-NC-SA (authorship undocumented) | credit + non-commercial | credited in section 2 |
-| DM Mono | SIL OFL 1.1 | same as Nunito (name "DM Mono" is not reserved, files unmodified) | `assets/fonts/FONT-LICENSE.txt` |
+| DM Mono | SIL OFL 1.1 | same as Poppins (name "DM Mono" is not reserved, files unmodified) | `assets/fonts/FONT-LICENSE.txt` |
 | Generated system icons (`_inc/system_icons`, marker `data-glyph`) | derived from the Carbon logos (CC BY-NC-SA 4.0) + Poppins outlines (OFL) | same as the Carbon row: the logo marks are adaptations (recoloured white, scaled) and stay CC BY-NC-SA 4.0; own pictograms are the theme author's | `tools/make_glyph_icons.py` |
 | Remix Icon glyphs (`tools/icons/glyphs/` (Remix Icon files), used for favourites, all games, 2/4 players, arcade, webapps, ports, screenshots...) | Apache License 2.0, (c) Remix Design | keep the licence notice when redistributing | `tools/make_glyph_icons.py` |
 | Game controller glyph (`tools/icons/glyphs/auto-allgames.svg`, used for `auto-allgames`) | drawn by the assistant in the style of Remix Icon for this theme; CC BY-NC-SA like the theme | none | `tools/make_glyph_icons.py` |
 | Simple Icons logos (`tools/icons/glyphs/`: Steam, Epic Games, Heroic, Lutris, GOG, Flatpak, Linux) | icon shapes CC0 1.0; the brands are trademarks of their owners | trademarks: personal use / nominative use only | `tools/make_glyph_icons.py` |
 | Retrobox cube (`tools/icons/glyphs/emuconfig.svg`, from `retrobox-core/share/icons/retrobox_logo.svg`) | Retrobox project logo, by the theme author | same terms as the Retrobox project | `tools/make_glyph_icons.py` |
 | Sonic Team head and Sonic & Knuckles logo (`tools/icons/glyphs/sonic.svg`, `sonic3-air.svg`, used for the `sonic`, `sonicretro`, `sonic-mania` and `sonic3-air` icons) | SEGA / Sonic Team trademarks, supplied by the theme author (the S&K one traced to one colour); no licence stated | personal use only; remove these icons and the source files before redistributing the theme | `tools/make_glyph_icons.py` |
-| Nunito | SIL OFL 1.1 | keep copyright + licence with the fonts; do not sell the fonts alone | `assets/fonts/Nunito-OFL.txt`, `assets/fonts/FONT-LICENSE.txt` |
+| Poppins | SIL OFL 1.1 | keep copyright + licence with the fonts; do not sell the fonts alone; no modified version named "Poppins" | `assets/fonts/FONT-LICENSE.txt`; files unmodified |
 
 Because of the NonCommercial parts, the package as a whole must not be sold or monetised. The author's own files (section 1) are CC0 and impose nothing on anyone.
 

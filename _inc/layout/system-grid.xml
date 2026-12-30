@@ -557,20 +557,22 @@
 			<color>${shadowColor}</color>
 			<zIndex>18</zIndex>
 		</ninepatch>
-		<rectangle name="cartel" extra="true" if="${bOn} == 1 &amp;&amp; (firstfile(${themePath} + '/_inc/system_logos/' + ${system.theme} + '.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '-' + ${logoRegion} + '.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/jp.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-jp.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/us.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-us.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/eu.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-eu.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/' + ${logoRegion} + '.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-' + ${logoRegion} + '.svg') == '')">
+		<image name="cartel" extra="true" if="${bOn} == 1 &amp;&amp; (firstfile(${themePath} + '/_inc/system_logos/' + ${system.theme} + '.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '-' + ${logoRegion} + '.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/jp.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-jp.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/us.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-us.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/eu.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-eu.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/' + ${logoRegion} + '.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-' + ${logoRegion} + '.svg') == '')">
+			<path>${themePath}/assets/ui/white.png</path>
 			<pos>${ctX} ${ctY}</pos>
 			<size>${ctW} ${ctH}</size>
-			<color>${panelTop}</color>
-			<borderColor>${panelEdge}</borderColor>
-			<borderSize>1</borderSize>
+			<color>${panelLip}</color>
+			<colorEnd>${panelShade}</colorEnd>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>19</zIndex>
-		</rectangle>
+		</image>
 		<image name="cartel_gl" extra="true" if="${bOn} == 1 &amp;&amp; (firstfile(${themePath} + '/_inc/system_logos/' + ${system.theme} + '.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '-' + ${logoRegion} + '.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/jp.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-jp.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/us.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-us.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/eu.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-eu.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/' + ${logoRegion} + '.svg', ${themePath} + '/_inc/system_logos/' + ${system.theme} + '/dark-' + ${logoRegion} + '.svg') == '')">
-			<path>${themePath}/assets/ui/sheen.png</path>
+			<path>${themePath}/assets/ui/white.png</path>
 			<pos>${ctX} ${ctY}</pos>
 			<size>${ctW} ${ctH}</size>
-			<color>${panelBot}</color>
+			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
+			<color>${panelTop}</color>
+			<colorEnd>${panelBot}</colorEnd>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>20</zIndex>
 		</image>
