@@ -26,7 +26,7 @@ _inc/system_icons/               <system>.svg         square icon of each system
 _inc/system_bg/                  <system>.png|svg|jpg Carbon console art (system view; fallback for games without image)
 _inc/system_logos/               console logo, ordered <path> chain (see README.txt there)
 _inc/i18n/labels.xml             translated option labels (per-language <variables lang="xx">)
-assets/ui/                       white.png, round.png, shadow.png (card shadow nine-patch), panel-<scheme>.png (menu background nine-patch), neon-<set>.png + neon-row-<set>.png (selection frames), box-<set>-*.svg
+assets/ui/                       white.png, round.png, shadow.png (card shadow nine-patch), panel-<scheme>.png (menu background nine-patch), button-light.png (outline of the menu buttons, light set), neon-<set>.png + neon-row-<set>.png (selection frames), box-<set>-*.svg
 assets/branding/                 retrobat.svg, batocera.svg, retrobox.svg (PLACEHOLDERS)
 ```
 

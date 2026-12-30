@@ -4,7 +4,7 @@ This theme is a **collection of separate works under different licences**. Nothi
 Informational only, not legal advice; check each source before redistributing.
 
 ## 1. Own work of the theme author
-Layouts and options XML, colour sets, `tools/`, `assets/ui/neon-*.png`, `assets/ui/panel-*.png`, the wallpapers `assets/wallpapers/*.svg` (the pattern of retrostation, by the author),
+Layouts and options XML, colour sets, `tools/`, `assets/ui/neon-*.png`, `assets/ui/panel-*.png`, `assets/ui/button-light.png`, the wallpapers `assets/wallpapers/*.svg` (the pattern of retrostation, by the author),
 the console folder icons `_inc/system_icons/` (author's work: folder shapes, gradients and glyphs).
 
 **Licence: CC0-1.0** (public domain dedication; chosen by the author: *the least restrictive of the licences present in the package*, and no attribution is required for these files).
