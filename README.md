@@ -150,9 +150,6 @@ keep `assets/fonts/FONT-LICENSE.txt` if you redistribute the theme.
 ## Icons
 The icons of the menus, the controllers (bottom right) and the stars are the ones of retrostation (`:/icons/<name>.svg`; the list is in `tools/icons` of its sources), so the theme has none of its own. In the menus only `iconQuit` is given: with it the frontend draws its own icon in every entry, those added later included. `assets/icons/` only has the images of the text box (`menuTextEdit`).
 
-## Button help
-The theme does not define it (no `helpsystem` element, icons or option): the frontend draws it. The layouts only leave the bottom strip of the screen free (`zoneBottom` in `geometry.xml`).
-
 ## Licences
 The package mixes licences (own work, CC BY-NC-SA from Carbon/Iconic, font and icon licences). Read `NOTICE.md` before redistributing: the package is non-commercial because of its third-party parts.
 

@@ -25,7 +25,7 @@
 		<ctW>0.46</ctW>
 		<ctH>0.078</ctH>
 		<ctPad>0.022</ctPad>
-		<!-- Icon zone: from the cartel (or the banner) down to the bottom strip, left free for the frontend's button help -->
+		<!-- Icon zone: from the cartel (or the banner) down to the bottom margin of the page -->
 		<zoneBottom>0.945</zoneBottom>
 		<gPadV>0.012</gPadV>
 		<mX>0.002</mX>
