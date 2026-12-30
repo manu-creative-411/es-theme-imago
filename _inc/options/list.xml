@@ -19,9 +19,9 @@
 		<basicListX>0.30</basicListX>
 		<basicListH>0.70</basicListH>
 		<!-- Row geometry. Derived from the shortest list (Basic) so the text fits both views.
-		     The font size compensates the ES font scale: the text always fills about half of its row. -->
+		     The font size compensates the ES font scale: the text always takes the same part of its row. -->
 		<listRowH>${basicListH} / ${listRows}</listRowH>
-		<listFontSize>${listRowH} * 0.5 / ${esFontScale}</listFontSize>
+		<listFontSize>${listRowH} * 0.57 / ${esFontScale}</listFontSize>
 		<!-- Fewer rows = bigger text around the list too: game info (infoScale) and interface (uiScale: status capsule, captions). They are targets, not extras: the part the ES font scale already gives is taken off, so they never add up. -->
 		<infoSize>1</infoSize>
 		<infoSize if="${listRows} &lt;= 11">1.06</infoSize>
