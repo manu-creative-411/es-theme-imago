@@ -58,6 +58,8 @@
 			<color>${text}</color>
 			<selectedColor>${accentText}</selectedColor>
 			<selectorColor>${accent}</selectorColor>
+			<selectorColorEnd>${accentEnd}</selectorColorEnd>
+			<selectorGradientType>vertical</selectorGradientType>
 			<separatorColor>${rowSep}</separatorColor>
 		</menuText>
 		<menuText name="menutitle">

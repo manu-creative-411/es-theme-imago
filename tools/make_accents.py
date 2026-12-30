@@ -3,6 +3,7 @@
 
 One file per folder colour of tools/colors.yml, plus black: the counterpart of white on the light set. It overrides the accent variables of the colour set:
   accent / neon   the `top` colour of the folder;  neon2: its `bottom` (the selection frame has the gradient of the folder)
+  accentEnd       its `bottom`: the bar of the selected item has that gradient too
   accentText      white, or near black where white is not legible on the accent
   menuAccent      the same hue, lightened or darkened until it reads on the menu background of each colour set
 
@@ -55,8 +56,8 @@ def menu_background(set_file):
 def accent_xml(name, top, bottom, backgrounds):
     """Markup of one accent file."""
     text = WHITE if contrast(WHITE, top) >= MIN_WHITE else DARK
-    lines = [f"<accent>{top}</accent>", f"<accentText>{text}</accentText>", f"<neon>{top}</neon>", f"<neon2>{bottom}</neon2>",
-             f"<neonSet>accent-{name}</neonSet>"]
+    lines = [f"<accent>{top}</accent>", f"<accentEnd>{bottom}</accentEnd>", f"<accentText>{text}</accentText>",
+             f"<neon>{top}</neon>", f"<neon2>{bottom}</neon2>", f"<neonSet>accent-{name}</neonSet>"]
     lines += [f"<menuAccent if=\"${{logoColorScheme}} == '{scheme}'\">{title_colour(top, background)}</menuAccent>"
               for scheme, background in backgrounds.items()]
     body = "".join(f"\t\t{line}\n" for line in lines)

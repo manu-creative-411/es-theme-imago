@@ -6,6 +6,7 @@
 		<bg>E6E9EE</bg>             <!-- flat page background (single colour) -->
 		<tile>F1F1F2</tile>         <!-- unselected tile / folder backdrop -->
 		<accent>1B3A8C</accent>     <!-- selected item in the menus: its bar, also the focused buttons and tabs -->
+		<accentEnd>122866</accentEnd> <!-- bottom of the gradient of that bar -->
 		<accentText>FFFFFF</accentText> <!-- text on the accent colour -->
 		<text>22222B</text>         <!-- primary text -->
 		<subText>62626F</subText>   <!-- secondary text -->
