@@ -110,6 +110,14 @@
 		<capShW0>0 + ${capW0} + 2 * ${shMx}</capShW0>
 		<capClockX0>0 + ${capX0} + ${capPad}</capClockX0>
 		<brandX0>0 + ${capX0} - 0.012</brandX0>
+		<!-- The same with everything in it: until the frontend gives the data below (Batocera's basic list has none before the cursor moves) -->
+		<capAllW>0 + ${capClockW} + ${capBatW} + ${capPctW}</capAllW>
+		<capXs>0 + ${capX0} - ${capAllW}</capXs>
+		<capWs>0 + ${capW0} + ${capAllW}</capWs>
+		<capShXs>0 + ${capShX0} - ${capAllW}</capShXs>
+		<capShWs>0 + ${capShW0} + ${capAllW}</capShWs>
+		<capClockXs>0 + ${capClockX0} - ${capAllW}</capClockXs>
+		<brandXs>0 + ${brandX0} - ${capAllW}</brandXs>
 		<!-- What is shown (0/1), read from the frontend while it runs -->
 		<capHasClock>({global:clock} == 1)</capHasClock>
 		<capHas12>({global:clock} == 1 &amp;&amp; {settings:ClockMode12} == 1)</capHas12>

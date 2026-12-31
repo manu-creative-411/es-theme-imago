@@ -1186,7 +1186,9 @@
 			<visible>true</visible>
 			<pos>0.375 0.614</pos>
 			<size>0 0.028</size>
+			<filledPath>${themePath}/assets/icons/star.svg</filledPath>
 			<filledPath>:/icons/star-fill.svg</filledPath>
+			<unfilledPath>${themePath}/assets/icons/star.svg</unfilledPath>
 			<unfilledPath>:/icons/star-fill.svg</unfilledPath>
 			<color>${text}</color>
 			<unfilledColor>${dimText}66</unfilledColor>

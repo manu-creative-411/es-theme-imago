@@ -10,15 +10,19 @@
 		<text name="clock">
 			<pos>1 1</pos>
 		</text>
-		<!-- Native controller indicator: without imagePath ES draws a plain grey square per pad at the top-left. Icons are tinted, bottom bar. -->
+		<!-- Native controller indicator: without imagePath ES draws a plain grey square per pad at the top-left. Icons are tinted, bottom bar.
+		     Two paths = the last file that exists: retrostation's own icon, or the one of the theme in other frontends. -->
 		<controllerActivity name="controllerActivity">
 			<pos>0.795 0.955</pos>
 			<size>0.18 0.034</size>
 			<itemSpacing>0.004</itemSpacing>
 			<horizontalAlignment>right</horizontalAlignment>
 			<color>${subText}</color>
+			<imagePath>${themePath}/assets/icons/gamepad.svg</imagePath>
 			<imagePath>:/icons/retrobox-gamepad.svg</imagePath>
+			<gunPath>${themePath}/assets/icons/gun.svg</gunPath>
 			<gunPath>:/icons/retrobox-gun.svg</gunPath>
+			<wheelPath>${themePath}/assets/icons/wheel.svg</wheelPath>
 			<wheelPath>:/icons/steering-2-fill.svg</wheelPath>
 			<activityColor>${text}</activityColor>
 			<hotkeyColor>${neon}</hotkeyColor>
@@ -29,7 +33,7 @@
 	<view name="system, basic, detailed, grid" if="${statusOn} == 1">
 		<image name="e_brand" extra="true">
 			<path>${brandLogo}</path>
-			<pos>${brandX0} ${capY}</pos>
+			<pos>${brandXs} ${capY}</pos>
 			<x>${brandX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
 			<origin>1 0</origin>
 			<maxSize>0.14 ${capH}</maxSize>
@@ -38,8 +42,8 @@
 		</image>
 		<ninepatch name="e_cap_sh" extra="true">
 			<path>${themePath}/assets/ui/shadow.png</path>
-			<pos>${capShX0} ${capShY}</pos>
-			<size>${capShW0} ${capShH}</size>
+			<pos>${capShXs} ${capShY}</pos>
+			<size>${capShWs} ${capShH}</size>
 			<x>${capShX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
 			<w>${capShW0} + ${capHasClock} * ${capClockW} + ${capHas12} * ${cap12W} + ${capHasBat} * ${capBatW} + ${capHasPct} * ${capPctW}</w>
 			<cornerSize>40 40</cornerSize>
@@ -48,8 +52,8 @@
 		</ninepatch>
 		<image name="e_cap" extra="true">
 			<path>${themePath}/assets/ui/white.png</path>
-			<pos>${capX0} ${capY}</pos>
-			<size>${capW0} ${capH}</size>
+			<pos>${capXs} ${capY}</pos>
+			<size>${capWs} ${capH}</size>
 			<x>${capX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
 			<w>${capW0} + ${capHasClock} * ${capClockW} + ${capHas12} * ${cap12W} + ${capHasBat} * ${capBatW} + ${capHasPct} * ${capPctW}</w>
 			<color>${panelLip}</color>
@@ -59,8 +63,8 @@
 		</image>
 		<image name="e_cap_gl" extra="true">
 			<path>${themePath}/assets/ui/white.png</path>
-			<pos>${capX0} ${capY}</pos>
-			<size>${capW0} ${capH}</size>
+			<pos>${capXs} ${capY}</pos>
+			<size>${capWs} ${capH}</size>
 			<x>${capX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
 			<w>${capW0} + ${capHasClock} * ${capClockW} + ${capHas12} * ${cap12W} + ${capHasBat} * ${capBatW} + ${capHasPct} * ${capPctW}</w>
 			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
@@ -70,7 +74,7 @@
 			<zIndex>98</zIndex>
 		</image>
 		<stackpanel name="e_status_time" extra="true"> <!-- a panel for the clock alone: it centres its text in the height of the icons -->
-			<pos>${capClockX0} ${capStackY}</pos>
+			<pos>${capClockXs} ${capStackY}</pos>
 			<size>${capStackW} ${capStackH}</size>
 			<x>${capClockX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
 			<zIndex>100</zIndex>
@@ -95,11 +99,19 @@
 				<lineSpacing>1</lineSpacing>
 				<fontPath>${fontStatus}</fontPath>
 			</batteryText>
+			<!-- ":/battery/" and ":/network.svg" are in Batocera's frontend only: in retrostation they are ignored, and it draws its own -->
 			<batteryIcon name="e_status_battery_icon" extra="true">
+				<full>:/battery/full.svg</full>
+				<at75>:/battery/75.svg</at75>
+				<at50>:/battery/50.svg</at50>
+				<at25>:/battery/25.svg</at25>
+				<empty>:/battery/empty.svg</empty>
+				<incharge>:/battery/incharge.svg</incharge>
 				<maxSize>1 1</maxSize>
 				<color>${text}</color>
 			</batteryIcon>
 			<networkIcon name="e_status_network_icon" extra="true">
+				<networkIcon>:/network.svg</networkIcon>
 				<pos>0 0.125</pos>
 				<maxSize>1 0.75</maxSize>
 				<color>${text}</color>

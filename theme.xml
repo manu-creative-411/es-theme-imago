@@ -51,6 +51,7 @@
 	<include subset="gamerows" subSetDisplayName="${t_gamerows}" name="1" displayName="${o_rows1}">./_inc/options/gamerows-1.xml</include>
 	<include subset="gamerows" subSetDisplayName="${t_gamerows}" name="2" displayName="${o_rows2}">./_inc/options/gamerows-2.xml</include>
 	<include subset="gamerows" subSetDisplayName="${t_gamerows}" name="4" displayName="${o_rows4}">./_inc/options/gamerows-4.xml</include>
+	<include>./_inc/options/frontend.xml</include>
 	<include>./_inc/options/fonts.xml</include>
 	<include>./_inc/options/fontscale.xml</include>
 	<include subset="listrows" subSetDisplayName="${t_listrows}" name="auto" displayName="${o_auto}">./_inc/options/listrows-auto.xml</include>

@@ -147,8 +147,11 @@ The clock (`fontClock`) and the battery percentage (`fontStatus`), both Bold, in
 Raw weights (`fontLight`, `fontRegular`, `fontMedium`, `fontSemiBold`, `fontBold`) are also defined for new elements. Poppins is released under the SIL Open Font License:
 keep `assets/fonts/FONT-LICENSE.txt` if you redistribute the theme.
 
-## Icons
-The icons of the menus, the controllers (bottom right) and the stars are the ones of retrostation (`:/icons/<name>.svg`; the list is in `tools/icons` of its sources), so the theme has none of its own. In the menus only `iconQuit` is given: with it the frontend draws its own icon in every entry, those added later included. `assets/icons/` only has the images of the text box (`menuTextEdit`).
+## Icons and frontends
+In retrostation the icons of the menus, the controllers (bottom right), the stars, the battery and the network are its own (`:/icons/<name>.svg`; the list is in `tools/icons` of its sources). The theme also runs in the EmulationStation of Batocera, which has not got them, with the ones of `assets/icons/`:
+- **Menus**: `isRetrostation` (`_inc/options/frontend.xml`) picks the block of `menuIcons` in `common.xml`. In retrostation only `iconQuit` is given: with it the frontend draws its own icon in every entry, those added later included.
+- **Controllers and stars**: each property is given twice, first with the file of the theme and then with the one of retrostation. The last file that exists wins.
+- **Battery and network**: the paths are resources of Batocera's frontend. Retrostation has not got them, ignores them and draws its own.
 
 ## Licences
 The package mixes licences (own work, CC BY-NC-SA from Carbon/Iconic, font and icon licences). Read `NOTICE.md` before redistributing: the package is non-commercial because of its third-party parts.
