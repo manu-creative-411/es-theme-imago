@@ -553,7 +553,7 @@
 			<pos>${basicListX} ${listY}</pos>
 			<size>${listW} ${basicListH}</size>
 			<lines>${listRows}</lines>
-			<fontPath>${fontMedium}</fontPath>
+			<fontPath>${fontList}</fontPath>
 			<fontSize>${listFontSize}</fontSize>
 			<alignment>left</alignment>
 			<horizontalMargin>0.016</horizontalMargin>
@@ -595,7 +595,7 @@
 					<text>{game:fullName}</text>
 					<pos>0.04 0</pos>
 					<size>0.92 1</size>
-					<fontPath>${fontMedium}</fontPath>
+					<fontPath>${fontList}</fontPath>
 					<fontSize>${listFontSize}</fontSize>
 					<color>${subText}</color>
 					<alignment>left</alignment>

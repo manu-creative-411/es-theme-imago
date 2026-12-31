@@ -10,6 +10,7 @@
 		<fontMenuSmall>${themePath}/assets/fonts/Poppins-Regular.otf</fontMenuSmall> <!-- Regular: menu small text / footer -->
 		<fontTitle>${themePath}/assets/fonts/Poppins-Bold.otf</fontTitle> <!-- Bold: console + game titles (info strip, banner box name) -->
 		<fontInfo>${themePath}/assets/fonts/Poppins-Regular.otf</fontInfo> <!-- Regular: secondary info: maker, developer, year, game count -->
+		<fontList>${themePath}/assets/fonts/Poppins-SemiBold.otf</fontList> <!-- SemiBold: rows of the game lists -->
 		<fontClock>${themePath}/assets/fonts/Poppins-Bold.otf</fontClock> <!-- Bold: clock of the status capsule -->
 		<fontStatus>${themePath}/assets/fonts/Poppins-Bold.otf</fontStatus> <!-- Bold: battery percentage -->
 		<!-- Raw weights (use these for new elements) -->

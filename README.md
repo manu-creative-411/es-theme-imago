@@ -20,7 +20,7 @@ _inc/layout/gamelist-common.xml  built-in `basic` (centred list) + `detailed`: b
 _inc/layout/gamelist-detailed.xml  built-in `detailed` view (default): list on the right; image, info card and description card on the left
 _inc/options/fontscale.xml       esFontScale (ES "Theme Font Scale", same logic as es-theme-iconic)
 _inc/options/listrows-*.xml      "List rows" option (auto from the font scale, or 7-17)
-_inc/options/list.xml            list geometry, row font size / corner radius, card captions (en + es)
+_inc/options/list.xml            list geometry, row font size (`listText*`: grows slower than the row) / corner radius, card captions (en + es)
                                  and text sizes by row count: game info grows from 11 rows down, status capsule / captions from 9
 _inc/system_icons/               <system>.svg         square icon of each system (system view tiles)
 _inc/system_bg/                  <system>.png|svg|jpg Carbon console art (system view; fallback for games without image)
@@ -142,6 +142,7 @@ Poppins, in the five weights the theme uses. Elements never hard-code a file: th
 | `fontMenuSmall` | Regular | menu small text and footer (`menutextsmall`, `menufooter`) |
 | `fontTitle` | Bold | console and game titles: info strip, name over the banner box, carousel title |
 | `fontInfo` | Regular | maker, developer, year, game count |
+| `fontList` | SemiBold | rows of the game lists |
 
 The clock (`fontClock`) and the battery percentage (`fontStatus`), both Bold, in the top-right capsule have roles of their own. If you change their font, check the widths in em of `capClockW`, `cap12W` and `capPctW` (`geometry.xml`). Capsule order, left to right: clock, network, battery icon, battery %.
 Raw weights (`fontLight`, `fontRegular`, `fontMedium`, `fontSemiBold`, `fontBold`) are also defined for new elements. Poppins is released under the SIL Open Font License:
