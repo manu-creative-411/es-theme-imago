@@ -16,23 +16,20 @@
 		<wallpaper>${themePath}/assets/wallpapers/light-gray.svg</wallpaper> <!-- assets/wallpapers/: full-screen background (none.png = no background) -->
 		<neon>2EE6C0</neon>         <!-- colour of the neon selector (outline + glow) -->
 		<neon2>12C4FF</neon2>        <!-- second colour of the selection frame gradient (baked by tools/make_neon.py) -->
-		<menuBg>ECECEE</menuBg> <!-- average colour of cards and menus (panelTop and panelBot): tools/make_accents.py checks contrasts against it -->
+		<menuBg>EFEFEF</menuBg> <!-- background of the menus: tools/make_accents.py checks contrasts against it -->
+		<menuTint>EFEFEF</menuTint> <!-- brightest colour of assets/ui/panel-<scheme>.png, its body: tools/make_panel.py -->
 		<menuAccent>1B3A8C</menuAccent> <!-- menu: group titles only; a shade of the set colour, contrast >= 3.3 against menuBg -->
 		<neonSet>light-gray</neonSet> <!-- suffix of assets/ui/neon-<set>.png and neon-row-<set>.png (see tools/make_neon.py) -->
 		<logoColorScheme>light</logoColorScheme> <!-- dark|light: picks <system>/<scheme>[-<region>].svg in _inc/system_logos and assets/icons/menu-textinput-<scheme>*.png -->
 		<lsSmooth>0</lsSmooth> <!-- 1: smooth 0,0 shadow under the console logo of the detailed view -->
 		<lsStep>3</lsStep> <!-- its ring step in px, then alpha (hex) of the centre and the 4 rings -->
 		<lsA0>1C</lsA0> <lsA1>14</lsA1> <lsA2>0C</lsA2> <lsA3>07</lsA3> <lsA4>04</lsA4>
-		<!-- Texture: shadow + edge (lit above, shaded below) + vertical gradient body, selected row, separators, scrollbar. Derived from tile / accent / text. -->
-		<panelTop>F6F6F7</panelTop>             <!-- card body, top of the vertical gradient -->
-		<panelBot>E0E0E5</panelBot>             <!-- card body, bottom -->
-		<panelLip>FFFFFF</panelLip>             <!-- lit edge along the top of cards, menus and the capsule -->
-		<panelShade>B2B2BE</panelShade>         <!-- shaded edge along their bottom -->
-		<shadowColor>2A2A3CB0</shadowColor>    <!-- tint of assets/ui/shadow.png (the PNG is black) -->
+		<!-- Cards, selected row, separators, scrollbar. -->
+		<panelColor>F9F9FC</panelColor>       <!-- cards and capsule: flat, the tone of the circles of the Home of retrostation -->
+		<panelEdge>D0D0D4</panelEdge>         <!-- line around cards and menus: their colour with 1/6 of the text colour, as in retrostation -->
 		<rowSel>D3D3D8</rowSel>                 <!-- selected list row (flat), text on it = text -->
 		<rowSelEdge>00000030</rowSelEdge>
 		<rowSep>22222B1E</rowSep>                 <!-- hairline between list rows -->
 		<thumb>22222BC0</thumb>                 <!-- scrollbar thumb -->
-		<!-- /Texture -->
 	</variables>
 </theme>

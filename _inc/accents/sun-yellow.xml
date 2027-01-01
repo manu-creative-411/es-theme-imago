@@ -10,6 +10,6 @@
 		<neon2>E69000</neon2>
 		<neonSet>accent-sun-yellow</neonSet>
 		<menuAccent if="${logoColorScheme} == 'dark'">FCC60A</menuAccent>
-		<menuAccent if="${logoColorScheme} == 'light'">806402</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">856802</menuAccent>
 	</variables>
 </theme>

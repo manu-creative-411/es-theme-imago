@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme>
+	<formatVersion>7</formatVersion>
+	<!-- Font: Poppins. The roles that use each weight are in fonts.xml. -->
+	<variables>
+		<fontLight>${themePath}/assets/fonts/Poppins-Light.otf</fontLight>
+		<fontRegular>${themePath}/assets/fonts/Poppins-Regular.otf</fontRegular>
+		<fontMedium>${themePath}/assets/fonts/Poppins-Medium.otf</fontMedium>
+		<fontSemiBold>${themePath}/assets/fonts/Poppins-SemiBold.otf</fontSemiBold>
+		<fontBold>${themePath}/assets/fonts/Poppins-Bold.otf</fontBold>
+		<!-- Widest texts of the status capsule in Bold, in em: so it does not change with the minutes -->
+		<emClock>2.97</emClock>
+		<em12h>1.87</em12h>
+		<emPercent>2.23</emPercent>
+	</variables>
+</theme>

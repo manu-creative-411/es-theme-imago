@@ -10,6 +10,6 @@
 		<neon2>CC5200</neon2>
 		<neonSet>accent-vivid-orange</neonSet>
 		<menuAccent if="${logoColorScheme} == 'dark'">FF7A0D</menuAccent>
-		<menuAccent if="${logoColorScheme} == 'light'">AB4D00</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">B04F00</menuAccent>
 	</variables>
 </theme>

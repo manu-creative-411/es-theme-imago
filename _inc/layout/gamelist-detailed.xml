@@ -3,12 +3,8 @@
 	<formatVersion>7</formatVersion>
 	<!-- Detailed view: list card on the right, game info on the left.
 	     Shown: image, developer, publisher, year, rating, description. Geometry variables: _inc/options/list.xml.
-	     Cards = shadow + edge + body. -->
+	     Cards = line + body. -->
 	<view name="detailed">
-		<ninepatch name="e_list_panel_sh" extra="true">
-			<pos>${listDetShX} ${listDetShY}</pos>
-			<size>${listDetShW} ${listDetShH}</size>
-		</ninepatch>
 		<image name="e_list_panel">
 			<pos>${listPanelX} ${listPanelY}</pos>
 			<size>${listPanelW} ${listPanelH}</size>
@@ -1035,20 +1031,11 @@
 			<maxSize>0.36 0.17</maxSize>
 			<horizontalAlignment>center</horizontalAlignment>
 		</image>
-		<ninepatch name="e_img_card_sh" extra="true">
-			<path>${themePath}/assets/ui/shadow.png</path>
-			<pos>${e_img_cardShX} ${e_img_cardShY}</pos>
-			<size>${e_img_cardShW} ${e_img_cardShH}</size>
-			<cornerSize>40 40</cornerSize>
-			<color>${shadowColor}</color>
-			<zIndex>18</zIndex>
-		</ninepatch>
 		<image name="e_img_card" extra="true">
 			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.025 0.25</pos>
 			<size>0.31 0.44</size>
-			<color>${panelLip}</color>
-			<colorEnd>${panelShade}</colorEnd>
+			<color>${panelEdge}</color>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>19</zIndex>
 		</image>
@@ -1056,9 +1043,8 @@
 			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.025 0.25</pos>
 			<size>0.31 0.44</size>
-			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
-			<color>${panelTop}</color>
-			<colorEnd>${panelBot}</colorEnd>
+			<padding>${lineW} ${lineH} ${lineW} ${lineH}</padding>
+			<color>${panelColor}</color>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>20</zIndex>
 		</image>
@@ -1072,20 +1058,11 @@
 			<linearSmooth>true</linearSmooth>
 			<zIndex>30</zIndex>
 		</image>
-		<ninepatch name="e_info_card_sh" extra="true">
-			<path>${themePath}/assets/ui/shadow.png</path>
-			<pos>${e_info_cardShX} ${e_info_cardShY}</pos>
-			<size>${e_info_cardShW} ${e_info_cardShH}</size>
-			<cornerSize>40 40</cornerSize>
-			<color>${shadowColor}</color>
-			<zIndex>18</zIndex>
-		</ninepatch>
 		<image name="e_info_card" extra="true">
 			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.36 0.25</pos>
 			<size>0.175 0.44</size>
-			<color>${panelLip}</color>
-			<colorEnd>${panelShade}</colorEnd>
+			<color>${panelEdge}</color>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>19</zIndex>
 		</image>
@@ -1093,9 +1070,8 @@
 			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.36 0.25</pos>
 			<size>0.175 0.44</size>
-			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
-			<color>${panelTop}</color>
-			<colorEnd>${panelBot}</colorEnd>
+			<padding>${lineW} ${lineH} ${lineW} ${lineH}</padding>
+			<color>${panelColor}</color>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>20</zIndex>
 		</image>
@@ -1194,20 +1170,11 @@
 			<unfilledColor>${dimText}66</unfilledColor>
 			<zIndex>45</zIndex>
 		</rating>
-		<ninepatch name="e_desc_card_sh" extra="true">
-			<path>${themePath}/assets/ui/shadow.png</path>
-			<pos>${e_desc_cardShX} ${e_desc_cardShY}</pos>
-			<size>${e_desc_cardShW} ${e_desc_cardShH}</size>
-			<cornerSize>40 40</cornerSize>
-			<color>${shadowColor}</color>
-			<zIndex>18</zIndex>
-		</ninepatch>
 		<image name="e_desc_card" extra="true">
 			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.025 0.73</pos>
 			<size>0.51 0.20</size>
-			<color>${panelLip}</color>
-			<colorEnd>${panelShade}</colorEnd>
+			<color>${panelEdge}</color>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>19</zIndex>
 		</image>
@@ -1215,9 +1182,8 @@
 			<path>${themePath}/assets/ui/white.png</path>
 			<pos>0.025 0.73</pos>
 			<size>0.51 0.20</size>
-			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
-			<color>${panelTop}</color>
-			<colorEnd>${panelBot}</colorEnd>
+			<padding>${lineW} ${lineH} ${lineW} ${lineH}</padding>
+			<color>${panelColor}</color>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>20</zIndex>
 		</image>

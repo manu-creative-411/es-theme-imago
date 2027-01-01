@@ -52,6 +52,8 @@
 	<include subset="gamerows" subSetDisplayName="${t_gamerows}" name="2" displayName="${o_rows2}">./_inc/options/gamerows-2.xml</include>
 	<include subset="gamerows" subSetDisplayName="${t_gamerows}" name="4" displayName="${o_rows4}">./_inc/options/gamerows-4.xml</include>
 	<include>./_inc/options/frontend.xml</include>
+	<include subset="font" subSetDisplayName="${t_font}" name="Poppins" displayName="Poppins ${o_default}">./_inc/options/font-poppins.xml</include>
+	<include subset="font" subSetDisplayName="${t_font}" name="Nunito" displayName="Nunito">./_inc/options/font-nunito.xml</include>
 	<include>./_inc/options/fonts.xml</include>
 	<include>./_inc/options/fontscale.xml</include>
 	<include subset="listrows" subSetDisplayName="${t_listrows}" name="auto" displayName="${o_auto}">./_inc/options/listrows-auto.xml</include>

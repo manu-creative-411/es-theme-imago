@@ -10,6 +10,6 @@
 		<neon2>0E90CF</neon2>
 		<neonSet>accent-azure-blue</neonSet>
 		<menuAccent if="${logoColorScheme} == 'dark'">1CC2F8</menuAccent>
-		<menuAccent if="${logoColorScheme} == 'light'">057295</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">05759A</menuAccent>
 	</variables>
 </theme>

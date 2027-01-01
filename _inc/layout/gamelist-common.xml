@@ -518,21 +518,12 @@
 			<fontPath>${fontTitle}</fontPath>
 			<visible>false</visible>
 		</text>
-		<!-- ===== List card: shadow + edge + body, with the gradients of the colour set ===== -->
-		<ninepatch name="e_list_panel_sh" extra="true">
-			<path>${themePath}/assets/ui/shadow.png</path>
-			<pos>${e_list_panelShX} ${e_list_panelShY}</pos>
-			<size>${e_list_panelShW} ${e_list_panelShH}</size>
-			<cornerSize>40 40</cornerSize>
-			<color>${shadowColor}</color>
-			<zIndex>18</zIndex>
-		</ninepatch>
+		<!-- ===== List card: line + body ===== -->
 		<image name="e_list_panel" extra="true">
 			<path>${themePath}/assets/ui/white.png</path>
 			<pos>${basicPanelX} ${listPanelY}</pos>
 			<size>${listPanelW} ${basicPanelH}</size>
-			<color>${panelLip}</color>
-			<colorEnd>${panelShade}</colorEnd>
+			<color>${panelEdge}</color>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>19</zIndex>
 		</image>
@@ -540,9 +531,8 @@
 			<path>${themePath}/assets/ui/white.png</path>
 			<pos>${basicPanelX} ${listPanelY}</pos>
 			<size>${listPanelW} ${basicPanelH}</size>
-			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
-			<color>${panelTop}</color>
-			<colorEnd>${panelBot}</colorEnd>
+			<padding>${lineW} ${lineH} ${lineW} ${lineH}</padding>
+			<color>${panelColor}</color>
 			<roundCorners>${cardRadius}</roundCorners>
 			<zIndex>20</zIndex>
 		</image>

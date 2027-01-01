@@ -16,7 +16,7 @@ _inc/layout/chrome.xml           top-right status capsule (network, battery, clo
 _inc/layout/system-grid.xml      system view: optional banner + cartel + icon grid (parametric)
 _inc/layout/system-carousel.xml  system view: single-row carousel (guarded by `if="${sysCarousel} == 1"`)
 _inc/layout/gamelist-grid.xml    "Icons" view of the game list: banner (console art + game/console logo) / cartel / icon grid
-_inc/layout/gamelist-common.xml  built-in `basic` (centred list) + `detailed`: background, console logo, list card (shadow + edge + body), iconic-style rows, hidden metadata
+_inc/layout/gamelist-common.xml  built-in `basic` (centred list) + `detailed`: background, console logo, list card (line + body), iconic-style rows, hidden metadata
 _inc/layout/gamelist-detailed.xml  built-in `detailed` view (default): list on the right; image, info card and description card on the left
 _inc/options/fontscale.xml       esFontScale (ES "Theme Font Scale", same logic as es-theme-iconic)
 _inc/options/listrows-*.xml      "List rows" option (auto from the font scale, or 7-17)
@@ -26,7 +26,7 @@ _inc/system_icons/               <system>.svg         square icon of each system
 _inc/system_bg/                  <system>.png|svg|jpg Carbon console art (system view; fallback for games without image)
 _inc/system_logos/               console logo, ordered <path> chain (see README.txt there)
 _inc/i18n/labels.xml             translated option labels (per-language <variables lang="xx">)
-assets/ui/                       white.png, round.png, shadow.png (card shadow nine-patch), panel-<scheme>.png (menu background nine-patch), button-light.png (outline of the menu buttons, light set), neon-<set>.png + neon-row-<set>.png (selection frames), box-<set>-*.svg
+assets/ui/                       white.png, round.png, panel-<scheme>.png (menu background nine-patch), button-light.png (outline of the menu buttons, light set), neon-<set>.png + neon-row-<set>.png (selection frames), box-<set>-*.svg
 assets/branding/                 retrobat.svg, batocera.svg, retrobox.svg (PLACEHOLDERS)
 ```
 
@@ -72,16 +72,16 @@ Option **Clock and indicators: off** (`statusOn` = 0, `_inc/options/status-off.x
 - `python3 tools/build_assets.py` only copies system_bg/collections, creates icon aliases.
 
 ## List views (Basic / Detailed)
-- Look: Cocoon + es-theme-iconic. Cards (list, info, description, cartel, plate) = soft shadow (`shadow.png` nine-patch, 24 px margin) + edge from
-  `panelLip` (lit, above) to `panelShade` (below) + body from `panelTop` to `panelBot`. The last two are `white.png` with a gradient; the body is
-  inset by `lipW` / `lipH` (`geometry.xml`). Every colour set defines the texture variables (`panelTop/Bot/Lip/Shade`, `shadowColor`,
-  `rowSel/rowSelEdge`, `rowSep`, `thumb`). `python3 tools/make_shadow.py` regenerates the shadow.
+- Look: the cards of retrostation. Cards (list, info, description, cartel) and the status capsule are flat: a line (`panelEdge`) and a body (`panelColor`),
+  both `white.png` with the corners of retrostation (`cardRadius`, 2 % of the height). The body is inset by `lineW` / `lineH` (`geometry.xml`: 1 px at 720p,
+  2 px from 1080p). No shadows, no gradients. They are not one `<rectangle>` because ES draws its border transparent when it has round corners. Every colour
+  set defines `panelColor`, `panelEdge`, `rowSel/rowSelEdge`, `rowSep` and `thumb`.
 - Rows: item template with a flat rounded pill + hairline for the selected row and hairline separators; `roundCorners` of a rectangle is in PIXELS.
 - Scrollbar: 0.45 % wide, `${thumb}`, drawn in the right padding of the card. ES quirk (not fixable from a theme): with an item template the thumb
   follows the cursor about two rows late, and it hides 1.5 s after the last move.
 - `rectangle` and `ninepatch` ignore `origin`: give explicit top-left positions .
 - A variable whose value contains `${` is evaluated as a math expression (`${tile}E6` would become a number): colours with alpha are written inline.
-- `detailed`: console logo centred over the game image, image on its own card (same shadow as the others); the left column (logo, image card + info card side by side, description card) spans exactly the height of the list card (0.13-0.93); gaps between cards are >= 0.03 so shadows do not stack.
+- `detailed`: console logo centred over the game image, image on its own card ; the left column (logo, image card + info card side by side, description card) spans exactly the height of the list card (0.13-0.93); gaps between cards are >= 0.03.
 - In `detailed` ES draws every metadata label/field the theme does not define: `gamelist-common.xml` hides them all and each view re-enables its own.
 - Entries without game data (the `. .` parent folder) skip the item template and use the built-in selector.
 
@@ -131,8 +131,8 @@ Three sets for the icons of the system view (grid and carousel): **Imago** (defa
   If the zoom or the neon is cut at the edges of the grid, raise `gPadY`; for bigger icons, lower `tPad` (and regenerate the PNG with the same BAND).
 - The grid takes 100 % of the width (`pos 0`, `size 1`) and, vertically, an extra `gPad` above and below (the usable area does not change). Geometry: `geometry.xml`.
 
-## Fonts (assets/fonts/, _inc/options/fonts.xml)
-Poppins, in the five weights the theme uses. Elements never hard-code a file: they use a **role variable** from `_inc/options/fonts.xml`, so a weight can be changed in one place.
+## Fonts (assets/fonts/, _inc/options/font-*.xml, _inc/options/fonts.xml)
+Option **Font**: Poppins (default) or Nunito. `font-<name>.xml` gives the files of the five weights; Nunito is thinner, so each weight takes the file of the next one. Elements never hard-code a file: they use a **role variable** from `_inc/options/fonts.xml`, so a weight can be changed in one place.
 
 | Role variable | Weight | Used by |
 |---|---|---|
@@ -144,9 +144,9 @@ Poppins, in the five weights the theme uses. Elements never hard-code a file: th
 | `fontInfo` | Regular | maker, developer, year, game count |
 | `fontList` | SemiBold | rows of the game lists |
 
-The clock (`fontClock`) and the battery percentage (`fontStatus`), both Bold, in the top-right capsule have roles of their own. If you change their font, check the widths in em of `capClockW`, `cap12W` and `capPctW` (`geometry.xml`). Capsule order, left to right: clock, network, battery icon, battery %.
-Raw weights (`fontLight`, `fontRegular`, `fontMedium`, `fontSemiBold`, `fontBold`) are also defined for new elements. Poppins is released under the SIL Open Font License:
-keep `assets/fonts/FONT-LICENSE.txt` if you redistribute the theme.
+The clock (`fontClock`) and the battery percentage (`fontStatus`), both Bold, in the top-right capsule have roles of their own. The room they need, in em, is in the file of each font (`emClock`, `em12h`, `emPercent`). Capsule order, left to right: clock, network, battery icon, battery %.
+Raw weights (`fontLight`, `fontRegular`, `fontMedium`, `fontSemiBold`, `fontBold`) are also defined for new elements. Both are released under the SIL Open Font License:
+keep `assets/fonts/FONT-LICENSE.txt` and `Nunito-OFL.txt` if you redistribute the theme.
 
 ## Icons and frontends
 In retrostation the icons of the menus, the controllers (bottom right), the stars, the battery and the network are its own (`:/icons/<name>.svg`; the list is in `tools/icons` of its sources). The theme also runs in the EmulationStation of Batocera, which has not got them, with the ones of `assets/icons/`:
@@ -173,7 +173,7 @@ The names ES shows in the theme configuration menu (option groups such as "Color
 - `_inc/i18n/labels.xml` holds one `<variables>` block per language (`lang="xx"`); the English block has no `lang` and loads first, so any missing value falls back to English. `theme.xml` includes it before the subsets and uses `${t_...}` (group titles) and `${o_...}` (option names) in `subSetDisplayName` / `displayName`.
 - The `name` attributes (the stored settings) are never translated, so changing language does not reset the chosen options.
 - To add a language: copy a `<variables lang="..">` block and translate the values; to add a label: add the variable to every block and reference it from `theme.xml`.
-- Poppins has no Cyrillic or Greek glyphs: Ukrainian, Russian and Greek text relies on the fallback font of ES.
+- Poppins has no Cyrillic or Greek glyphs: Ukrainian, Russian and Greek text relies on the fallback font of ES. Nunito has the Cyrillic ones.
 
 ## Colour sets
 Two: **Dark** (`black.xml`, default) and **Light** (`light-gray.xml`, off-white cards and menus on a light gray page). In the settings of ES they keep their old names, `Black` and `Light gray`, so a saved choice still works. `theme.xml` loads the dark one first as a base: a saved set that no longer exists falls back to it.
@@ -185,13 +185,10 @@ Both sets can swap their accent for any folder colour (`tools/colors.yml`): the 
 - The text on the accent (white or near black) and the shade of the group titles are worked out from their contrast.
 - The neutral accent is white on the dark set and black on the light one (`EXTRA` in the script). `theme.xml` declares both under the same name, `white`, filtered by `logoColorScheme`, so the choice follows the set.
 
-## Banner shadow
-The banner (console art) casts a soft shadow with zero offset (`e_hero_sh`: `assets/ui/shadow.png` nine-patch, `00000080`, a bit lighter than the card shadows); the top and sides are off screen, so it shows under the rounded bottom edge. Untested in a real ES.
-
 ## Selection halo everywhere
 - The selection marker is a crisp rounded-rectangle frame: 1 px white outline, then a band that runs from the colour set's `neon` (outside) to `neon2` (inside) and fades into white at its inner edge. No glow, no veil.
 - Icon tiles (system and game grids): `assets/ui/neon-<set>.png` (nine-patch, band 14 px = `tPad`, gradient band 10 px), 1 px from the image. List rows (basic and detailed): `assets/ui/neon-row-<set>.png` (band 12 px, gradient band 6 px) covers the whole selected row (`list-row-neon` in the row template); the old filled pill is gone.
 - Colours are baked into the PNGs (white stays white), so layouts tint with `FFFFFFFF`; each colour set names its pair with `<neonSet>`. Regenerate all with `python3 tools/make_neon.py` (reads `<neon>`, `<neon2>` and `<neonSet>` from `_inc/colorsets/*.xml` and `_inc/accents/*.xml`).
-- Menus: same edge and gradient as the cards, in a nine-patch (`assets/ui/panel-<scheme>.png`, tinted `panelLip`): run `python3 tools/make_panel.py` after changing any `panel*` colour, and keep `<menuBg>` at the average of `panelTop` and `panelBot`. One role per colour: selected item = bar from `<accent>` (top) to `<accentEnd>` (bottom) with `<accentText>` text (ES frontends reuse them for the focused buttons and tabs; by default ice blue `9CC3EE` on the dark set, dark blue `1B3A8C` on the light one), group titles = `<menuAccent>` (a shade of the set's own hue, contrast >= 3.3), subtitles / footers = `<subText>`, separators = `<rowSep>`.
+- Menus: flat, with the line of the cards, in a nine-patch (`assets/ui/panel-<scheme>.png`, tinted `menuTint`): run `python3 tools/make_panel.py` after changing `menuBg`, `panelEdge` or `menuTint`, and `python3 tools/make_accents.py` after changing `menuBg`. One role per colour: selected item = bar from `<accent>` (top) to `<accentEnd>` (bottom) with `<accentText>` text (ES frontends reuse them for the focused buttons and tabs; by default ice blue `9CC3EE` on the dark set, dark blue `1B3A8C` on the light one), group titles = `<menuAccent>` (a shade of the set's own hue, contrast >= 3.3), subtitles / footers = `<subText>`, separators = `<rowSep>`.
 - Frame colours (neon -> neon2): dark set ice blue `6DB0F2` -> blue `2A62B8`, light set aquamarine `2EE6C0` -> cyan `12C4FF`; every accent uses the gradient of its folder colour.
 - Untested in a real ES: the row frame relies on colour storyboards of a `ninepatch` inside the list item template.

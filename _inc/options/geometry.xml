@@ -10,12 +10,10 @@
 		<!-- ES defines screen.ratio as a NAME ("16:9"), so the numeric ratio is computed here -->
 		<scrRatio>${screen.width} / ${screen.height}</scrRatio>
 		<bannerH>${bannerPct} / 100 * ${bannerK}</bannerH>
-		<!-- Visible part of the edge (panelLip to panelShade) around the body of the cards: 1.5 px at 720p -->
-		<lipH>0.002</lipH>
-		<lipW>${lipH} / ${scrRatio}</lipW>
-		<!-- Shadow margin of assets/ui/shadow.png (px) as screen fractions -->
-		<shMx>24 / ${screen.width}</shMx>
-		<shMy>24 / ${screen.height}</shMy>
+		<!-- Line around the cards, as thick as the one of retrostation: 1 px at 720p, 2 px from 1080p -->
+		<linePx>1 + (${screen.height} &gt;= 1080) + (${screen.height} &gt;= 1800)</linePx>
+		<lineW>${linePx} / ${screen.width}</lineW>
+		<lineH>${linePx} / ${screen.height}</lineH>
 		<!-- Top-right capsule (network, battery, clock) and the cartel (name card), same height band -->
 		<capEm>${statusFontSize} / ${scrRatio}</capEm> <!-- size of its text, as a fraction of the screen width -->
 		<capH>0.074</capH>
@@ -101,21 +99,17 @@
 		<capStackX>0 + ${capRight} - ${capPad} - ${capStackW}</capStackX>
 		<!-- The capsule is as wide as what it shows: this is its width with the network icon alone, and what each of the others adds -->
 		<capW0>2 * ${capPad} + 0.033 / ${scrRatio}</capW0>
-		<capClockW>2.97 * ${capEm} + 2 * ${capSep}</capClockW> <!-- the digits of Poppins are not all as wide: this is the widest time, so the capsule never changes with the minutes -->
-		<cap12W>1.87 * ${capEm}</cap12W>
+		<capClockW>${emClock} * ${capEm} + 2 * ${capSep}</capClockW> <!-- em*: widths of the font, in _inc/options/font-*.xml -->
+		<cap12W>${em12h} * ${capEm}</cap12W>
 		<capBatW>0.044 / ${scrRatio} + ${capSep}</capBatW>
-		<capPctW>2.23 * ${capEm} + ${capSep}</capPctW> <!-- two digits; 100 % takes a little of the gap after the clock -->
+		<capPctW>${emPercent} * ${capEm} + ${capSep}</capPctW> <!-- two digits; 100 % takes a little of the gap after the clock -->
 		<capX0>0 + ${capRight} - ${capW0}</capX0>
-		<capShX0>0 + ${capX0} - ${shMx}</capShX0>
-		<capShW0>0 + ${capW0} + 2 * ${shMx}</capShW0>
 		<capClockX0>0 + ${capX0} + ${capPad}</capClockX0>
 		<brandX0>0 + ${capX0} - 0.012</brandX0>
 		<!-- The same with everything in it: until the frontend gives the data below (Batocera's basic list has none before the cursor moves) -->
 		<capAllW>0 + ${capClockW} + ${capBatW} + ${capPctW}</capAllW>
 		<capXs>0 + ${capX0} - ${capAllW}</capXs>
 		<capWs>0 + ${capW0} + ${capAllW}</capWs>
-		<capShXs>0 + ${capShX0} - ${capAllW}</capShXs>
-		<capShWs>0 + ${capShW0} + ${capAllW}</capShWs>
 		<capClockXs>0 + ${capClockX0} - ${capAllW}</capClockXs>
 		<brandXs>0 + ${brandX0} - ${capAllW}</brandXs>
 		<!-- What is shown (0/1), read from the frontend while it runs -->
@@ -125,8 +119,6 @@
 		<capHasPct>({global:battery} == 1 &amp;&amp; {settings:ShowBattery} == 'text')</capHasPct>
 		<capStackH>0.044</capStackH>
 		<capStackY>0 + ${capY} + (${capH} - ${capStackH}) / 2</capStackY>
-		<capShY>${capY} - ${shMy}</capShY>
-		<capShH>0 + ${capH} + 2 * ${shMy}</capShH>
 		<lsLogo0X>0 + 0.025 + (${lsDx} * 0)</lsLogo0X>
 		<lsLogo0Y>0 + 0.035 + (${lsDy} * 0)</lsLogo0Y>
 		<lsLogo1X>0 + 0.025 + (${lsDx} * 1)</lsLogo1X>
@@ -177,14 +169,6 @@
 		<lsLogo23Y>0 + 0.035 + (0 - ${lsDy} * 2.1213)</lsLogo23Y>
 		<lsLogo24X>0 + 0.025 + (0 - ${lsDx} * 2.1213)</lsLogo24X>
 		<lsLogo24Y>0 + 0.035 + (0 - ${lsDy} * 2.1213)</lsLogo24Y>
-		<e_list_panelShX>0 + ${basicPanelX} - ${shMx}</e_list_panelShX>
-		<e_list_panelShY>0 + ${listPanelY} - ${shMy}</e_list_panelShY>
-		<e_list_panelShW>0 + ${listPanelW} + 2 * ${shMx}</e_list_panelShW>
-		<e_list_panelShH>0 + ${basicPanelH} + 2 * ${shMy}</e_list_panelShH>
-		<listDetShX>0 + ${listPanelX} - ${shMx}</listDetShX>
-		<listDetShY>0 + ${listPanelY} - ${shMy}</listDetShY>
-		<listDetShW>0 + ${listPanelW} + 2 * ${shMx}</listDetShW>
-		<listDetShH>0 + ${listPanelH} + 2 * ${shMy}</listDetShH>
 		<lsDet0X>0 + 0.28 + (${lsSx} * 0)</lsDet0X>
 		<lsDet0Y>0 + 0.14 + (${lsSy} * 0)</lsDet0Y>
 		<lsDet1X>0 + 0.28 + (${lsSx} * 1)</lsDet1X>
@@ -283,22 +267,6 @@
 		<lsDet47Y>0 + 0.14 + (0 - ${lsSy} * 3.4641)</lsDet47Y>
 		<lsDet48X>0 + 0.28 + (${lsSx} * 3.4641)</lsDet48X>
 		<lsDet48Y>0 + 0.14 + (0 - ${lsSy} * 2)</lsDet48Y>
-		<e_img_cardShX>0 + 0.025 - ${shMx}</e_img_cardShX>
-		<e_img_cardShY>0 + 0.25 - ${shMy}</e_img_cardShY>
-		<e_img_cardShW>0 + 0.31 + 2 * ${shMx}</e_img_cardShW>
-		<e_img_cardShH>0 + 0.44 + 2 * ${shMy}</e_img_cardShH>
-		<e_info_cardShX>0 + 0.36 - ${shMx}</e_info_cardShX>
-		<e_info_cardShY>0 + 0.25 - ${shMy}</e_info_cardShY>
-		<e_info_cardShW>0 + 0.175 + 2 * ${shMx}</e_info_cardShW>
-		<e_info_cardShH>0 + 0.44 + 2 * ${shMy}</e_info_cardShH>
-		<e_desc_cardShX>0 + 0.025 - ${shMx}</e_desc_cardShX>
-		<e_desc_cardShY>0 + 0.73 - ${shMy}</e_desc_cardShY>
-		<e_desc_cardShW>0 + 0.51 + 2 * ${shMx}</e_desc_cardShW>
-		<e_desc_cardShH>0 + 0.20 + 2 * ${shMy}</e_desc_cardShH>
-		<heroShX>0 - ${shMx}</heroShX>
-		<heroShY>0 + ${heroTop} - ${shMy}</heroShY>
-		<heroShW>1 + 2 * ${shMx}</heroShW>
-		<heroShH>0 + ${heroH} + 2 * ${shMy}</heroShH>
 		<lsSys0X>0 + 0.5 + (${lsDx} * 0)</lsSys0X>
 		<lsSys0Y>0 + ${bannerC} + (${lsDy} * 0)</lsSys0Y>
 		<lsSys1X>0 + 0.5 + (${lsDx} * 1)</lsSys1X>
@@ -349,14 +317,6 @@
 		<lsSys23Y>0 + ${bannerC} + (0 - ${lsDy} * 2.1213)</lsSys23Y>
 		<lsSys24X>0 + 0.5 + (0 - ${lsDx} * 2.1213)</lsSys24X>
 		<lsSys24Y>0 + ${bannerC} + (0 - ${lsDy} * 2.1213)</lsSys24Y>
-		<cartelShX>0 + ${ctX} - ${shMx}</cartelShX>
-		<cartelShY>0 + ${ctY} - ${shMy}</cartelShY>
-		<cartelShW>0 + ${ctW} + 2 * ${shMx}</cartelShW>
-		<cartelShH>0 + ${ctH} + 2 * ${shMy}</cartelShH>
-		<heroShX>0 - ${shMx}</heroShX>
-		<heroShY>0 + ${heroTop} - ${shMy}</heroShY>
-		<heroShW>1 + 2 * ${shMx}</heroShW>
-		<heroShH>0 + ${heroH} + 2 * ${shMy}</heroShH>
 		<lsMq0X>0 + 0.5 + (${lsDx} * 0)</lsMq0X>
 		<lsMq0Y>0 + ${bannerC} + (${lsDy} * 0)</lsMq0Y>
 		<lsMq1X>0 + 0.5 + (${lsDx} * 1)</lsMq1X>
@@ -457,9 +417,5 @@
 		<lsGame23Y>0 + ${bannerC} + (0 - ${lsDy} * 2.1213)</lsGame23Y>
 		<lsGame24X>0 + 0.5 + (0 - ${lsDx} * 2.1213)</lsGame24X>
 		<lsGame24Y>0 + ${bannerC} + (0 - ${lsDy} * 2.1213)</lsGame24Y>
-		<cartelgShX>0 + ${ctX} - ${shMx}</cartelgShX>
-		<cartelgShY>0 + ${ctY} - ${shMy}</cartelgShY>
-		<cartelgShW>0 + ${ctW} + 2 * ${shMx}</cartelgShW>
-		<cartelgShH>0 + ${ctH} + 2 * ${shMy}</cartelgShH>
 	</variables>
 </theme>

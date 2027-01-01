@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<theme>
+	<formatVersion>7</formatVersion>
+	<!-- Font: Nunito. It is thinner than Poppins, so each weight takes the file of the next one. The roles that use each weight are in fonts.xml. -->
+	<variables>
+		<fontLight>${themePath}/assets/fonts/Nunito-Regular.ttf</fontLight>
+		<fontRegular>${themePath}/assets/fonts/Nunito-Medium.ttf</fontRegular>
+		<fontMedium>${themePath}/assets/fonts/Nunito-SemiBold.ttf</fontMedium>
+		<fontSemiBold>${themePath}/assets/fonts/Nunito-Bold.ttf</fontSemiBold>
+		<fontBold>${themePath}/assets/fonts/Nunito-Bold.ttf</fontBold>
+		<!-- Widest texts of the status capsule in Bold, in em: so it does not change with the minutes -->
+		<emClock>2.65</emClock>
+		<em12h>1.89</em12h>
+		<emPercent>2.15</emPercent>
+	</variables>
+</theme>

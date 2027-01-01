@@ -8,3 +8,7 @@ The same copyright notice, licence statement and licence URL are embedded in the
 The font files are distributed unmodified. They may be used, copied and redistributed (also with this package) as long as the notice and licence travel with them,
 they are not sold on their own, modified versions do not use the name "Poppins" without permission, and the fonts are not relicensed under another licence.
 (For the full legal text, put the official OFL.txt from https://openfontlicense.org next to these files.)
+
+Nunito (Nunito-*.ttf): Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito).
+SIL Open Font License, Version 1.1: full text in Nunito-OFL.txt, notice and licence also embedded in the font files (name table IDs 0, 13 and 14).
+Static instances (one file per weight) of the project's variable font, Nunito[wght].ttf 3.602; outlines not modified.

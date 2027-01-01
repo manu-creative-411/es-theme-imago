@@ -47,9 +47,7 @@
 		<!-- Rounded corners. <rectangle> takes them in PIXELS, hence ${screen.height}. -->
 		<listSepH>1 / (${screen.height} * ${listRowH})</listSepH>
 		<listRadius>${screen.height} * ${listRowH} * 0.30</listRadius>
-		<cardRadius>${screen.height} * 0.022</cardRadius>
-		<!-- Panel / card fill = ${tile}E6, written inline in the layouts: a variable holding "${" is evaluated as an
-		     expression, and "262631E6" would become a number. -->
+		<cardRadius>${screen.height} * 0.02</cardRadius> <!-- the one of retrostation -->
 	</variables>
 
 	<!-- Captions of the game info card. English is the fallback; other languages override it. -->

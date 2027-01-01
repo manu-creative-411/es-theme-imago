@@ -9,7 +9,7 @@
 		<neon>F23030</neon>
 		<neon2>B01C24</neon2>
 		<neonSet>accent-vivid-red</neonSet>
-		<menuAccent if="${logoColorScheme} == 'dark'">F56565</menuAccent>
-		<menuAccent if="${logoColorScheme} == 'light'">D20D0D</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'dark'">F56060</menuAccent>
+		<menuAccent if="${logoColorScheme} == 'light'">D70E0E</menuAccent>
 	</variables>
 </theme>

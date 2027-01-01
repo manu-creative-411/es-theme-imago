@@ -40,24 +40,13 @@
 			<horizontalAlignment>right</horizontalAlignment>
 			<zIndex>60</zIndex>
 		</image>
-		<ninepatch name="e_cap_sh" extra="true">
-			<path>${themePath}/assets/ui/shadow.png</path>
-			<pos>${capShXs} ${capShY}</pos>
-			<size>${capShWs} ${capShH}</size>
-			<x>${capShX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
-			<w>${capShW0} + ${capHasClock} * ${capClockW} + ${capHas12} * ${cap12W} + ${capHasBat} * ${capBatW} + ${capHasPct} * ${capPctW}</w>
-			<cornerSize>40 40</cornerSize>
-			<color>${shadowColor}</color>
-			<zIndex>96</zIndex>
-		</ninepatch>
 		<image name="e_cap" extra="true">
 			<path>${themePath}/assets/ui/white.png</path>
 			<pos>${capXs} ${capY}</pos>
 			<size>${capWs} ${capH}</size>
 			<x>${capX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
 			<w>${capW0} + ${capHasClock} * ${capClockW} + ${capHas12} * ${cap12W} + ${capHasBat} * ${capBatW} + ${capHasPct} * ${capPctW}</w>
-			<color>${panelLip}</color>
-			<colorEnd>${panelShade}</colorEnd>
+			<color>${panelEdge}</color>
 			<roundCorners>${capR}</roundCorners>
 			<zIndex>97</zIndex>
 		</image>
@@ -67,9 +56,8 @@
 			<size>${capWs} ${capH}</size>
 			<x>${capX0} - ${capHasClock} * ${capClockW} - ${capHas12} * ${cap12W} - ${capHasBat} * ${capBatW} - ${capHasPct} * ${capPctW}</x>
 			<w>${capW0} + ${capHasClock} * ${capClockW} + ${capHas12} * ${cap12W} + ${capHasBat} * ${capBatW} + ${capHasPct} * ${capPctW}</w>
-			<padding>${lipW} ${lipH} ${lipW} ${lipH}</padding>
-			<color>${panelTop}</color>
-			<colorEnd>${panelBot}</colorEnd>
+			<padding>${lineW} ${lineH} ${lineW} ${lineH}</padding>
+			<color>${panelColor}</color>
 			<roundCorners>${capR}</roundCorners>
 			<zIndex>98</zIndex>
 		</image>

@@ -46,6 +46,7 @@ All rights remain with them; the files are included only so the icons can be sel
 
 ## 4. Fonts - `assets/fonts/`
 **Poppins** (Light, Regular, Medium, SemiBold, Bold), Copyright 2014-2017 Indian Type Foundry, SIL Open Font License 1.1 (https://openfontlicense.org). Notice and licence URL are embedded in the font files and repeated in `assets/fonts/FONT-LICENSE.txt`. Unmodified.
+**Nunito** (Regular, Medium, SemiBold, Bold), Copyright 2014 The Nunito Project Authors (https://github.com/googlefonts/nunito), SIL Open Font License 1.1: `assets/fonts/Nunito-OFL.txt`. Static instances of the variable font, outlines not modified.
 
 ## 5. Obligations of the third-party parts and how this package meets them
 | Part | Licence | Obligations | Done here |
@@ -60,6 +61,7 @@ All rights remain with them; the files are included only so the icons can be sel
 | Sonic Team head and Sonic & Knuckles logo (`tools/icons/glyphs/sonic.svg`, `sonic3-air.svg`, used for the `sonic`, `sonicretro`, `sonic-mania` and `sonic3-air` icons) | SEGA / Sonic Team trademarks, supplied by the theme author (the S&K one traced to one colour); no licence stated | personal use only; remove these icons and the source files before redistributing the theme | `tools/make_glyph_icons.py` |
 | Poké Ball glyph (`tools/icons/glyphs/pokemon.svg`, used for the `pokemon` icon) | drawn by the theme author; Nintendo / Creatures / GAME FREAK trademark | personal use only; remove the icon and the source file before redistributing the theme | `tools/make_glyph_icons.py` |
 | Poppins | SIL OFL 1.1 | keep copyright + licence with the fonts; do not sell the fonts alone; no modified version named "Poppins" | `assets/fonts/FONT-LICENSE.txt`; files unmodified |
+| Nunito | SIL OFL 1.1 | keep copyright + licence with the fonts; do not sell the fonts alone | `assets/fonts/Nunito-OFL.txt`, `assets/fonts/FONT-LICENSE.txt` |
 
 Because of the NonCommercial parts, the package as a whole must not be sold or monetised. The author's own files (section 1) are CC0 and impose nothing on anyone.
 

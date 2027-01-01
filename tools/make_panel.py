@@ -2,9 +2,9 @@
 """Generate assets/ui/panel-<scheme>.png, the background of the menus (nine-patch, used with cornerSize 16), and
 assets/ui/button-light.png, the outline of their buttons.
 
-It is the look of the cards: an edge that goes from panelLip to panelShade around a body that goes from panelTop
-to panelBot. The frontend multiplies the image by the colour of <menuBackground>, which is panelLip, so every
-pixel is stored relative to that colour. Run it again after changing any of the four in a colour set.
+It is the look of the cards, which is the one of retrostation: a flat body (menuBg) with a thin line (panelEdge) along its
+border. The frontend multiplies the image by the colour of <menuBackground>, which is menuTint, so
+every pixel is stored relative to that colour. Run it again after changing any of the three in a colour set.
 
 The frontend tints the outline of a button with the colour of the text: right on the dark set, but almost black on the
 light one, where this image lets part of what is behind it through.
@@ -16,25 +16,21 @@ from PIL import Image, ImageChops, ImageColor, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 COLOR_SETS = {"dark": "black.xml", "light": "light-gray.xml"}
-SIZE, RADIUS, LIP = 96, 14, 1.5
+SIZE, RADIUS, LINE = 96, 14, 1
 SCALE = 8  # supersampling of the outline
 BUTTON_SIZE, BUTTON_RADIUS, BUTTON_LINE, BUTTON_OPACITY = 48, 3, 2, 0.4
 
 
 def read_color(xml, name):
     """Return the RGB colour that a colour set gives to a variable."""
-    return ImageColor.getrgb("#" + re.search(rf"<{name}>(\w{{6}})</{name}>", xml).group(1))
+    return ImageColor.getrgb("#" + re.search(rf"<{name}>(\w+)</{name}>", xml).group(1))
 
 
-def gradient(top, bottom, tint):
-    """Return a vertical gradient, relative to the tint."""
-    image = Image.new("RGB", (SIZE, SIZE))
-    draw = ImageDraw.Draw(image)
-    for y in range(SIZE):
-        part = y / (SIZE - 1)
-        color = [round((a + (b - a) * part) * 255 / t) for a, b, t in zip(top, bottom, tint)]
-        draw.line((0, y, SIZE, y), fill=tuple(color))
-    return image
+def relative(color, tint, name):
+    """Return the colour that gives the one wanted once it is multiplied by the tint."""
+    if any(channel > most for channel, most in zip(color, tint)):
+        raise SystemExit(f"menuTint of {name} is darker than {color}")
+    return tuple(round(channel * 255 / most) for channel, most in zip(color, tint))
 
 
 def outline(inset, size=SIZE, radius=RADIUS):
@@ -56,9 +52,9 @@ def main():
     """Write one panel per colour scheme, and the outline of the buttons."""
     for scheme, file_name in COLOR_SETS.items():
         xml = (ROOT / "_inc" / "colorsets" / file_name).read_text(encoding="utf-8")
-        lip, top, bottom, shade = (read_color(xml, name) for name in ("panelLip", "panelTop", "panelBot", "panelShade"))
-        image = gradient(lip, shade, lip)
-        image.paste(gradient(top, bottom, lip), mask=outline(LIP))
+        body, edge, tint = (read_color(xml, name) for name in ("menuBg", "panelEdge", "menuTint"))
+        image = Image.new("RGB", (SIZE, SIZE), relative(edge, tint, file_name))
+        image.paste(relative(body, tint, file_name), mask=outline(LINE))
         image.putalpha(outline(0))
         save(image, f"panel-{scheme}.png")
 
